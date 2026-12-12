@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="marque/terangaflow-logo.png" alt="TerangaFlow" width="280">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="marque/terangaflow-logo-blanc.png">
+    <img src="marque/terangaflow-logo.png" alt="TerangaFlow" width="280">
+  </picture>
 </p>
 
 <p align="center"><b>Automatisations et agents IA pour les entreprises sénégalaises.</b><br>
