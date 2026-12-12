@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/tarifs", "destination": "/tarifs.html" },
+    { "source": "/pricing", "destination": "/tarifs.html" }
+  ]
+}

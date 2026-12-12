@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Tableau de bord — TerangaFlow</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<style>
+body{background:var(--surface-2)}
+.top .who{display:flex;align-items:center;gap:12px;font-size:.88rem}
+.top .who button{font:600 .86rem Inter,sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:7px 14px;cursor:pointer}
+.top .who button:hover{background:rgba(255,255,255,.08)}
+.app{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+[hidden]{display:none!important}
+
+/* Connexion */
+.login{max-width:400px;margin:60px auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px;box-shadow:var(--sh-2)}
+.login h1{font-size:1.6rem;margin-bottom:6px}
+.login p{font-size:.92rem;margin-bottom:22px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:.84rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);font:400 .95rem Inter,sans-serif;color:var(--ink);background:var(--surface)}
+input:focus,select:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px var(--green-050)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font:600 .93rem Inter,sans-serif;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.btn-green{background:var(--green-500);color:#04281B;width:100%}
+.btn-green:hover{background:var(--green-400)}
+.btn:disabled{opacity:.7;cursor:default}
+.msg{font-size:.86rem;margin-top:12px;min-height:1.2em;color:#B4321F}
+.msg.ok{color:#07543A}
+.qr{text-align:center;margin-bottom:16px}
+.qr img{display:block;margin:6px auto 10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;width:200px;height:200px}
+.etapes{text-align:left;padding-left:20px;font-size:.88rem;margin-bottom:10px;display:grid;gap:4px}
+.qr details{font-size:.84rem;text-align:left}
+.qr summary{cursor:pointer;color:#07734A;font-weight:600}
+.qr code{display:block;margin-top:8px;padding:10px;background:var(--surface-2);border-radius:8px;font-size:.9rem;letter-spacing:.08em;overflow-wrap:anywhere;user-select:all}
+#mfaCode,#rCode{font-size:1.4rem;letter-spacing:.4em;text-align:center}
+.alt{margin-top:6px;text-align:center}
+.lien{background:none;border:0;font:600 .88rem Inter,sans-serif;color:#07734A;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.aide{font-size:.82rem!important;color:var(--muted);margin:-4px 0 16px!important}
+
+/* Onglets */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tab{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:0;background:none;font:600 .95rem Inter,sans-serif;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--green-500)}
+.tab .n{font-size:.75rem;background:var(--surface-3);color:var(--ink);border-radius:999px;padding:1px 8px}
+.tab .court{display:none}
+.tab .n.hot{background:var(--gold-500);color:#fff}
+.bar-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font:500 .85rem Inter,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip i{font-style:normal;opacity:.65;margin-left:3px}
+.refresh{font:600 .85rem Inter,sans-serif;color:#07734A;background:none;border:0;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.vide{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-md);padding:40px 20px;text-align:center;color:var(--muted)}
+
+/* Fiches */
+.liste{display:grid;gap:12px}
+.fiche-d{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:6px 20px}
+.fiche-d.nouv{border-left:4px solid var(--gold-500)}
+.fiche-d h3{font-size:1.1rem}
+.fiche-d .meta{font-size:.85rem;color:var(--muted)}
+.fiche-d .cote{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fiche-d select{width:auto;padding:7px 10px;font-size:.85rem;border-radius:999px}
+.fiche-d .date{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.contacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;grid-column:1/-1}
+.contacts a{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.contacts a:hover{border-color:var(--green-500)}
+.contacts a.wa{background:var(--green-050);border-color:#BFE8D3;color:#07543A}
+details.det{grid-column:1/-1;margin-top:6px}
+details.det summary{cursor:pointer;font-size:.86rem;font-weight:600;color:#07734A}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;margin-top:10px;font-size:.9rem}
+.kv dt{color:var(--muted)}
+.kv dd{color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.fiche-d .corps{grid-column:1/-1;margin-top:8px;padding:12px 14px;background:var(--surface-2);border-radius:var(--r-sm);color:var(--ink);font-size:.93rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags span{font-size:.78rem;background:var(--surface-3);border-radius:6px;padding:2px 8px;color:var(--ink)}
+.quand{font:700 1.05rem Outfit,sans-serif;color:var(--ink)}
+.quand small{display:block;font:500 .8rem Inter,sans-serif;color:var(--muted)}
+h2.sous{font-size:1rem;margin:22px 0 10px;color:var(--muted);font-family:Inter;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+
+/* Statistiques */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px}
+.tile small{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.tile b{font:700 2rem Outfit,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;margin-bottom:16px;min-width:0}
+.panel h3{font-size:1rem;margin-bottom:4px}
+.panel .sub{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.chart{position:relative;height:200px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);padding-top:10px}
+.chart .col{flex:1;height:100%;display:flex;align-items:flex-end;cursor:default;position:relative}
+.chart .col i{display:block;width:100%;background:var(--green-500);border-radius:4px 4px 0 0;min-height:0}
+.chart .col:hover i{background:var(--brand-600)}
+.chart .grid{position:absolute;left:0;right:0;border-top:1px dashed var(--line);font-size:.7rem;color:var(--muted);pointer-events:none;z-index:1}
+.chart .grid span{position:absolute;top:-9px;left:0;background:var(--surface);padding-right:4px}
+.axe{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:6px}
+.tip{position:fixed;z-index:50;background:var(--ink);color:#fff;font-size:.8rem;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-110%)}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rang{display:grid;gap:8px}
+.rang div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.88rem;color:var(--ink)}
+.rang div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rang div b{font-weight:600}
+.rang div em{grid-column:1/-1;height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden}
+.rang div em i{display:block;height:100%;background:var(--green-500);border-radius:3px}
+
+@media(max-width:860px){.trois{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .app{padding:20px 14px 50px}
+  .top .who span{display:none}
+  .tabs{gap:0}
+  .tabs{justify-content:space-between}
+  .tab{padding:12px 2px;font-size:.82rem;gap:4px}
+  .tab .n{padding:1px 6px}
+  .fiche-d{grid-template-columns:1fr;padding:16px}
+  .fiche-d .cote{grid-row:auto;grid-column:1;flex-direction:row;justify-content:space-between;align-items:center}
+  .kv{grid-template-columns:1fr}.kv dt{margin-top:6px}
+  .tiles{grid-template-columns:1fr 1fr}.tiles .tile:last-child{grid-column:1/-1}
+  .tile b{font-size:1.6rem}
+}
+
+/* ===== V2 : vue d'ensemble, suivi, recherche, export, ajout, créneaux bloqués ===== */
+.dash-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cherche{flex:1;min-width:220px;position:relative}
+.cherche input{padding-left:40px;border-radius:999px}
+.cherche svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+.majtxt{font-size:.8rem;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-s{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 .85rem Inter,sans-serif;color:var(--ink);cursor:pointer}
+.btn-s:hover{border-color:var(--green-500)}
+.btn-s.plein{background:var(--brand-900);border-color:var(--brand-900);color:#fff}
+.btn-s.plein:hover{background:#0A3225}
+.btn-s:disabled{opacity:.6;cursor:default}
+.btn-s.danger{color:#B4321F}
+.tiles.quatre{grid-template-columns:repeat(4,1fr)}
+.tile{position:relative}
+.tile button.lien-tile{all:unset;position:absolute;inset:0;cursor:pointer;border-radius:var(--r-md)}
+.tile button.lien-tile:focus-visible{outline:2px solid var(--green-700);outline-offset:2px}
+.tile em{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:2px}
+.tile.alerte b{color:#B4321F}
+.deux{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.todo-l{display:grid;gap:8px}
+.todo{display:grid;grid-template-columns:10px 1fr auto;gap:4px 12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;font:inherit;color:var(--ink)}
+.todo:hover{border-color:var(--green-500)}
+.todo i{width:10px;height:10px;border-radius:50%;background:var(--green-500)}
+.todo i.or{background:var(--gold-500)}.todo i.rouge{background:#B4321F}.todo i.bleu{background:#2F6FB0}
+.todo b{font-weight:600;font-size:.92rem}
+.todo small{grid-column:2;font-size:.8rem;color:var(--muted)}
+.todo span.q{grid-row:1/3;grid-column:3;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.entonnoir{display:grid;gap:10px}
+.entonnoir div{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;font-size:.88rem}
+.entonnoir em{height:10px;border-radius:5px;background:var(--surface-3);overflow:hidden}
+.entonnoir em i{display:block;height:100%;background:var(--green-500);border-radius:5px}
+.entonnoir b{text-align:right}
+.chiffres{display:grid;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem}
+.chiffres div{display:flex;justify-content:space-between;gap:10px}
+.chiffres b{font-weight:600}
+.badge{display:inline-block;font-size:.74rem;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--surface-3);color:var(--ink);vertical-align:2px;margin-left:6px}
+.badge.or{background:#FBEBD2;color:#7A4A06}.badge.rouge{background:#F9DCD7;color:#8E2414}.badge.vert{background:var(--green-050);color:#07543A}
+.suivi{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.suivi .plein-l{grid-column:1/-1}
+.suivi label{display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+.suivi textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);font:400 .92rem Inter,sans-serif;color:var(--ink);resize:vertical}
+.suivi textarea:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px var(--green-050)}
+.suivi input{padding:9px 12px}
+.suivi .bas{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.suivi .ok{font-size:.82rem;color:#07543A}
+.hist{list-style:none;margin-top:10px;display:grid;gap:6px;font-size:.86rem}
+.hist li{display:flex;gap:10px}
+.hist time{color:var(--muted);min-width:118px}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--gold-500)}100%{box-shadow:0 0 0 0 transparent}}
+dialog{margin:auto;max-height:calc(100dvh - 28px);overflow:auto;border:0;border-radius:var(--r-lg);padding:0;max-width:560px;width:calc(100% - 28px);box-shadow:0 30px 80px -20px rgba(5,35,26,.45)}
+dialog::backdrop{background:rgba(5,35,26,.45)}
+dialog form{padding:26px}
+dialog h2{font-size:1.3rem;margin-bottom:4px}
+dialog .sub{font-size:.86rem;color:var(--muted);margin-bottom:16px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grille .plein-l{grid-column:1/-1}
+dialog textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);font:400 .92rem Inter,sans-serif;resize:vertical}
+.dlg-bas{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.bloc-form{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end}
+.bloc-form .fld{margin:0;min-width:0}
+.bloc-form input{min-width:0}
+.bloc-form input:disabled{opacity:.5}
+.bloc-form .motif{grid-column:1/-2}
+.case{display:flex!important;align-items:center;gap:8px;font-weight:500!important;cursor:pointer;min-height:44px}
+.case input{width:18px;height:18px}
+.indispo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
+.indispo:first-child{border-top:0}
+.indispo small{display:block;color:var(--muted);font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:.9rem;box-shadow:var(--sh-3);max-width:calc(100% - 28px)}
+@media(max-width:860px){.deux{grid-template-columns:1fr}.tiles.quatre{grid-template-columns:1fr 1fr}.bloc-form{grid-template-columns:1fr 1fr}.bloc-form .motif{grid-column:1/-1}}
+@media(max-width:600px){.majtxt{display:none}.tabs{justify-content:space-between;gap:6px}.tab .long{display:none}.tab .court{display:inline}.suivi,.grille{grid-template-columns:1fr}.tiles.quatre .tile:last-child{grid-column:auto}.entonnoir div{grid-template-columns:96px 1fr 32px}.hist time{min-width:96px}}
+
+/* ===== Bandeau de bienvenue animé (joué à chaque ouverture du tableau de bord) ===== */
+.bienvenue{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--brand-900);color:#fff;padding:30px 34px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:24px;isolation:isolate}
+.bienvenue::before,.bienvenue::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(40px);opacity:.55}
+.bienvenue::before{width:340px;height:340px;left:-80px;top:-160px;background:radial-gradient(circle,#00B86B 0%,transparent 70%);animation:bvHalo 9s ease-in-out infinite alternate}
+.bienvenue::after{width:260px;height:260px;right:8%;bottom:-170px;background:radial-gradient(circle,#D99023 0%,transparent 70%);opacity:.35;animation:bvHalo 11s ease-in-out infinite alternate-reverse}
+@keyframes bvHalo{to{transform:translate(70px,40px) scale(1.15)}}
+.bv-moment{display:inline-flex;align-items:center;gap:8px;font:600 .78rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A9C4B6}
+.bv-moment::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green-400);box-shadow:0 0 0 0 rgba(25,209,131,.6);animation:bvPouls 2s ease-out infinite}
+@keyframes bvPouls{to{box-shadow:0 0 0 10px rgba(25,209,131,0)}}
+.bv-titre{font:700 clamp(1.7rem,4vw,2.6rem)/1.1 Outfit,sans-serif;letter-spacing:-.025em;margin:8px 0 10px;color:#fff}
+.bv-titre .l{display:inline-block;white-space:pre;opacity:0;transform:translateY(.45em) rotate(4deg);filter:blur(6px);animation:bvLettre .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 45ms + .15s)}
+@keyframes bvLettre{to{opacity:1;transform:none;filter:blur(0)}}
+.bv-titre .brille{background:linear-gradient(100deg,#19D183 0%,#19D183 35%,#FFE1A8 50%,#D99023 65%,#19D183 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bvLettre .6s cubic-bezier(.2,.8,.2,1) forwards,bvBrille 3.2s ease-in-out 1.4s infinite;animation-delay:calc(var(--i) * 45ms + .15s),calc(1.4s + var(--i) * 20ms)}
+@keyframes bvBrille{0%{background-position:100% 0}60%,100%{background-position:-60% 0}}
+.bv-resume{font-size:.95rem;color:#CFE2D8;opacity:0;animation:bvMonte .6s ease forwards 1.1s}
+.bv-resume b{color:#fff}
+@keyframes bvMonte{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bv-logo{flex:none;width:92px;height:92px}
+.bv-logo path{fill:none;stroke-width:12.5;stroke-dasharray:80;stroke-dashoffset:80;animation:bvTrace .9s cubic-bezier(.6,0,.2,1) forwards}
+.bv-logo path:nth-child(1){animation-delay:.3s}.bv-logo path:nth-child(2){animation-delay:.55s}.bv-logo path:nth-child(3){animation-delay:.8s}.bv-logo path:nth-child(4){animation-delay:1.05s}
+@keyframes bvTrace{to{stroke-dashoffset:0}}
+.bv-fermer{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#CFE2D8;font-size:1.1rem;line-height:1;cursor:pointer}
+.bv-fermer:hover{background:rgba(255,255,255,.16);color:#fff}
+.bv-fermer:focus-visible{outline:2px solid var(--green-400);outline-offset:2px}
+@media(max-width:600px){.bienvenue{padding:24px 22px}.bv-logo{display:none}}
+@media(prefers-reduced-motion:reduce){.bienvenue *,.bienvenue::before,.bienvenue::after{animation:none!important}.bv-titre .l,.bv-resume{opacity:1;transform:none;filter:none}.bv-logo path{stroke-dashoffset:0}}
+
+/* ===== V3 : thème futuriste (nuit, verre dépoli, néon vert et or) ===== */
+:root{color-scheme:dark;--bg:#020D09;--surface:#0A1D16;--surface-2:#06140F;--surface-3:#143328;--line:#1D3D31;--ink:#EAF6EF;--body:#A9C2B6;--muted:#8AA89A;--green-050:rgba(0,184,107,.12);--gold-050:rgba(217,144,35,.12);--neon:#19D183;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--sh-2:0 24px 60px -30px rgba(0,0,0,.9);--sh-3:0 24px 60px -20px rgba(0,0,0,.9);--verre:linear-gradient(180deg,rgba(20,52,40,.62),rgba(7,22,16,.78))}
+body{background:var(--bg);color:var(--body);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(25,209,131,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(25,209,131,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 10%,transparent 75%)}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(700px 420px at 12% -8%,rgba(0,184,107,.20),transparent 62%),radial-gradient(520px 380px at 96% 6%,rgba(217,144,35,.11),transparent 62%),radial-gradient(800px 500px at 60% 120%,rgba(0,120,80,.12),transparent 60%)}
+::selection{background:rgba(25,209,131,.35);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:#24493B transparent}
+
+/* En-tête en verre, liseré lumineux qui défile */
+.top{position:sticky;top:0;z-index:40;background:rgba(2,13,9,.74);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--neon),#D99023,transparent);background-size:200% 100%;animation:tfLigne 7s linear infinite;opacity:.75}
+@keyframes tfLigne{to{background-position:-200% 0}}
+.top .wrap{max-width:1440px}
+.horloge{display:inline-flex;align-items:center;gap:8px;font:500 .78rem var(--mono);letter-spacing:.08em;color:var(--neon)}
+.horloge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 0 rgba(25,209,131,.6);animation:bvPouls 2s ease-out infinite}
+.top .who{gap:16px}
+.top .who #whoMail{font-size:.82rem;color:#A9C4B6}
+.top .who button{border-color:rgba(25,209,131,.3)}
+.app{max-width:1440px}
+
+/* Mise en page : rail de navigation à gauche */
+#dash:not([hidden]){display:grid;grid-template-columns:224px minmax(0,1fr);grid-template-areas:"nav top" "nav main";gap:0 28px;align-items:start}
+#dash>.dash-top{grid-area:top}
+#dash>.tabs{grid-area:nav}
+#dash>section{grid-area:main;min-width:0}
+.tabs{flex-direction:column;position:sticky;top:92px;margin:0;gap:3px;padding:10px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--verre);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:visible}
+.tab{justify-content:flex-start;gap:12px;padding:11px 12px;margin:0;border:0;border-radius:12px;color:var(--muted);position:relative;transition:color .2s,background .2s}
+.tab .ic{width:20px;height:20px}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.035)}
+.tab[aria-selected="true"]{color:var(--ink);background:linear-gradient(90deg,rgba(0,184,107,.2),rgba(0,184,107,.02));border:0}
+.tab[aria-selected="true"] .ic{color:var(--neon);filter:drop-shadow(0 0 6px rgba(25,209,131,.7))}
+.tab[aria-selected="true"]::before{content:"";position:absolute;left:-10px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+.tab .n{margin-left:auto;font:500 .7rem var(--mono);background:var(--surface-3);color:var(--ink)}
+.tab .n.hot{background:#D99023;color:#1A0F00;box-shadow:0 0 12px rgba(217,144,35,.6)}
+.tab:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.rail-info{grid-area:nav;align-self:end}
+
+/* Surfaces en verre */
+.panel,.tile,.fiche-d,.login,.vide{background:var(--verre);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--sh-2)}
+.vide{border-style:dashed;color:var(--muted)}
+.login{position:relative;overflow:hidden}
+.login::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--neon),#D99023,transparent)}
+.panel h3{display:flex;align-items:center;gap:10px;font-size:1.02rem}
+.panel h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--neon);box-shadow:0 0 10px var(--neon);flex:none}
+.panel .sub,.tile em{color:var(--muted)}
+h2.sous{font-family:var(--mono);color:var(--muted)}
+
+/* Compteurs façon tableau de bord de vol */
+.tile{transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.tile::after{content:"";position:absolute;inset:8px;pointer-events:none;opacity:.55;background:linear-gradient(var(--neon),var(--neon)) top left/12px 1px no-repeat,linear-gradient(var(--neon),var(--neon)) top left/1px 12px no-repeat,linear-gradient(var(--neon),var(--neon)) bottom right/12px 1px no-repeat,linear-gradient(var(--neon),var(--neon)) bottom right/1px 12px no-repeat}
+.tile:hover{transform:translateY(-2px);border-color:rgba(25,209,131,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -22px rgba(25,209,131,.55)}
+.tile small{font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tile b{display:block;font:700 2.1rem/1.15 Outfit,sans-serif;color:var(--ink);text-shadow:0 0 26px rgba(25,209,131,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.alerte b{color:#FFB65E;text-shadow:0 0 26px rgba(255,160,60,.4)}
+.tile.alerte::after{background:linear-gradient(#FFB65E,#FFB65E) top left/12px 1px no-repeat,linear-gradient(#FFB65E,#FFB65E) top left/1px 12px no-repeat,linear-gradient(#FFB65E,#FFB65E) bottom right/12px 1px no-repeat,linear-gradient(#FFB65E,#FFB65E) bottom right/1px 12px no-repeat}
+.tiles.cinq{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tiles.quatre-c{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Champs, boutons, puces */
+input,select,textarea,.suivi textarea,dialog textarea{background:rgba(2,13,9,.6)!important;border-color:var(--line)!important;color:var(--ink)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--neon)!important;box-shadow:0 0 0 3px rgba(25,209,131,.18)!important;outline:none}
+input::placeholder,textarea::placeholder{color:#5F7D70}
+.fld label,.suivi label{color:var(--ink)}
+.btn-green{background:linear-gradient(135deg,#2BE496,#00B86B);color:#03140D;box-shadow:0 10px 30px -12px rgba(25,209,131,.8)}
+.btn-green:hover{background:linear-gradient(135deg,#4BF0AA,#11C77A)}
+.btn-s{background:rgba(255,255,255,.035);border-color:var(--line);color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s;text-decoration:none}
+.btn-s .ic{width:16px;height:16px}
+.btn-s:hover{border-color:rgba(25,209,131,.55);box-shadow:0 0 0 3px rgba(25,209,131,.08)}
+.btn-s.plein{background:linear-gradient(135deg,#2BE496,#00A862);border-color:transparent;color:#03140D;box-shadow:0 10px 26px -12px rgba(25,209,131,.85)}
+.btn-s.plein:hover{background:linear-gradient(135deg,#4BF0AA,#0DBA72)}
+.btn-s.danger{color:#FF8A73}
+.btn-s.mono{font:500 .74rem var(--mono)}
+.chip{background:rgba(255,255,255,.03);border-color:var(--line);color:var(--body)}
+.chip[aria-pressed="true"]{background:rgba(0,184,107,.16);border-color:rgba(25,209,131,.55);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(25,209,131,.2)}
+.lien,.refresh,details.det summary,.qr summary{color:var(--neon)}
+.msg{color:#FF8A73}.msg.ok,.suivi .ok{color:#5BE3A6}
+kbd{font:500 .68rem var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--muted);background:rgba(255,255,255,.03)}
+
+/* Fiches */
+.fiche-d{transition:border-color .2s}
+.fiche-d:hover{border-color:rgba(25,209,131,.32)}
+.fiche-d.nouv{border-left:3px solid #D99023}
+.fiche-d .corps{background:rgba(2,13,9,.5);color:var(--body)}
+.contacts a{background:rgba(255,255,255,.025);border-color:var(--line);color:var(--ink)}
+.contacts a.wa{background:rgba(0,184,107,.12);border-color:rgba(25,209,131,.35);color:#7CF0BF}
+.badge{background:var(--surface-3);color:var(--ink);font:500 .66rem var(--mono);letter-spacing:.04em;border:0}
+.badge.or{background:rgba(217,144,35,.16);color:#FFC877}
+.badge.rouge{background:rgba(255,100,80,.14);color:#FF9A85}
+.badge.vert{background:rgba(0,184,107,.15);color:#6EF0B4}
+.badge.bleu{background:rgba(80,160,255,.14);color:#9CC8FF}
+button.badge{cursor:pointer}
+.rouge-t{color:#FF9A85}
+.chaleur{display:inline-flex;align-items:center;gap:2px}
+.chaleur i{width:3px;height:9px;border-radius:1px;background:currentColor;opacity:.25}
+.chaleur i:last-of-type{margin-right:4px}
+.chaleur.c1{color:#9CC8FF}.chaleur.c2{color:#FFC877}.chaleur.c3{color:#FF9A6B}
+.chaleur.c1 i:nth-child(-n+1),.chaleur.c2 i:nth-child(-n+2),.chaleur.c3 i{opacity:1}
+.chaleur.c3{box-shadow:0 0 14px -4px rgba(255,140,90,.8)}
+.f-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.f-actions .btn-s{font-size:.8rem;padding:7px 12px}
+.indispo{border-top-color:var(--line)}
+.todo{background:rgba(255,255,255,.02);border-color:var(--line)}
+.todo:hover{border-color:rgba(25,209,131,.45)}
+.todo i{box-shadow:0 0 10px rgba(25,209,131,.75)}
+.todo i.or{box-shadow:0 0 10px rgba(217,144,35,.85)}
+.todo i.rouge{background:#FF6B57;box-shadow:0 0 10px rgba(255,107,87,.85)}
+.todo i.bleu{background:#5AA2FF;box-shadow:0 0 10px rgba(90,162,255,.85)}
+.entonnoir em,.rang div em{background:var(--surface-3)}
+.entonnoir em i,.rang div em i{background:linear-gradient(90deg,#00B86B,#2BE496);box-shadow:0 0 10px rgba(25,209,131,.5)}
+.chiffres{border-top-color:var(--line)}
+.chiffres b{color:var(--ink)}
+.chart{border-bottom-color:var(--line)}
+.chart .col i{background:linear-gradient(180deg,#2BE496,rgba(0,184,107,.18));box-shadow:0 0 14px -3px rgba(25,209,131,.7)}
+.chart .col:hover i{background:linear-gradient(180deg,#FFC877,rgba(217,144,35,.2))}
+.chart .grid{border-top-color:rgba(255,255,255,.07)}
+.chart .grid span{background:transparent}
+.chart.petit{height:150px}
+.toast,.tip{background:#0F2A20;color:var(--ink);border:1px solid rgba(25,209,131,.4);box-shadow:0 0 34px -8px rgba(25,209,131,.6)}
+
+/* Fenêtres */
+dialog{background:#0A1D16;color:var(--body);border:1px solid rgba(25,209,131,.25);box-shadow:0 40px 120px -20px rgba(0,0,0,.95),0 0 60px -30px rgba(25,209,131,.6)}
+dialog::backdrop{background:rgba(1,8,5,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:dlgIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+dialog.large{max-width:1020px}
+.dlg-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer}
+.x:hover{border-color:var(--neon)}
+.eyebrow-m{display:block;font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neon);margin-bottom:6px}
+.mini-t{font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+
+/* Bandeau de bienvenue : grille et balayage */
+.bienvenue{border:1px solid rgba(25,209,131,.25);background-color:#04180F;background-image:linear-gradient(rgba(25,209,131,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(25,209,131,.07) 1px,transparent 1px),linear-gradient(120deg,#073021,#03140D 60%,#0B2A1F);background-size:28px 28px,28px 28px,auto;box-shadow:0 30px 70px -40px rgba(25,209,131,.6)}
+.bv-scan{position:absolute;left:0;right:0;top:-40%;height:40%;z-index:-1;background:linear-gradient(180deg,transparent,rgba(25,209,131,.10),transparent);animation:bvScan 5s linear infinite;pointer-events:none}
+@keyframes bvScan{to{top:110%}}
+
+/* Bascule de vue (liste / colonnes / semaine) */
+.vue-bascule{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(2,13,9,.5)}
+.vue-bascule button{border:0;background:none;color:var(--muted);font:600 .8rem Inter,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:30px}
+.vue-bascule button .ic{width:15px;height:15px}
+.vue-bascule button[aria-pressed="true"]{background:rgba(0,184,107,.2);color:var(--ink)}
+.tri{width:auto!important;padding:7px 12px!important;border-radius:999px!important;font-size:.84rem!important}
+
+/* Colonnes du parcours commercial (glisser-déposer) */
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.kcol{background:rgba(2,13,9,.45);border:1px solid var(--line);border-radius:var(--r-md);padding:10px;min-height:320px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,box-shadow .2s;scroll-snap-align:start}
+.kcol.sur{border-color:var(--neon);box-shadow:inset 0 0 0 1px var(--neon),0 0 34px -12px var(--neon)}
+.kcol header{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:4px 4px 9px;border-bottom:1px solid var(--line)}
+.kcol header span{display:inline-flex;align-items:center;gap:8px}
+.kcol header b{color:var(--ink);font-weight:500}
+.kcol header i{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px currentColor}
+.kcol header i.st-nouvelle{background:#D99023}.kcol header i.st-contactee{background:#5AA2FF}.kcol header i.st-devis{background:#B98CFF}.kcol header i.st-perdue{background:#6E8379}
+.ktot{font:500 .72rem var(--mono);color:#6EF0B4;padding:0 4px}
+.kcarte{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:grab;display:grid;gap:5px;transition:border-color .2s,transform .2s}
+.kcarte:hover{border-color:rgba(25,209,131,.45);transform:translateY(-1px)}
+.kcarte:active{cursor:grabbing}
+.kcarte.drag{opacity:.35}
+.kcarte b{color:var(--ink);font-size:.9rem;line-height:1.3}
+.kcarte small{font-size:.78rem;color:var(--muted);line-height:1.35}
+.ktags{display:flex;gap:4px;flex-wrap:wrap}
+.ktags .badge{margin:0}
+.kbas{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px}
+.kfl{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:1rem}
+.kfl:hover:not(:disabled){border-color:var(--neon);color:var(--neon)}
+.kfl:disabled{opacity:.25;cursor:default}
+.kvide{font-size:.8rem;color:#5F7D70;text-align:center;padding:24px 8px;border:1px dashed var(--line);border-radius:12px}
+
+/* Agenda de la semaine */
+.semaine-nav{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.semaine-nav b{font:600 1.05rem Outfit,sans-serif;color:var(--ink);margin-right:auto}
+.agenda-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:rgba(2,13,9,.45)}
+.agenda{display:grid;grid-template-columns:58px repeat(5,minmax(112px,1fr));min-width:660px}
+.agenda .jt{padding:10px 8px;font:600 .84rem Inter,sans-serif;color:var(--ink);border-bottom:1px solid var(--line);text-align:center;text-transform:capitalize}
+.agenda .jt small{display:block;font:500 .68rem var(--mono);color:var(--muted);text-transform:none}
+.agenda .jt.auj{color:var(--neon);text-shadow:0 0 12px rgba(25,209,131,.6)}
+.agenda .h{font:500 .66rem var(--mono);color:var(--muted);padding:0 8px;height:30px;line-height:30px;text-align:right;border-top:1px solid rgba(255,255,255,.035)}
+.agenda .c{height:30px;border-top:1px solid rgba(255,255,255,.035);border-left:1px solid rgba(255,255,255,.035);position:relative}
+.agenda .c.passe{background:rgba(0,0,0,.18)}
+.agenda .c.bloque{background:repeating-linear-gradient(135deg,rgba(255,138,115,.10) 0 6px,transparent 6px 12px)}
+.agenda .c.now{box-shadow:inset 0 2px 0 var(--neon)}
+.ev{position:absolute;inset:2px 3px;border-radius:6px;padding:0 6px;font:600 .7rem/26px Inter,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;border:0;text-align:left;color:#03140D;background:linear-gradient(135deg,#2BE496,#00B86B);box-shadow:0 0 14px -2px rgba(25,209,131,.7);z-index:1}
+.ev.demande{background:linear-gradient(135deg,#FFC877,#D99023);box-shadow:0 0 14px -2px rgba(217,144,35,.7)}
+.ev.fait{background:#2A4A3D;color:var(--ink);box-shadow:none}
+.legende{display:flex;gap:16px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:10px}
+.legende span{display:inline-flex;align-items:center;gap:6px}
+.legende i{width:12px;height:12px;border-radius:3px;background:#19D183}
+.legende i.or{background:#D99023}.legende i.bl{background:repeating-linear-gradient(135deg,rgba(255,138,115,.5) 0 3px,transparent 3px 6px);border:1px solid rgba(255,138,115,.4)}
+
+/* Clients et paiements */
+.mois-l{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.mois-l span{font:500 .64rem var(--mono);letter-spacing:.04em;padding:3px 7px;border-radius:5px;background:var(--surface-3);color:var(--muted);text-transform:uppercase}
+.mois-l span.paye{background:rgba(0,184,107,.18);color:#6EF0B4}
+.mois-l span.retard{background:rgba(255,100,80,.16);color:#FF9A85}
+.mois-l span.attente{background:rgba(217,144,35,.16);color:#FFC877}
+.montant-m{font:700 1.2rem Outfit,sans-serif;color:var(--ink)}
+.montant-m small{font:500 .78rem Inter,sans-serif;color:var(--muted)}
+
+/* Objectif du mois (anneau) */
+.anneau{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.anneau .rond{position:relative;width:150px;height:150px;flex:none}
+.anneau svg{width:150px;height:150px;transform:rotate(-90deg)}
+.anneau circle{fill:none;stroke-width:11}
+.anneau .piste{stroke:var(--surface-3)}
+.anneau .prog{stroke:url(#gAnneau);stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(25,209,131,.7));transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.anneau .centre{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.anneau .centre b{font:700 1.9rem Outfit,sans-serif;color:var(--ink);text-shadow:0 0 20px rgba(25,209,131,.45)}
+.anneau .centre small{font:500 .64rem var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.anneau dl{display:grid;gap:8px;font-size:.88rem;flex:1;min-width:180px}
+.anneau dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.anneau dd{color:var(--ink);font-weight:600}
+
+/* Flux d'activité */
+.flux{list-style:none;display:grid}
+.flux li{display:grid;grid-template-columns:16px 1fr auto;gap:10px;align-items:start;padding:8px 0;position:relative;font-size:.86rem}
+.flux li::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:1px;background:var(--line)}
+.flux li:first-child::before{top:14px}.flux li:last-child::before{bottom:calc(100% - 14px)}
+.flux li i{width:9px;height:9px;border-radius:50%;margin-top:6px;justify-self:center;position:relative;z-index:1;background:var(--neon);box-shadow:0 0 10px var(--neon)}
+.flux li i.or{background:#D99023;box-shadow:0 0 10px #D99023}.flux li i.bleu{background:#5AA2FF;box-shadow:0 0 10px #5AA2FF}.flux li i.violet{background:#B98CFF;box-shadow:0 0 10px #B98CFF}
+.flux li:first-child i{animation:bvPouls 2s ease-out infinite}
+.flux button{all:unset;cursor:pointer;color:var(--body);line-height:1.45;border-radius:4px}
+.flux button:hover{color:var(--ink)}
+.flux button:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.flux b{color:var(--ink);font-weight:600}
+.flux time{font:500 .68rem var(--mono);color:var(--muted);white-space:nowrap;margin-top:3px}
+
+/* Devis */
+.devis-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.offres-r{border:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.offres-r label{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;display:grid;gap:2px;font-size:.76rem;color:var(--muted);transition:border-color .2s,background .2s}
+.offres-r label b{font:600 .95rem Outfit,sans-serif;color:var(--ink)}
+.offres-r input{position:absolute;opacity:0;pointer-events:none}
+.offres-r label:has(input:checked){border-color:var(--neon);background:rgba(0,184,107,.12);box-shadow:0 0 22px -10px var(--neon)}
+.offres-r label:has(input:focus-visible){outline:2px solid var(--neon);outline-offset:2px}
+.trois-c{grid-template-columns:repeat(3,1fr)}
+.ligne{display:grid;grid-template-columns:minmax(0,1fr) 120px 112px 36px;gap:8px;margin-bottom:8px}
+.ligne input,.ligne select{padding:9px 10px}
+.recap{position:sticky;top:0;background:rgba(2,13,9,.6);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.recap h3{font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neon);margin-bottom:10px}
+.recap .l{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:.84rem;border-bottom:1px dashed var(--line)}
+.recap .l span{color:var(--body)}.recap .l b{color:var(--ink);font-weight:600;white-space:nowrap}
+.recap .l em{font-style:normal;font:500 .62rem var(--mono);color:var(--muted);margin-left:6px}
+.recap .tot{margin-top:12px;display:grid;gap:10px}
+.recap .tot div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.recap .tot small{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.recap .gros{font:700 1.45rem Outfit,sans-serif;color:var(--ink);text-shadow:0 0 18px rgba(25,209,131,.4)}
+.recap .an{font-size:.8rem;color:var(--muted);margin-top:8px}
+
+/* Messages WhatsApp prêts */
+.modeles{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#waTxt{min-height:150px}
+.wa-num{font:500 .8rem var(--mono);color:var(--neon)}
+
+/* Palette de commandes (Ctrl + K) */
+#cmdDlg{max-width:640px;margin:11vh auto auto}
+#cmdDlg form{padding:0}
+.cmd-in{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.cmd-in .ic{color:var(--neon)}
+.cmd-in input{border:0!important;background:none!important;box-shadow:none!important;font-size:1.05rem;padding:8px 0}
+.cmd-l{max-height:min(60vh,440px);overflow:auto;padding:8px}
+.cmd-g{font:500 .64rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 12px 4px}
+.cmd-i{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:10px;border:0;background:none;color:var(--body);font:500 .92rem Inter,sans-serif;text-align:left;cursor:pointer}
+.cmd-i .ic{color:var(--muted)}
+.cmd-i[aria-selected="true"]{background:rgba(0,184,107,.15);color:var(--ink)}
+.cmd-i[aria-selected="true"] .ic{color:var(--neon)}
+.cmd-i small{margin-left:auto;font:500 .68rem var(--mono);color:var(--muted);white-space:nowrap}
+.cmd-pied{display:flex;gap:14px;padding:10px 18px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}
+.cmdk{gap:10px}
+
+@media(max-width:1180px){.tiles.cinq{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles.cinq .tile{grid-column:span 2}.tiles.cinq .tile:nth-child(n+4){grid-column:span 3}}
+@media(max-width:960px){
+  #dash:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "main"}
+  .tabs{position:fixed;top:auto;left:8px;right:8px;bottom:8px;z-index:45;flex-direction:row;justify-content:space-between;padding:6px;border-radius:20px;gap:2px;background:rgba(6,20,15,.9);box-shadow:0 20px 50px -10px rgba(0,0,0,.9)}
+  .tab{flex:1;min-width:0;flex-direction:column;gap:3px;padding:7px 2px;font-size:.66rem;justify-content:center;border-radius:14px}
+  .tab .long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;display:inline!important}
+  .tab .court{display:inline!important;font-weight:600}
+  .tab .n{position:absolute;top:3px;left:calc(50% + 6px);margin:0;font-size:.58rem;padding:0 5px;line-height:1.5}
+  .tab[aria-selected="true"]::before{left:28%;right:28%;top:-6px;bottom:auto;width:auto;height:3px}
+  .app{padding-bottom:110px}
+  .toast{bottom:92px}
+  .devis-g{grid-template-columns:1fr}
+  .recap{position:static}
+}
+@media(max-width:720px){
+  .tiles.cinq,.tiles.quatre-c{grid-template-columns:1fr 1fr}
+  .tiles.cinq .tile,.tiles.cinq .tile:nth-child(n+4){grid-column:auto}
+  .tiles.cinq .tile:last-child{grid-column:1/-1}
+  .offres-r{grid-template-columns:1fr 1fr}
+  .trois-c{grid-template-columns:1fr}
+  .ligne{grid-template-columns:1fr 1fr}
+  .ligne input:first-child{grid-column:1/-1}
+  .kanban{grid-template-columns:repeat(5,78vw)}
+  .anneau{justify-content:center}
+}
+@media(max-width:600px){
+  .horloge,.top .who #whoMail{display:none}
+  .tile b{font-size:1.55rem}
+  .cmdk span{display:none}
+  .dash-top{gap:8px}
+  .cherche{min-width:0}
+  dialog form{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .top::after,.horloge::before,.bv-scan,.flux li:first-child i{animation:none!important}
+  dialog[open]{animation:none}
+  .tile,.kcarte,.anneau .prog{transition:none}
+}
+@media print{body::before,body::after{display:none}}
+@media(max-width:720px){.tiles.quatre-c .tile:last-child{grid-column:auto}}
+@media(max-width:600px){.cmdk kbd{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13"/><path d="M4 13v6h16v-6h-5l-1.5 2h-3L9 13z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h.01M8 17h2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/><path d="M9 9.2c.3 2.1 2 3.9 4.6 4.6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cols" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-cmd" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 14H11l-1 7.5L18.5 10H12z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0A3225"/><g transform="translate(2.67,3) scale(0.548)" fill="none" stroke-width="12.5"><path d="M9 15 H51" stroke="#FFFFFF"/><path d="M30 8.75 V33" stroke="#FFFFFF"/><path d="M30 33 V35 a12 12 0 0 0 12 12" stroke="#00B86B"/><path d="M41 47 H48" stroke="#D99023" stroke-linecap="round"/></g></svg>
+      <span>Teranga<b>Flow</b></span>
+    </a>
+    <div class="who" id="who" hidden><span class="horloge" id="horloge" aria-hidden="true"></span><span id="whoMail"></span><button type="button" id="logout">Déconnexion</button></div>
+  </div>
+</header>
+
+<main class="app">
+  <!-- Connexion -->
+  <form class="login" id="login" hidden>
+    <h1>Tableau de bord</h1>
+    <p>Accès réservé à l'administrateur de TerangaFlow.</p>
+    <div class="fld"><label for="lMail">E-mail</label><input type="email" id="lMail" autocomplete="username" required></div>
+    <div class="fld"><label for="lPass">Mot de passe</label><input type="password" id="lPass" autocomplete="current-password" required></div>
+    <button class="btn btn-green" id="lBtn" type="submit">Se connecter</button>
+    <p class="msg" id="lMsg" role="alert"></p>
+    <p class="alt"><button type="button" class="lien" id="lForgot">Mot de passe oublié ?</button></p>
+  </form>
+
+  <!-- Mot de passe oublié : envoie le lien Supabase qui revient sur cette page -->
+  <form class="login" id="forgot" hidden>
+    <h1>Mot de passe oublié</h1>
+    <p>Entrez l'e-mail du compte administrateur. Vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+    <div class="fld"><label for="fMail">E-mail</label><input type="email" id="fMail" autocomplete="username" required></div>
+    <button class="btn btn-green" id="fBtn" type="submit">Envoyer le lien</button>
+    <p class="msg" id="fMsg" role="status"></p>
+    <p class="alt"><button type="button" class="lien" data-back>Retour à la connexion</button></p>
+  </form>
+
+  <!-- Retour du lien de réinitialisation (type=recovery) -->
+  <form class="login" id="reset" hidden>
+    <h1>Nouveau mot de passe</h1>
+    <p>Choisissez un nouveau mot de passe pour <strong id="rMailTxt"></strong>.</p>
+    <div class="fld"><label for="rPass">Nouveau mot de passe</label><input type="password" id="rPass" autocomplete="new-password" minlength="8" required></div>
+    <div class="fld"><label for="rPass2">Confirmez le mot de passe</label><input type="password" id="rPass2" autocomplete="new-password" minlength="8" required></div>
+    <p class="aide">8 caractères minimum. Évitez un mot de passe déjà utilisé ailleurs.</p>
+    <div class="fld" id="rCodeWrap" hidden><label for="rCode">Code de votre application d'authentification</label><input type="text" id="rCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></div>
+    <button class="btn btn-green" id="rBtn" type="submit">Enregistrer le mot de passe</button>
+    <p class="msg" id="rMsg" role="alert"></p>
+  </form>
+
+  <div class="login" id="done" hidden>
+    <h1>Mot de passe modifié</h1>
+    <p>Votre nouveau mot de passe est enregistré. Connectez-vous avec lui pour ouvrir le tableau de bord.</p>
+    <button class="btn btn-green" type="button" data-back>Se reconnecter</button>
+  </div>
+
+  <!-- Double authentification (TOTP) : inscription par QR code la première fois, puis code à chaque connexion -->
+  <form class="login" id="mfa" hidden>
+    <h1 id="mfaTitle">Code de vérification</h1>
+    <p id="mfaIntro">Ouvrez votre application d'authentification et saisissez le code à 6 chiffres affiché pour TerangaFlow.</p>
+    <div class="qr" id="mfaQr" hidden>
+      <ol class="etapes">
+        <li>Installez <strong>Google Authenticator</strong>, <strong>Microsoft Authenticator</strong> ou <strong>2FAS</strong> sur votre téléphone.</li>
+        <li>Dans l'application, touchez « + » puis « Scanner un QR code ».</li>
+        <li>Saisissez ci-dessous le code à 6 chiffres qui apparaît.</li>
+      </ol>
+      <img id="mfaImg" alt="QR code à scanner avec votre application d'authentification" width="200" height="200">
+      <details><summary>Impossible de scanner ? Saisir la clé à la main</summary><code id="mfaSecret"></code></details>
+    </div>
+    <div class="fld"><label for="mfaCode">Code à 6 chiffres</label><input type="text" id="mfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></div>
+    <button class="btn btn-green" id="mfaBtn" type="submit">Valider</button>
+    <p class="msg" id="mfaMsg" role="alert"></p>
+    <p class="alt"><button type="button" class="lien" id="mfaOut">Annuler et se déconnecter</button></p>
+  </form>
+
+  <!-- Tableau de bord -->
+  <div id="dash" hidden>
+    <div class="dash-top">
+      <div class="cherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Rechercher (nom, entreprise, téléphone…)" aria-label="Rechercher dans les demandes, rendez-vous et messages"></div>
+      <span class="majtxt" id="majTxt" aria-live="polite"></span>
+      <button class="btn-s" id="notifBtn" type="button" hidden>Activer les notifications</button>
+      <button class="btn-s cmdk" id="cmdBtn" type="button" aria-label="Palette de commandes (Ctrl + K)"><svg class="ic" aria-hidden="true"><use href="#i-cmd"/></svg><span>Commandes</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sections du tableau de bord">
+      <button class="tab" role="tab" data-v="accueil" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span class="long">Accueil</span><span class="court" aria-hidden="true">Accueil</span></button>
+      <button class="tab" role="tab" data-v="demandes" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg><span class="long">Demandes</span><span class="court" aria-hidden="true">Demandes</span> <span class="n" id="nDem">0</span></button>
+      <button class="tab" role="tab" data-v="rdv" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span class="long">Rendez-vous</span><span class="court" aria-hidden="true">RDV</span> <span class="n" id="nRdv">0</span></button>
+      <button class="tab" role="tab" data-v="clients" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg><span class="long">Clients</span><span class="court" aria-hidden="true">Clients</span> <span class="n" id="nCli">0</span></button>
+      <button class="tab" role="tab" data-v="messages" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="long">Messages</span><span class="court" aria-hidden="true">Messages</span> <span class="n" id="nMess">0</span></button>
+      <button class="tab" role="tab" data-v="visites" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span class="long">Visites</span><span class="court" aria-hidden="true">Stats</span></button>
+    </div>
+
+    <section id="v-accueil">
+      <div class="bienvenue" id="bienv">
+        <i class="bv-scan" aria-hidden="true"></i>
+        <div>
+          <span class="bv-moment" id="bvMoment">Bonjour</span>
+          <h2 class="bv-titre" id="bvTitre" aria-label="Bienvenue, cher admin">Bienvenue, cher admin</h2>
+          <p class="bv-resume" id="bvResume"></p>
+        </div>
+        <svg class="bv-logo" viewBox="0 0 60 60" aria-hidden="true"><path d="M9 15 H51" stroke="#FFFFFF"/><path d="M30 8.75 V33" stroke="#FFFFFF"/><path d="M30 33 V35 a12 12 0 0 0 12 12" stroke="#00B86B"/><path d="M41 47 H48" stroke="#D99023" stroke-linecap="round"/></svg>
+        <button class="bv-fermer" type="button" id="bvFermer" aria-label="Masquer le message de bienvenue">×</button>
+      </div>
+      <div class="tiles cinq" id="aTiles"></div>
+      <div class="deux">
+        <div class="panel"><h3>À faire</h3><p class="sub">Par ordre d'urgence. Cliquez pour ouvrir la fiche.</p><div class="todo-l" id="aTodo"></div></div>
+        <div class="panel"><h3>Suivi commercial</h3><p class="sub">Toutes les demandes, par statut</p><div class="entonnoir" id="aFunnel"></div><div class="chiffres" id="aChiffres"></div></div>
+      </div>
+      <div class="deux">
+        <div class="panel"><h3>Objectif du mois</h3><p class="sub">Encaissements enregistrés dans l'onglet Clients</p><div id="aObj"></div></div>
+        <div class="panel"><h3>Flux d'activité</h3><p class="sub">Les derniers évènements, toutes sources confondues</p><ul class="flux" id="aFlux"></ul></div>
+      </div>
+      <div class="deux">
+        <div class="panel"><h3>Demandes par semaine</h3><p class="sub">8 dernières semaines. Survolez une barre pour le détail.</p><div class="chart petit" id="aSem"></div><div class="axe" id="aSemAxe"></div><p class="sub" id="aPanier" style="margin:14px 0 0"></p></div>
+        <div class="panel"><h3>D'où viennent vos prospects</h3><p class="sub">Toutes les demandes, par origine</p><div class="rang" id="aOrig"></div><p class="sub" style="margin:18px 0 10px">Par secteur</p><div class="rang" id="aSect"></div></div>
+      </div>
+    </section>
+
+    <section id="v-demandes" hidden>
+      <div class="bar-tools"><div class="chips" id="fDem"></div>
+        <div class="actions"><div class="vue-bascule" id="modeDemB" role="group" aria-label="Affichage des demandes"></div><select class="tri" id="triDem" aria-label="Trier les demandes"><option value="recent">Plus récentes</option><option value="chaleur">Plus chaudes</option></select><button class="btn-s plein" type="button" id="addBtn">+ Ajouter un prospect</button><button class="btn-s" type="button" data-export="demandes">Exporter (Excel)</button><button class="refresh" type="button" data-reload>Actualiser</button></div></div>
+      <div class="liste" id="lDem"></div>
+      <div id="kDem" hidden></div>
+    </section>
+
+    <section id="v-rdv" hidden>
+      <div class="panel">
+        <h3>Bloquer des créneaux</h3>
+        <p class="sub">Congés, rendez-vous ailleurs : les créneaux bloqués n'apparaissent plus dans la prise de rendez-vous du site. Heure de Dakar.</p>
+        <form class="bloc-form" id="blocForm">
+          <div class="fld"><label for="bDu">Du</label><input type="date" id="bDu" required></div>
+          <div class="fld"><label for="bAu">Au (inclus)</label><input type="date" id="bAu"></div>
+          <div class="fld"><label for="bDe">De</label><input type="time" id="bDe" step="1800" value="08:30"></div>
+          <div class="fld"><label for="bA">À</label><input type="time" id="bA" step="1800" value="18:00"></div>
+          <div class="fld"><label class="case"><input type="checkbox" id="bJour" checked> Journée entière</label></div>
+          <div class="fld motif"><label for="bMotif">Motif (visible par vous seul)</label><input type="text" id="bMotif" maxlength="120" placeholder="Ex. : déplacement à Thiès"></div>
+          <button class="btn-s plein" type="submit" id="bBtn">Bloquer</button>
+        </form>
+        <p class="msg" id="bMsg" role="status"></p>
+        <div id="lBloc"></div>
+      </div>
+      <div class="bar-tools"><div class="chips" id="fRdv"></div>
+        <div class="actions"><div class="vue-bascule" id="modeRdvB" role="group" aria-label="Affichage des rendez-vous"></div><button class="btn-s" type="button" data-export="rendez_vous">Exporter (Excel)</button><button class="refresh" type="button" data-reload>Actualiser</button></div></div>
+      <div id="lRdv"></div>
+      <div id="wRdv" hidden></div>
+    </section>
+
+    <section id="v-clients" hidden>
+      <div class="tiles quatre-c" id="cTiles"></div>
+      <div class="bar-tools"><div class="chips" id="fCli"></div>
+        <div class="actions"><button class="btn-s plein" type="button" id="cliNouv">+ Nouveau client</button><button class="btn-s" type="button" data-export="clients">Exporter (Excel)</button><button class="refresh" type="button" data-reload>Actualiser</button></div></div>
+      <div class="liste" id="lCli"></div>
+    </section>
+
+    <section id="v-messages" hidden>
+      <div class="bar-tools"><div class="chips" id="fMess"></div>
+        <div class="actions"><button class="btn-s" type="button" data-export="messages">Exporter (Excel)</button><button class="refresh" type="button" data-reload>Actualiser</button></div></div>
+      <div class="liste" id="lMess"></div>
+    </section>
+
+    <section id="v-visites" hidden>
+      <div class="bar-tools"><div class="chips" id="fPer"></div><button class="refresh" type="button" data-reload>Actualiser</button></div>
+      <div class="tiles quatre-c">
+        <div class="tile"><small>Visites</small><b id="sSes">–</b></div>
+        <div class="tile"><small>Pages vues</small><b id="sVues">–</b></div>
+        <div class="tile"><small>Pages par visite</small><b id="sPpv">–</b></div>
+        <div class="tile"><small>Taux de conversion</small><b id="sConv">–</b><em>demandes du site / visites</em></div>
+      </div>
+      <div class="panel">
+        <h3>Visites par jour</h3>
+        <p class="sub">Une visite = une première page ouverte dans un onglet. Survolez une barre pour le détail.</p>
+        <div class="chart" id="chart"></div>
+        <div class="axe" id="axe"></div>
+      </div>
+      <div class="trois">
+        <div class="panel"><h3>Pages les plus vues</h3><p class="sub">Pages vues</p><div class="rang" id="rPages"></div></div>
+        <div class="panel"><h3>D'où viennent les visiteurs</h3><p class="sub">Visites</p><div class="rang" id="rSources"></div></div>
+        <div class="panel"><h3>Appareils</h3><p class="sub">Visites</p><div class="rang" id="rApp"></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- Ajout manuel d'un prospect (venu par WhatsApp, téléphone, rencontre) -->
+<dialog id="addDlg" aria-labelledby="addTitre">
+  <form id="addForm" method="dialog">
+    <h2 id="addTitre">Ajouter un prospect</h2>
+    <p class="sub">Pour un contact venu hors du site. Aucun e-mail d'alerte n'est envoyé.</p>
+    <div class="grille">
+      <div class="fld"><label for="aEnt">Entreprise *</label><input id="aEnt" required maxlength="160"></div>
+      <div class="fld"><label for="aNom">Nom du contact *</label><input id="aNom" required maxlength="120"></div>
+      <div class="fld"><label for="aTel">Téléphone *</label><input id="aTel" type="tel" inputmode="tel" placeholder="+221 77 000 00 00" minlength="9" maxlength="30" required></div>
+      <div class="fld"><label for="aMail">E-mail</label><input id="aMail" type="email" maxlength="160"></div>
+      <div class="fld"><label for="aSect">Secteur</label><select id="aSect"><option value="">Non précisé</option><option>Banque / microfinance</option><option>Immobilier</option><option>Santé</option><option>Commerce</option><option>Transport / logistique</option><option>Services</option><option>Éducation</option><option>Autre</option></select></div>
+      <div class="fld"><label for="aVille">Ville</label><input id="aVille" maxlength="80" placeholder="Dakar"></div>
+      <div class="fld"><label for="aSrc">Origine</label><select id="aSrc"><option value="whatsapp">WhatsApp</option><option value="telephone">Téléphone</option><option value="rencontre">Rencontre</option><option value="autre">Autre</option></select></div>
+      <div class="fld"><label for="aSt">Statut</label><select id="aSt"><option value="nouvelle">Nouvelle</option><option value="contactee">Contactée</option><option value="devis">Devis envoyé</option></select></div>
+      <div class="fld plein-l"><label for="aBesoin">Besoin</label><textarea id="aBesoin" maxlength="2000" placeholder="Ce que le prospect veut automatiser"></textarea></div>
+    </div>
+    <p class="msg" id="addMsg" role="alert"></p>
+    <div class="dlg-bas"><button class="btn-s" type="button" id="addAnnul">Annuler</button><button class="btn-s plein" type="submit" id="addOk">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<!-- V3 : message WhatsApp prêt à envoyer -->
+<dialog id="waDlg" aria-labelledby="waTitre">
+  <form method="dialog">
+    <div class="dlg-tete"><div><span class="eyebrow-m">WhatsApp · <span class="wa-num" id="waNum"></span></span><h2 id="waTitre">Message</h2></div><button type="button" class="x" data-fermer aria-label="Fermer">×</button></div>
+    <p class="mini-t" style="margin-top:0">Modèle</p>
+    <div class="modeles" id="waMods"></div>
+    <label class="case"><input type="checkbox" id="waWolof"> Commencer par « Nanga def » (salutation en wolof)</label>
+    <div class="fld"><label for="waTxt">Message (modifiable avant l'envoi)</label><textarea id="waTxt" maxlength="2000"></textarea></div>
+    <div class="dlg-bas"><button class="btn-s" type="button" id="waCopie">Copier</button><a class="btn-s plein" id="waGo" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Ouvrir WhatsApp</a></div>
+  </form>
+</dialog>
+
+<!-- V3 : devis imprimable -->
+<dialog id="devisDlg" class="large" aria-labelledby="dvTitre">
+  <form id="devisForm" method="dialog" novalidate>
+    <div class="dlg-tete"><div><span class="eyebrow-m">Nouveau devis</span><h2 id="dvTitre">Créer un devis</h2><p class="sub" id="dvSub" style="margin:0"></p></div><button type="button" class="x" data-fermer aria-label="Fermer">×</button></div>
+    <div class="devis-g">
+      <div>
+        <fieldset class="offres-r" id="dvOffres"></fieldset>
+        <div class="grille trois-c">
+          <div class="fld"><label for="dvInst">Installation (F)</label><input id="dvInst" inputmode="numeric" data-montant></div>
+          <div class="fld"><label for="dvAbo">Abonnement par mois (F)</label><input id="dvAbo" inputmode="numeric" data-montant></div>
+          <div class="fld"><label for="dvHeb">Hébergement</label><select id="dvHeb"><option value="tf">Chez TerangaFlow</option><option value="neuf">Serveur neuf du client</option><option value="existant">Serveur existant du client</option></select></div>
+          <div class="fld" id="dvHebMW"><label for="dvHebM">Hébergement par mois (F)</label><input id="dvHebM" inputmode="numeric" data-montant></div>
+        </div>
+        <label class="case"><input type="checkbox" id="dvTel"> Option standard téléphonique IA (+250 000 F, puis +25 000 F par mois)</label>
+        <p class="mini-t">Lignes supplémentaires</p>
+        <div id="dvLignes"></div>
+        <button type="button" class="btn-s" id="dvAjLigne"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Ajouter une ligne</button>
+        <div class="grille trois-c" style="margin-top:14px">
+          <div class="fld"><label for="dvRem">Remise sur l'installation (%)</label><input id="dvRem" type="number" min="0" max="50" step="1" value="0"></div>
+          <div class="fld"><label for="dvVal">Validité (jours)</label><input id="dvVal" type="number" min="7" max="90" value="30"></div>
+          <div class="fld"><label class="case" style="margin-top:22px"><input type="checkbox" id="dvTva"> Ajouter la TVA (18 %)</label></div>
+        </div>
+        <div class="fld"><label for="dvCond">Conditions (imprimées sur le devis)</label><textarea id="dvCond" maxlength="3000"></textarea></div>
+      </div>
+      <aside class="recap" id="dvRecap" aria-live="polite"></aside>
+    </div>
+    <p class="msg" id="dvMsg" role="alert"></p>
+    <div class="dlg-bas"><button class="btn-s" type="button" data-fermer>Annuler</button><button class="btn-s" type="button" id="dvApercu">Aperçu</button><button class="btn-s plein" type="submit" id="dvOk">Enregistrer et imprimer</button></div>
+  </form>
+</dialog>
+
+<!-- V3 : fiche client -->
+<dialog id="cliDlg" aria-labelledby="cliTitre">
+  <form id="cliForm" method="dialog" novalidate>
+    <div class="dlg-tete"><div><span class="eyebrow-m">Client</span><h2 id="cliTitre">Nouveau client</h2><p class="sub" id="cliSub" style="margin:0"></p></div><button type="button" class="x" data-fermer aria-label="Fermer">×</button></div>
+    <div class="grille">
+      <div class="fld"><label for="cEnt">Entreprise *</label><input id="cEnt" maxlength="160" required></div>
+      <div class="fld"><label for="cCon">Contact</label><input id="cCon" maxlength="120"></div>
+      <div class="fld"><label for="cTel">Téléphone</label><input id="cTel" type="tel" inputmode="tel" maxlength="30" placeholder="+221 77 000 00 00"></div>
+      <div class="fld"><label for="cMail">E-mail</label><input id="cMail" type="email" maxlength="160"></div>
+      <div class="fld"><label for="cOffre">Offre</label><select id="cOffre"><option value="starter">Starter</option><option value="business">Business</option><option value="entreprise">Enterprise</option><option value="sur_mesure">Sur mesure</option></select></div>
+      <div class="fld"><label for="cSt">Statut</label><select id="cSt"><option value="actif">Actif</option><option value="pause">En pause</option><option value="resilie">Résilié</option></select></div>
+      <div class="fld"><label for="cInst">Installation (F)</label><input id="cInst" inputmode="numeric" data-montant></div>
+      <div class="fld"><label for="cAbo">Abonnement par mois (F)</label><input id="cAbo" inputmode="numeric" data-montant></div>
+      <div class="fld"><label for="cHeb">Hébergement par mois (F)</label><input id="cHeb" inputmode="numeric" data-montant placeholder="0 si serveur du client"></div>
+      <div class="fld"><label for="cDebut">Client depuis le</label><input id="cDebut" type="date"></div>
+      <div class="fld"><label for="cJour">Jour de facturation (1 à 28)</label><input id="cJour" type="number" min="1" max="28" value="5"></div>
+      <div class="fld plein-l"><label for="cNotes">Notes</label><textarea id="cNotes" maxlength="5000" placeholder="Workflows installés, accès, contacts techniques…"></textarea></div>
+    </div>
+    <p class="msg" id="cliMsg" role="alert"></p>
+    <div class="dlg-bas"><button class="btn-s danger" type="button" id="cliSuppr" hidden style="margin-right:auto">Supprimer</button><button class="btn-s" type="button" data-fermer>Annuler</button><button class="btn-s plein" type="submit" id="cliOk">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<!-- V3 : paiement reçu -->
+<dialog id="payDlg" aria-labelledby="payTitre">
+  <form id="payForm" method="dialog" novalidate>
+    <div class="dlg-tete"><div><span class="eyebrow-m">Paiement reçu</span><h2 id="payTitre">Encaisser</h2></div><button type="button" class="x" data-fermer aria-label="Fermer">×</button></div>
+    <div class="grille">
+      <div class="fld"><label for="pNat">Nature</label><select id="pNat"><option value="abonnement">Abonnement mensuel</option><option value="installation">Installation</option><option value="autre">Autre</option></select></div>
+      <div class="fld"><label for="pMois">Mois concerné</label><input type="month" id="pMois"></div>
+      <div class="fld"><label for="pMontant">Montant reçu (F)</label><input id="pMontant" inputmode="numeric" data-montant></div>
+      <div class="fld"><label for="pMode">Moyen de paiement</label><select id="pMode"><option value="wave">Wave</option><option value="orange_money">Orange Money</option><option value="virement">Virement</option><option value="especes">Espèces</option><option value="cheque">Chèque</option><option value="autre">Autre</option></select></div>
+      <div class="fld"><label for="pLe">Reçu le</label><input type="date" id="pLe"></div>
+      <div class="fld"><label for="pNote">Référence ou note</label><input id="pNote" maxlength="500" placeholder="Ex. : référence de la transaction"></div>
+    </div>
+    <p class="msg" id="payMsg" role="alert"></p>
+    <div class="dlg-bas"><button class="btn-s" type="button" data-fermer>Annuler</button><button class="btn-s plein" type="submit" id="payOk">Enregistrer le paiement</button></div>
+  </form>
+</dialog>
+
+<!-- V3 : palette de commandes (Ctrl + K) -->
+<dialog id="cmdDlg" aria-label="Palette de commandes">
+  <form method="dialog">
+    <div class="cmd-in"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="cmdQ" type="text" role="combobox" aria-expanded="true" aria-controls="cmdL" aria-autocomplete="list" aria-label="Chercher une action, un prospect, un client" placeholder="Chercher une action, un prospect, un client…" autocomplete="off"><kbd>Échap</kbd></div>
+    <div class="cmd-l" id="cmdL" role="listbox" aria-label="Résultats"></div>
+    <div class="cmd-pied"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span><kbd>/</kbd> recherche rapide</span></div>
+  </form>
+</dialog>
+
+<script>
+const SUPABASE_URL = "https://wervtqwyvofancofbfro.supabase.co";
+const SUPABASE_KEY = "sb_publishable_0HnAI0qtaT8ayVEHcIm0tQ_0WscXYAf";
+const WHATSAPP = "221706380490";
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (iso, o) => new Intl.DateTimeFormat('fr-FR', {timeZone:'Africa/Dakar', ...o}).format(new Date(iso));
+const quand = iso => fmt(iso, {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+const nb = n => new Intl.NumberFormat('fr-FR').format(n);
+
+/* ---------- Session (stockée dans l'onglet seulement) ---------- */
+let S = null;
+try { S = JSON.parse(sessionStorage.getItem('tf-admin') || 'null'); } catch (e) {}
+const save = s => { S = s; try { s ? sessionStorage.setItem('tf-admin', JSON.stringify(s)) : sessionStorage.removeItem('tf-admin'); } catch (e) {} };
+
+async function auth(grant, body) {
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, {
+    method:'POST', headers:{apikey:SUPABASE_KEY, 'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error_description || j.msg || j.error || 'Erreur ' + r.status);
+  return {access:j.access_token, refresh:j.refresh_token, exp:Date.now() + (j.expires_in - 60) * 1000, email:j.user && j.user.email};
+}
+async function api(path, init = {}) {
+  if (S && Date.now() > S.exp) {
+    try { save({...await auth('refresh_token', {refresh_token:S.refresh}), email:S.email}); } catch (e) { return deconnecter('Session expirée, reconnectez-vous.'); }
+  }
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {...init,
+    headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + S.access, 'Content-Type':'application/json', ...(init.headers || {})}});
+  if (r.status === 401) return deconnecter('Session expirée, reconnectez-vous.');
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || 'Erreur ' + r.status);
+  return r.status === 204 ? null : r.json();
+}
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = $('lBtn'); b.disabled = true; b.textContent = 'Connexion…'; $('lMsg').textContent = '';
+  try {
+    save(await auth('password', {email:$('lMail').value.trim(), password:$('lPass').value}));
+    $('lPass').value = '';
+    await ouvrir();
+  } catch (err) {
+    $('lMsg').textContent = /invalid/i.test(err.message) ? 'E-mail ou mot de passe incorrect.' : err.message;
+  } finally { b.disabled = false; b.textContent = 'Se connecter'; }
+});
+function deconnecter(msg) {
+  try { sessionStorage.removeItem('tf-bv-masque'); } catch (e) {}
+  save(null); ecran('login'); $('lMsg').textContent = msg || '';
+  return new Promise(() => {});
+}
+
+/* ---------- Double authentification (Supabase MFA TOTP) ----------
+   La base n'accepte la lecture des données qu'avec une session « aal2 » (mot de passe + code).
+   Première connexion : inscription par QR code. Ensuite : code à 6 chiffres à chaque connexion. */
+const aal = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal; } catch (e) { return null; } };
+const authApi = async (path, token, init = {}) => {
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, {...init,
+    headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + token, 'Content-Type':'application/json', ...(init.headers || {})}});
+  const j = r.status === 204 ? {} : await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.msg || j.message || j.error_description || 'Erreur ' + r.status); e.code = j.error_code || j.code; e.status = r.status; throw e; }
+  return j;
+};
+const totpVerifies = u => (u.factors || []).filter(f => f.factor_type === 'totp' && f.status === 'verified');
+// Renvoie une nouvelle session aal2 à partir d'une session aal1 et d'un code.
+async function verifierCode(token, factorId, code) {
+  const ch = await authApi(`factors/${factorId}/challenge`, token, {method:'POST', body:'{}'});
+  const j = await authApi(`factors/${factorId}/verify`, token, {method:'POST', body:JSON.stringify({challenge_id:ch.id, code})});
+  return {access:j.access_token, refresh:j.refresh_token, exp:Date.now() + (j.expires_in - 60) * 1000, email:j.user && j.user.email};
+}
+const messageCode = e => e.code === 'mfa_verification_failed' || /invalid/i.test(e.message)
+  ? 'Code incorrect ou expiré. Attendez le code suivant et réessayez.' : e.message;
+
+let MFA = null; // {factorId, inscription}
+async function etapeMfa() {
+  ecran('mfa'); $('mfaCode').value = ''; $('mfaMsg').textContent = ''; $('mfaQr').hidden = true;
+  try {
+    const u = await authApi('user', S.access);
+    const ok = totpVerifies(u);
+    if (ok.length) {
+      MFA = {factorId:ok[0].id, inscription:false};
+      $('mfaTitle').textContent = 'Code de vérification';
+      $('mfaIntro').textContent = "Ouvrez votre application d'authentification et saisissez le code à 6 chiffres affiché pour TerangaFlow.";
+    } else {
+      // Supprime une inscription commencée mais jamais validée, puis en crée une neuve.
+      for (const f of (u.factors || []).filter(f => f.status !== 'verified')) await authApi(`factors/${f.id}`, S.access, {method:'DELETE'}).catch(() => {});
+      const f = await authApi('factors', S.access, {method:'POST', body:JSON.stringify({factor_type:'totp', issuer:'TerangaFlow', friendly_name:'Téléphone ' + new Date().toISOString().slice(0, 10)})});
+      MFA = {factorId:f.id, inscription:true};
+      $('mfaTitle').textContent = 'Activez la double authentification';
+      $('mfaIntro').textContent = 'Pour protéger les demandes de vos prospects, chaque connexion demandera désormais un code affiché par une application sur votre téléphone. Cette étape ne se fait qu\'une fois.';
+      $('mfaImg').src = f.totp.qr_code; $('mfaSecret').textContent = f.totp.secret; $('mfaQr').hidden = false;
+    }
+    $('mfaCode').focus();
+  } catch (e) { deconnecter('Vérification impossible : ' + e.message); }
+}
+$('mfa').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('mfaCode').value.replace(/\D/g, ''), b = $('mfaBtn'), m = $('mfaMsg');
+  if (code.length !== 6) { m.textContent = 'Le code contient 6 chiffres.'; return $('mfaCode').focus(); }
+  b.disabled = true; b.textContent = 'Vérification…'; m.textContent = '';
+  try {
+    save(await verifierCode(S.access, MFA.factorId, code));
+    MFA = null; $('mfaQr').hidden = true; $('mfaImg').removeAttribute('src'); $('mfaSecret').textContent = '';
+    await ouvrir();
+  } catch (err) { m.textContent = messageCode(err); $('mfaCode').select(); }
+  finally { b.disabled = false; b.textContent = 'Valider'; }
+});
+$('mfaCode').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); });
+$('rCode').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); });
+$('mfaOut').addEventListener('click', () => deconnecter());
+
+/* ---------- Écrans : connexion, oubli, nouveau mot de passe, confirmation, tableau de bord ---------- */
+function ecran(id) {
+  ['login','forgot','reset','done','mfa','dash'].forEach(v => $(v).hidden = v !== id);
+  $('who').hidden = id !== 'dash';
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#lForgot')) { $('fMail').value = $('lMail').value; $('fMsg').textContent = ''; ecran('forgot'); $('fMail').focus(); }
+  if (e.target.closest('[data-back]')) { $('lMsg').textContent = ''; ecran('login'); $('lMail').focus(); }
+});
+
+/* Mot de passe oublié = resetPasswordForEmail(email, { redirectTo }) de supabase-js, appelé ici en REST.
+   L'URL doit figurer dans Supabase > Authentication > URL Configuration > Redirect URLs. */
+const RESET_REDIRECT = 'https://terangaflow-alpha.vercel.app/admin.html';
+$('forgot').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = $('fBtn'), m = $('fMsg'); b.disabled = true; m.className = 'msg'; m.textContent = '';
+  try {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/recover?redirect_to=${encodeURIComponent(RESET_REDIRECT)}`, {
+      method:'POST', headers:{apikey:SUPABASE_KEY, 'Content-Type':'application/json'},
+      body:JSON.stringify({email:$('fMail').value.trim()})});
+    if (r.status === 429) throw new Error("Trop de demandes d'e-mail. Attendez environ une heure avant de réessayer.");
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).msg || 'Erreur ' + r.status);
+    m.className = 'msg ok';
+    m.textContent = "Si ce compte existe, un lien vient de partir. Ouvrez l'e-mail le plus récent (pensez aux spams) : le lien n'est valable qu'une fois.";
+  } catch (err) { m.textContent = err.message; }
+  finally { b.disabled = false; }
+});
+
+/* Retour du lien : Supabase ajoute #access_token=…&type=recovery (ou #error_code=… si le lien est périmé). */
+let REC = null;
+function lireRetourSupabase() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (!h.has('access_token') && !h.has('error_code') && !h.has('error')) return false;
+  history.replaceState(null, '', location.pathname); // retire les jetons de la barre d'adresse et de l'historique
+  if (h.get('error') || h.get('error_code')) {
+    ecran('forgot');
+    $('fMsg').className = 'msg';
+    $('fMsg').textContent = h.get('error_code') === 'otp_expired'
+      ? 'Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau ci-dessous.'
+      : 'Le lien n\'a pas pu être vérifié (' + (h.get('error_description') || h.get('error')).replace(/\+/g, ' ') + '). Demandez-en un nouveau.';
+    return true;
+  }
+  if (h.get('type') !== 'recovery') return false;
+  REC = {access:h.get('access_token'), refresh:h.get('refresh_token')};
+  ecran('reset'); $('rMailTxt').textContent = '…';
+  fetch(`${SUPABASE_URL}/auth/v1/user`, {headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + REC.access}})
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(u => {
+      $('rMailTxt').textContent = u.email;
+      // Double authentification active : Supabase exige le code avant de changer le mot de passe.
+      const f = totpVerifies(u)[0]; REC.factorId = f ? f.id : null;
+      $('rCodeWrap').hidden = !f; $('rCode').required = !!f;
+      $('rPass').focus();
+    })
+    .catch(() => { REC = null; ecran('forgot'); $('fMsg').textContent = 'Ce lien n\'est plus valable. Demandez-en un nouveau.'; });
+  return true;
+}
+$('reset').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p1 = $('rPass').value, p2 = $('rPass2').value, m = $('rMsg'), b = $('rBtn');
+  m.textContent = '';
+  if (p1.length < 8) { m.textContent = 'Le mot de passe doit contenir au moins 8 caractères.'; return $('rPass').focus(); }
+  if (p1 !== p2) { m.textContent = 'Les deux mots de passe ne sont pas identiques.'; return $('rPass2').focus(); }
+  if (!REC) { m.textContent = 'Session de réinitialisation absente. Demandez un nouveau lien.'; return; }
+  if (REC.factorId && $('rCode').value.length !== 6) { m.textContent = 'Saisissez le code à 6 chiffres de votre application.'; return $('rCode').focus(); }
+  b.disabled = true; b.textContent = 'Enregistrement…';
+  try {
+    if (REC.factorId) {
+      try { REC = {...REC, ...(await verifierCode(REC.access, REC.factorId, $('rCode').value))}; }
+      catch (err) { throw new Error(messageCode(err)); }
+    }
+    // Équivalent REST de supabase.auth.updateUser({ password })
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {method:'PUT',
+      headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + REC.access, 'Content-Type':'application/json'},
+      body:JSON.stringify({password:p1})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const code = j.error_code || j.code;
+      throw new Error(code === 'same_password' ? 'Ce mot de passe est identique à l\'ancien. Choisissez-en un autre.'
+        : code === 'weak_password' ? 'Mot de passe trop faible. Allongez-le ou mélangez lettres, chiffres et symboles.'
+        : r.status === 401 ? 'Le lien a expiré pendant la saisie. Demandez-en un nouveau.'
+        : (j.msg || j.message || 'Erreur ' + r.status));
+    }
+    // Ferme la session de récupération : l'utilisateur se reconnecte avec le nouveau mot de passe.
+    await fetch(`${SUPABASE_URL}/auth/v1/logout?scope=local`, {method:'POST', headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + REC.access}}).catch(() => {});
+    REC = null; $('rPass').value = $('rPass2').value = $('rCode').value = ''; save(null);
+    $('lMail').value = $('rMailTxt').textContent;
+    ecran('done');
+  } catch (err) { m.textContent = err.message; }
+  finally { b.disabled = false; b.textContent = 'Enregistrer le mot de passe'; }
+});
+$('logout').addEventListener('click', () => deconnecter());
+
+/* ---------- Données ---------- */
+const ST_DEM = [['nouvelle','Nouvelle'],['contactee','Contactée'],['devis','Devis envoyé'],['gagnee','Gagnée'],['perdue','Perdue']];
+const ST_RDV = [['demande','À confirmer'],['confirme','Confirmé'],['fait','Fait'],['annule','Annulé']];
+const ST_MSG = [['nouveau','Nouveau'],['traite','Traité']];
+const SOURCES = {site:'Site', whatsapp:'WhatsApp', telephone:'Téléphone', rencontre:'Rencontre', autre:'Autre'};
+const libelle = (list, v) => (list.find(x => x[0] === v) || [v, v || '–'])[1];
+let D = [], R = [], M = [], B = [], C = [], P = [], DV = [], fDem = 'tous', fRdv = 'avenir', fMsg = 'tous', per = 30, vue = 'accueil', q = '', visites7 = null;
+let connus = null;                 // identifiants déjà vus, pour signaler les nouveautés
+const ouverts = new Set();         // fiches dont le détail est ouvert (conservé entre deux affichages)
+const fcfa = n => nb(n) + ' FCFA';
+const aujourdhui = () => new Date().toISOString().slice(0, 10); // Dakar = UTC
+const depuis = iso => { const h = (Date.now() - new Date(iso)) / 36e5;
+  return h < 1 ? "à l'instant" : h < 24 ? `il y a ${Math.floor(h)} h` : `il y a ${Math.floor(h / 24)} j`; };
+const jourFr = d => fmt(d + 'T12:00:00Z', {weekday:'short', day:'numeric', month:'short'});
+
+async function ouvrir() {
+  if (aal(S.access) !== 'aal2') return etapeMfa(); // mot de passe seul : code exigé
+  ecran('dash'); $('whoMail').textContent = S.email || '';
+  try { localStorage.setItem('tf-nosuivi', '1'); } catch (e) {} // vos propres visites ne sont plus comptées sur cet appareil
+  majNotifBtn(); bienvenue();
+  await charger();
+}
+async function charger(silencieux) {
+  try {
+    const [d, r, m, b, cl, pa, dv] = await Promise.all([
+      api('demandes?select=*&order=created_at.desc&limit=1000'),
+      api('rendez_vous?select=*&order=debut.asc&limit=1000'),
+      api('messages?select=*&order=created_at.desc&limit=1000'),
+      api(`indisponibilites?select=*&fin=gte.${new Date(Date.now() - 864e5).toISOString()}&order=debut.asc`),
+      api('clients?select=*&order=created_at.desc&limit=1000').catch(() => []),
+      api('paiements?select=*&order=created_at.desc&limit=5000').catch(() => []),
+      api('devis?select=*&order=created_at.desc&limit=1000').catch(() => [])]);
+    signalerNouveautes(d, r, m, silencieux);
+    D = d; R = r; M = m; B = b; C = cl; P = pa; DV = dv;
+    if (!D.length && !R.length && !M.length) await verifierAdmin();
+    api('rpc/stats_visites', {method:'POST', body:'{"jours":7}'}).then(s => { visites7 = s; dessinerAccueil(); }).catch(() => {});
+    tout();
+    if (vue === 'visites') await stats();
+    $('majTxt').textContent = 'À jour à ' + fmt(new Date().toISOString(), {hour:'2-digit', minute:'2-digit'});
+  } catch (e) { if (!silencieux) alert('Chargement impossible : ' + e.message); }
+}
+function tout() { dessinerAccueil(); dessinerDem(); dessinerRdv(); dessinerClients(); dessinerMsg(); dessinerBlocs(); }
+async function verifierAdmin() {
+  // Une liste vide peut aussi vouloir dire « compte non autorisé » : stats_visites le dit clairement.
+  try { await api('rpc/stats_visites', {method:'POST', body:'{"jours":1}'}); }
+  catch (e) { if (/acces refuse/i.test(e.message)) { await deconnecter("Ce compte n'est pas autorisé à voir le tableau de bord."); } }
+}
+async function patch(table, id, champs) {
+  await api(`${table}?id=eq.${id}`, {method:'PATCH', headers:{Prefer:'return=minimal'}, body:JSON.stringify(champs)});
+  Object.assign(({demandes:D, rendez_vous:R, messages:M, clients:C})[table].find(x => x.id === id), champs);
+}
+async function maj(table, id, statut, sel) {
+  sel.disabled = true;
+  try { await patch(table, id, {statut}); tout(); }
+  catch (e) { alert('Mise à jour impossible : ' + e.message); sel.disabled = false; }
+}
+
+/* ---------- Bandeau de bienvenue animé ---------- */
+function bienvenue() {
+  const b = $('bienv'); if (!b) return;
+  try { if (sessionStorage.getItem('tf-bv-masque')) { b.hidden = true; return; } } catch (e) {}
+  b.hidden = false;
+  const h = +fmt(new Date().toISOString(), {hour:'2-digit', hour12:false});
+  $('bvMoment').textContent = (h >= 5 && h < 12 ? 'Bonjour' : h < 18 && h >= 12 ? 'Bon après-midi' : 'Bonsoir') + ' · ' + fmt(new Date().toISOString(), {weekday:'long', day:'numeric', month:'long'});
+  // Chaque lettre entre l'une après l'autre ; « admin » brille aux couleurs de la marque.
+  let i = 0;
+  const lettres = (t, cls) => [...t].map(c => `<span class="l${cls ? ' ' + cls : ''}" style="--i:${i++}">${c === ' ' ? ' ' : esc(c)}</span>`).join('');
+  const t = $('bvTitre'); t.innerHTML = lettres('Bienvenue, cher ') + lettres('admin', 'brille');
+  t.querySelectorAll('.l').forEach(l => l.setAttribute('aria-hidden', 'true'));
+  // Relance l'animation (si le bandeau était déjà affiché)
+  b.querySelectorAll('.bv-resume, .bv-logo path').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+}
+function resumeBienvenue() {
+  const el = $('bvResume'); if (!el) return;
+  const n = $('aTodo') ? $('aTodo').querySelectorAll('.todo').length : 0;
+  el.innerHTML = n ? `Vous avez <b>${n} chose${n > 1 ? 's' : ''} à traiter</b> aujourd'hui. Tout est prêt ci-dessous.` : 'Rien d\'urgent aujourd\'hui : <b>tout est à jour</b>.';
+}
+$('bvFermer').addEventListener('click', () => { $('bienv').hidden = true; try { sessionStorage.setItem('tf-bv-masque', '1'); } catch (e) {} });
+
+/* ---------- Recherche (une seule case pour tous les onglets) ---------- */
+const norm = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const trouve = (x, champs) => !q || champs.some(c => norm(Array.isArray(x[c]) ? x[c].join(' ') : x[c]).includes(q)
+  || (c === 'telephone' && q.replace(/\D/g, '').length > 2 && String(x[c] || '').replace(/\D/g, '').includes(q.replace(/\D/g, ''))));
+const CH_DEM = ['entreprise','nom','telephone','email','ville','secteur','besoin','notes','fonction'];
+const CH_RDV = ['nom','entreprise','telephone','email','sujet'];
+const CH_MSG = ['nom','entreprise','email','message'];
+let tq; $('q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { q = norm(e.target.value.trim()); tout(); }, 150); });
+
+/* ---------- Vue d'ensemble ---------- */
+function dessinerAccueil() {
+  const now = Date.now(), auj = aujourdhui(), fin7 = now + 7 * 864e5;
+  const nouv = D.filter(x => x.statut === 'nouvelle');
+  const actives = x => !['gagnee','perdue'].includes(x.statut);
+  const relances = D.filter(x => x.relance_le && x.relance_le <= auj && actives(x));
+  const rdv7 = R.filter(x => x.statut !== 'annule' && new Date(x.debut) >= now - 30 * 60e3 && new Date(x.debut) < fin7);
+  const aConf = R.filter(x => x.statut === 'demande' && new Date(x.debut) >= now);
+  const nonLus = M.filter(x => x.statut === 'nouveau');
+  const tile = (titre, val, sous, go, alerte) => `<div class="tile ${alerte ? 'alerte' : ''}"><small>${titre}</small><b ${typeof val === 'number' ? `data-n="${val}"` : ''}>${val}</b><em>${sous}</em><button class="lien-tile" type="button" data-go="${go}" aria-label="${titre} : ${val}. Ouvrir"></button></div>`;
+  $('aTiles').innerHTML =
+    tile('Demandes à traiter', nouv.length, nouv.length ? 'la plus ancienne ' + depuis(nouv[nouv.length - 1].created_at) : 'tout est traité', 'demandes:nouvelle', nouv.length > 0) +
+    tile('Relances du jour', relances.length, relances.length ? 'à faire aujourd\'hui' : 'aucune en retard', 'demandes:relance', relances.length > 0) +
+    tile('Rendez-vous sur 7 jours', rdv7.length, aConf.length ? aConf.length + ' à confirmer' : 'tous confirmés', 'rdv:avenir', aConf.length > 0) +
+    tile('Messages non lus', nonLus.length, M.length + ' au total', 'messages:nouveau', nonLus.length > 0) +
+    tile('Revenu mensuel', court(C.filter(c => c.statut === 'actif').reduce((s, c) => s + mensuelCli(c), 0)), C.filter(c => c.statut === 'actif').length + ' client(s) actif(s)', 'clients:actif', false);
+  animerCompteurs($('aTiles'));
+
+  // À faire, du plus urgent au moins urgent
+  const T = [];
+  R.filter(x => x.statut !== 'annule' && fmt(x.debut, {year:'numeric', month:'2-digit', day:'2-digit'}) === fmt(new Date().toISOString(), {year:'numeric', month:'2-digit', day:'2-digit'}) && new Date(x.debut) >= now - 30 * 60e3)
+    .forEach(x => T.push({c:'rouge', t:`Rendez-vous à ${fmt(x.debut, {hour:'2-digit', minute:'2-digit'})} avec ${x.nom}`, s:[x.entreprise, x.canal].filter(Boolean).join(' · '), q:"aujourd'hui", go:'rdv', id:x.id}));
+  aConf.forEach(x => T.push({c:'or', t:`Confirmer le rendez-vous de ${x.nom}`, s:fmt(x.debut, {weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}), q:depuis(x.created_at), go:'rdv', id:x.id}));
+  [...nouv].reverse().forEach(x => T.push({c:'or', t:`Rappeler ${x.nom} (${x.entreprise})`, s:'Nouvelle demande' + (x.secteur ? ' · ' + x.secteur : ''), q:depuis(x.created_at), go:'demandes', id:x.id}));
+  relances.sort((a, b) => a.relance_le.localeCompare(b.relance_le)).forEach(x => T.push({c:x.relance_le < auj ? 'rouge' : 'bleu', t:`Relancer ${x.nom} (${x.entreprise})`, s:libelle(ST_DEM, x.statut) + (x.montant_devis ? ' · ' + fcfa(x.montant_devis) : ''), q:x.relance_le < auj ? 'prévue ' + jourFr(x.relance_le) : "aujourd'hui", go:'demandes', id:x.id}));
+  C.filter(c => c.statut === 'actif').forEach(c => { const e = etatMois(c), ech = aujourdhui().slice(0, 8) + String(c.jour_facturation).padStart(2, '0');
+    if (e.k === 'retard' || (e.k === 'attente' && ech <= plusJours(3))) T.push({c:e.k === 'retard' ? 'rouge' : 'or', t:`Encaisser ${c.entreprise}`, s:fcfa(mensuelCli(c)) + ' · ' + e.t, q:e.k === 'retard' ? 'en retard' : 'bientôt', go:'clients', id:c.id}); });
+  nonLus.forEach(x => T.push({c:'bleu', t:`Répondre à ${x.nom}`, s:x.message.slice(0, 90) + (x.message.length > 90 ? '…' : ''), q:depuis(x.created_at), go:'messages', id:x.id}));
+  $('aTodo').innerHTML = T.length ? T.slice(0, 12).map(x => `<button class="todo" type="button" data-go="${x.go}" data-id="${x.id}"><i class="${x.c}"></i><b>${esc(x.t)}</b><span class="q">${esc(x.q)}</span><small>${esc(x.s)}</small></button>`).join('')
+    + (T.length > 12 ? `<p class="sub">Et ${T.length - 12} autre${T.length > 13 ? 's' : ''}.</p>` : '')
+    : '<div class="vide">Rien d\'urgent. Bon moment pour prospecter.</div>';
+
+  // Entonnoir commercial
+  const max = Math.max(1, ...ST_DEM.map(([v]) => D.filter(x => x.statut === v).length));
+  $('aFunnel').innerHTML = ST_DEM.map(([v, l]) => { const n = D.filter(x => x.statut === v).length;
+    return `<div><span>${l}</span><em><i style="width:${n / max * 100}%"></i></em><b>${n}</b></div>`; }).join('');
+  const gagnees = D.filter(x => x.statut === 'gagnee'), perdues = D.filter(x => x.statut === 'perdue');
+  const enCours = D.filter(x => x.statut === 'devis' && x.montant_devis).reduce((s, x) => s + x.montant_devis, 0);
+  const signe = gagnees.filter(x => x.montant_devis).reduce((s, x) => s + x.montant_devis, 0);
+  const dem7 = D.filter(x => new Date(x.created_at) >= now - 7 * 864e5 && (x.source || 'site') === 'site').length;
+  const lignes = [
+    ['Devis en attente', enCours ? fcfa(enCours) : '–'],
+    ['Montant signé', signe ? fcfa(signe) : '–'],
+    ['Taux de réussite', gagnees.length + perdues.length ? Math.round(gagnees.length / (gagnees.length + perdues.length) * 100) + ' % (' + gagnees.length + ' sur ' + (gagnees.length + perdues.length) + ')' : '–'],
+    ['Visites du site (7 j)', visites7 ? nb(visites7.sessions) : '…'],
+    ['Demandes du site (7 j)', dem7 + (visites7 && visites7.sessions ? ' · ' + (dem7 / visites7.sessions * 100).toLocaleString('fr-FR', {maximumFractionDigits:1}) + ' % des visites' : '')]];
+  $('aChiffres').innerHTML = lignes.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+  dessinerAccueilV3();
+  resumeBienvenue();
+}
+function aller(go, id) {
+  const [v, f] = go.split(':');
+  if (v === 'demandes') { fDem = f || 'tous'; if (id) modeDem = 'liste'; }
+  else if (v === 'rdv') { const x = id && R.find(r => r.id === id); fRdv = f || (x && x.statut === 'annule' ? 'annule' : x && new Date(x.debut) < Date.now() - 30 * 60e3 ? 'passes' : 'avenir'); if (id) modeRdv = 'liste'; }
+  else if (v === 'messages') { fMsg = f || 'tous'; }
+  else if (v === 'clients') { fCli = f || (id ? 'tous' : fCli); }
+  if (id) { q = ''; $('q').value = ''; if (v === 'demandes') ouverts.add(id); }
+  tout(); choisirVue(v);
+  if (id) { const el = document.querySelector(`#v-${v} [data-id="${id}"]`); if (el) { el.scrollIntoView({block:'center', behavior:'smooth'}); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1700); } }
+  else scrollTo({top:0, behavior:'smooth'});
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) aller(b.dataset.go, b.dataset.id); });
+
+/* ---------- Messages « Écrire à Christian » ---------- */
+function dessinerMsg() {
+  const n = M.filter(x => x.statut === 'nouveau').length;
+  $('nMess').textContent = n; $('nMess').classList.toggle('hot', n > 0);
+  const Q = M.filter(x => trouve(x, CH_MSG));
+  $('fMess').innerHTML = [['tous','Tous'], ...ST_MSG].map(([v, l]) =>
+    `<button class="chip" data-f="${v}" aria-pressed="${fMsg === v}">${l} <i>${v === 'tous' ? Q.length : Q.filter(x => x.statut === v).length}</i></button>`).join('');
+  const L = Q.filter(x => fMsg === 'tous' || x.statut === fMsg);
+  $('lMess').innerHTML = L.length ? L.map(x => `<article class="fiche-d ${x.statut === 'nouveau' ? 'nouv' : ''}" data-id="${x.id}">
+      <h3>${esc(x.nom)}</h3>
+      <div class="cote"><span class="date">${quand(x.created_at)}</span>${select('messages', x, ST_MSG)}</div>
+      <div class="meta">${x.entreprise ? esc(x.entreprise) + ' · ' : ''}${esc(x.email)}</div>
+      <p class="corps">${esc(x.message)}</p>
+      <div class="contacts">
+        <a class="wa" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(x.email)}&su=${encodeURIComponent('Re : votre message à TerangaFlow')}&body=${encodeURIComponent('Bonjour ' + x.nom.split(' ')[0] + ',\n\n\n\n> ' + x.message.replace(/\n/g, '\n> '))}" target="_blank" rel="noopener">Répondre dans Gmail</a>
+        <a href="#" data-copier="${esc(x.email)}">Copier l'adresse</a>
+      </div>
+    </article>`).join('') : `<div class="vide">${q ? 'Aucun message ne correspond à la recherche.' : M.length ? 'Aucun message avec ce statut.' : "Aucun message pour l'instant. Ceux envoyés avec « Écrire à Christian » apparaîtront ici, en plus de l'e-mail que vous recevez."}</div>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copier]'); if (!b) return;
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(b.dataset.copier); b.textContent = 'Adresse copiée'; }
+  catch (err) { b.textContent = b.dataset.copier; }
+  setTimeout(() => { b.textContent = "Copier l'adresse"; }, 2500);
+});
+
+/* ---------- Demandes ---------- */
+function contacts(x, texte) {
+  const tel = waTel(x.telephone);
+  return `<div class="contacts">
+    ${tel ? `<a class="wa" href="https://wa.me/${tel}?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">WhatsApp ${esc(x.telephone)}</a><a href="tel:+${tel}">Appeler</a>` : ''}
+    ${x.email ? `<a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(x.email)}" target="_blank" rel="noopener">${esc(x.email)}</a>` : ''}</div>`;
+}
+const select = (table, x, list) => `<select aria-label="Statut" data-t="${table}" data-id="${x.id}">${list.map(([v, l]) => `<option value="${v}" ${x.statut === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+const kv = rows => `<dl class="kv">${rows.filter(r => r[1] && (!Array.isArray(r[1]) || r[1].length)).map(([k, v]) =>
+  `<dt>${k}</dt><dd>${Array.isArray(v) ? `<span class="tags">${v.map(t => `<span>${esc(t)}</span>`).join('')}</span>` : esc(v)}</dd>`).join('')}</dl>`;
+const relanceDue = x => x.relance_le && x.relance_le <= aujourdhui() && !['gagnee','perdue'].includes(x.statut);
+
+function dessinerDem() {
+  const n = D.filter(x => x.statut === 'nouvelle').length;
+  $('nDem').textContent = n; $('nDem').classList.toggle('hot', n > 0);
+  const Q = D.filter(x => trouve(x, CH_DEM));
+  $('modeDemB').innerHTML = bascule('dem', modeDem, [['liste','Liste','i-list'], ['colonnes','Colonnes','i-cols']]);
+  const kan = modeDem === 'colonnes';
+  $('lDem').hidden = $('fDem').hidden = $('triDem').hidden = kan; $('kDem').hidden = !kan;
+  if (kan) { dessinerKanban(Q); return; }
+  const doublon = testeurDoublons();
+  const nbRel = Q.filter(relanceDue).length;
+  $('fDem').innerHTML = [['tous','Toutes'], ...ST_DEM, ['relance','Relance due']].filter(([v]) => v !== 'relance' || nbRel || fDem === 'relance').map(([v, l]) =>
+    `<button class="chip" data-f="${v}" aria-pressed="${fDem === v}">${l} <i>${v === 'tous' ? Q.length : v === 'relance' ? nbRel : Q.filter(x => x.statut === v).length}</i></button>`).join('');
+  const L = Q.filter(x => fDem === 'tous' || (fDem === 'relance' ? relanceDue(x) : x.statut === fDem));
+  if (triDem === 'chaleur') L.sort((a, b) => chaleur(b) - chaleur(a) || b.created_at.localeCompare(a.created_at));
+  const auj = aujourdhui();
+  $('lDem').innerHTML = L.length ? L.map(x => {
+    const badges = [
+      badgeChaleur(x),
+      doublon(x) ? `<button type="button" class="badge rouge" data-doublon="${esc(x.telephone || x.email)}" title="Une autre fiche a le même téléphone ou le même e-mail. Cliquez pour les afficher.">Doublon possible</button>` : '',
+      x.source && x.source !== 'site' ? `<span class="badge">${SOURCES[x.source] || x.source}</span>` : '',
+      x.montant_devis ? `<span class="badge vert">${fcfa(x.montant_devis)}</span>` : '',
+      x.relance_le && !['gagnee','perdue'].includes(x.statut) ? `<span class="badge ${x.relance_le < auj ? 'rouge' : x.relance_le === auj ? 'or' : ''}">Relance ${x.relance_le === auj ? "aujourd'hui" : jourFr(x.relance_le)}</span>` : ''].join('');
+    return `<article class="fiche-d ${x.statut === 'nouvelle' ? 'nouv' : ''}" data-id="${x.id}">
+      <h3>${esc(x.entreprise)}${badges}</h3>
+      <div class="cote"><span class="date">${quand(x.created_at)}</span>${select('demandes', x, ST_DEM)}</div>
+      <div class="meta">${esc([x.secteur, x.taille && x.taille + ' pers.', x.ville].filter(Boolean).join(' · '))}<br><strong style="color:var(--ink)">${esc(x.nom)}</strong>${x.fonction ? ' · ' + esc(x.fonction) : ''}${x.canal ? ' · préfère : ' + esc(x.canal) : ''}</div>
+      ${x.notes ? `<p class="corps">${esc(x.notes)}</p>` : ''}
+      ${contacts(x, `Bonjour ${x.nom.split(' ')[0]}, c'est Christian de TerangaFlow. Merci pour votre demande d'audit.`)}
+      ${actionsDem(x)}
+      <details class="det" data-hist="${x.id}" ${ouverts.has(x.id) ? 'open' : ''}><summary>Suivi, notes et historique</summary>
+        <form class="suivi" data-id="${x.id}">
+          <div class="plein-l"><label for="n-${x.id}">Notes internes</label><textarea id="n-${x.id}" name="notes" maxlength="5000" placeholder="Ce qui a été dit, prochaine étape, objections…">${esc(x.notes)}</textarea></div>
+          <div><label for="r-${x.id}">Date de relance</label><input type="date" id="r-${x.id}" name="relance_le" value="${x.relance_le || ''}"></div>
+          <div><label for="m-${x.id}">Montant du devis (FCFA)</label><input type="text" inputmode="numeric" id="m-${x.id}" name="montant_devis" value="${x.montant_devis ? nb(x.montant_devis) : ''}" placeholder="Ex. : 450 000"></div>
+          <div class="bas"><button class="btn-s plein" type="submit">Enregistrer</button><span class="ok" role="status"></span></div>
+        </form>
+        <p class="sub" style="margin:16px 0 0;font-weight:600;color:var(--ink)">Historique des statuts</p>
+        <ul class="hist" id="h-${x.id}"><li><time>…</time>Chargement de l'historique</li></ul>
+        ${kv([['À automatiser', x.processus], ['Outils', x.outils], ['Description', x.besoin], ['Budget', x.budget], ['Démarrage', x.delai], ['Site web', x.site_web], ['Origine', SOURCES[x.source] || x.source]])}
+      </details>
+    </article>`; }).join('') : `<div class="vide">${q ? 'Aucune demande ne correspond à la recherche.' : D.length ? 'Aucune demande avec ce statut.' : "Aucune demande pour l'instant. Elles apparaîtront ici dès que le formulaire du site sera utilisé."}</div>`;
+  L.filter(x => ouverts.has(x.id)).forEach(x => chargerHist(x.id));
+}
+async function chargerHist(id) {
+  const ul = $('h-' + id); if (!ul) return;
+  try {
+    const h = await api(`demandes_historique?select=created_at,ancien,nouveau&demande_id=eq.${id}&order=created_at.asc`);
+    const el = $('h-' + id); if (!el) return;
+    el.innerHTML = h.length ? h.map(e => `<li><time>${quand(e.created_at)}</time><span>${e.ancien ? libelle(ST_DEM, e.ancien) + ' → ' : 'Créée : '}<b>${libelle(ST_DEM, e.nouveau)}</b></span></li>`).join('') : '<li>Pas d\'historique.</li>';
+  } catch (e) { ul.innerHTML = `<li>Historique indisponible : ${esc(e.message)}</li>`; }
+}
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches || !d.matches('details[data-hist]')) return;
+  const id = d.dataset.hist;
+  if (d.open) { ouverts.add(id); chargerHist(id); } else ouverts.delete(id);
+}, true);
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('form.suivi'); if (!f) return;
+  e.preventDefault();
+  const id = f.dataset.id, b = f.querySelector('button'), ok = f.querySelector('.ok');
+  const m = f.montant_devis.value.replace(/\D/g, '');
+  const champs = {notes:f.notes.value.trim() || null, relance_le:f.relance_le.value || null, montant_devis:m ? +m : null};
+  b.disabled = true; ok.textContent = '';
+  try { await patch('demandes', id, champs); tout(); const o = document.querySelector(`form.suivi[data-id="${id}"] .ok`); if (o) o.textContent = 'Enregistré.'; }
+  catch (err) { ok.textContent = ''; alert('Enregistrement impossible : ' + err.message); b.disabled = false; }
+});
+document.addEventListener('input', e => { if (e.target.name === 'montant_devis') { const d = e.target.value.replace(/\D/g, ''); e.target.value = d ? nb(+d) : ''; } });
+
+/* ---------- Ajout manuel d'un prospect ---------- */
+const dlg = $('addDlg');
+$('addBtn').addEventListener('click', () => { $('addForm').reset(); $('addMsg').textContent = ''; dlg.showModal(); $('aEnt').focus(); });
+$('addAnnul').addEventListener('click', () => dlg.close());
+$('addForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim() || null, b = $('addOk');
+  if (!v('aEnt') || !v('aNom') || (v('aTel') || '').length < 9) { $('addMsg').textContent = "L'entreprise, le nom et le téléphone sont obligatoires."; return; }
+  b.disabled = true; $('addMsg').textContent = '';
+  try {
+    const [row] = await api('demandes?select=*', {method:'POST', headers:{Prefer:'return=representation'}, body:JSON.stringify({
+      entreprise:v('aEnt'), nom:v('aNom'), telephone:v('aTel'), email:v('aMail'), secteur:v('aSect'), ville:v('aVille'),
+      besoin:v('aBesoin'), source:$('aSrc').value, statut:$('aSt').value})});
+    D.unshift(row); if (connus) connus.add(row.id);
+    dlg.close(); fDem = 'tous'; q = ''; $('q').value = ''; aller('demandes', row.id); toast('Prospect ajouté.');
+  } catch (err) { $('addMsg').textContent = 'Enregistrement impossible : ' + err.message; }
+  finally { b.disabled = false; }
+});
+
+/* ---------- Rendez-vous ---------- */
+function dessinerRdv() {
+  const now = Date.now(), Q = R.filter(x => trouve(x, CH_RDV));
+  const avenirTous = R.filter(x => new Date(x.debut) >= now - 30 * 60e3 && x.statut !== 'annule');
+  const aConf = avenirTous.filter(x => x.statut === 'demande').length;
+  $('nRdv').textContent = avenirTous.length; $('nRdv').classList.toggle('hot', aConf > 0);
+  $('modeRdvB').innerHTML = bascule('rdv', modeRdv, [['liste','Liste','i-list'], ['semaine','Semaine','i-cal']]);
+  const sem = modeRdv === 'semaine';
+  $('lRdv').hidden = $('fRdv').hidden = sem; $('wRdv').hidden = !sem;
+  if (sem) { dessinerSemaine(); return; }
+  const avenir = Q.filter(x => new Date(x.debut) >= now - 30 * 60e3 && x.statut !== 'annule');
+  const F = [['avenir','À venir', avenir], ['passes','Passés', Q.filter(x => new Date(x.debut) < now - 30 * 60e3 && x.statut !== 'annule').reverse()], ['annule','Annulés', Q.filter(x => x.statut === 'annule').reverse()]];
+  $('fRdv').innerHTML = F.map(([v, l, a]) => `<button class="chip" data-f="${v}" aria-pressed="${fRdv === v}">${l} <i>${a.length}</i></button>`).join('');
+  const L = F.find(f => f[0] === fRdv)[2];
+  $('lRdv').innerHTML = L.length ? `<div class="liste">${L.map(x => `<article class="fiche-d ${x.statut === 'demande' ? 'nouv' : ''}" data-id="${x.id}">
+      <div class="quand">${fmt(x.debut, {weekday:'long', day:'numeric', month:'long'})} · ${fmt(x.debut, {hour:'2-digit', minute:'2-digit'})}<small>${esc(x.canal || 'Mode non précisé')} · réservé le ${quand(x.created_at)}</small></div>
+      <div class="cote">${select('rendez_vous', x, ST_RDV)}</div>
+      <div class="meta"><strong style="color:var(--ink)">${esc(x.nom)}</strong>${x.entreprise ? ' · ' + esc(x.entreprise) : ''}${x.sujet ? '<br>' + esc(x.sujet) : ''}</div>
+      ${contacts(x, `Bonjour ${x.nom.split(' ')[0]}, c'est Christian de TerangaFlow. Je vous confirme notre rendez-vous du ${fmt(x.debut, {weekday:'long', day:'numeric', month:'long'})} à ${fmt(x.debut, {hour:'2-digit', minute:'2-digit'})}.`)}
+      ${actionsRdv(x)}
+    </article>`).join('')}</div>` : `<div class="vide">${q ? 'Aucun rendez-vous ne correspond à la recherche.' : R.length ? 'Rien dans cette liste.' : 'Aucun rendez-vous réservé pour le moment.'}</div>`;
+}
+
+/* ---------- Créneaux bloqués (indisponibilités) ---------- */
+function dessinerBlocs() {
+  const now = Date.now(), L = B.filter(x => new Date(x.fin) > now);
+  const h = iso => fmt(iso, {hour:'2-digit', minute:'2-digit'});
+  const jour = iso => fmt(iso, {weekday:'short', day:'numeric', month:'short'});
+  $('lBloc').innerHTML = L.length ? L.map(x => {
+    const d = new Date(x.debut), f = new Date(x.fin), entiers = d.getUTCHours() === 0 && d.getUTCMinutes() === 0 && f.getUTCHours() === 0 && f.getUTCMinutes() === 0;
+    const finIncl = new Date(f - 1).toISOString();
+    const quandTxt = entiers ? (jour(x.debut) === jour(finIncl) ? jour(x.debut) + ', toute la journée' : 'Du ' + jour(x.debut) + ' au ' + jour(finIncl) + ' inclus')
+      : jour(x.debut) === jour(finIncl) ? `${jour(x.debut)}, de ${h(x.debut)} à ${h(x.fin)}` : `Du ${jour(x.debut)} ${h(x.debut)} au ${jour(x.fin)} ${h(x.fin)}`;
+    const conflits = R.filter(r => r.statut !== 'annule' && new Date(r.debut) < f && new Date(r.debut).getTime() + 30 * 60e3 > d).length;
+    return `<div class="indispo"><div><b>${quandTxt}</b><small>${esc(x.motif || 'Sans motif')}${conflits ? ` · <span class="rouge-t">${conflits} rendez-vous déjà pris sur cette période</span>` : ''}</small></div><button class="btn-s danger" type="button" data-debloquer="${x.id}">Débloquer</button></div>`; }).join('')
+    : '<p class="sub" style="margin:8px 0 0">Aucun créneau bloqué. Tous vos horaires (lun.–ven., 8 h 30 – 18 h) sont ouverts à la réservation.</p>';
+}
+$('bJour').addEventListener('change', e => { $('bDe').disabled = $('bA').disabled = e.target.checked; });
+$('bDe').disabled = $('bA').disabled = true;
+// Le calendrier ne propose que des dates à venir ; la date de fin suit la date de début.
+$('bDu').min = $('bAu').min = aujourdhui();
+$('bDu').addEventListener('change', e => { $('bAu').min = e.target.value || aujourdhui(); if ($('bAu').value && $('bAu').value < e.target.value) $('bAu').value = e.target.value; });
+$('blocForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('bMsg'), b = $('bBtn'), du = $('bDu').value, au = $('bAu').value || du;
+  m.className = 'msg'; m.textContent = '';
+  if (!du) return;
+  if (du < aujourdhui()) { m.textContent = `Le ${jourFr(du)} est déjà passé : choisissez une date à partir d'aujourd'hui.`; return $('bDu').focus(); }
+  if (au < du) { m.textContent = 'La date de fin est avant la date de début.'; return $('bAu').focus(); }
+  let debut, fin;
+  if ($('bJour').checked) { debut = du + 'T00:00:00Z'; fin = new Date(new Date(au + 'T00:00:00Z').getTime() + 864e5).toISOString(); }
+  else {
+    if (!$('bDe').value || !$('bA').value) { m.textContent = 'Indiquez les heures.'; return; }
+    debut = `${du}T${$('bDe').value}:00Z`; fin = `${au}T${$('bA').value}:00Z`;
+    if (fin <= debut) { m.textContent = "L'heure de fin doit être après l'heure de début."; return; }
+  }
+  b.disabled = true;
+  try {
+    const [row] = await api('indisponibilites?select=*', {method:'POST', headers:{Prefer:'return=representation'}, body:JSON.stringify({debut, fin, motif:$('bMotif').value.trim() || null})});
+    B.push(row); B.sort((a, c) => a.debut.localeCompare(c.debut)); dessinerBlocs();
+    $('bMotif').value = ''; m.className = 'msg ok';
+    m.textContent = (au === du ? `Le ${jourFr(du)} est bloqué` : `Du ${jourFr(du)} au ${jourFr(au)} : bloqué`) + ($('bJour').checked ? '' : ` de ${$('bDe').value} à ${$('bA').value}`) + '. Ces créneaux ne sont plus proposés sur le site.';
+  } catch (err) { m.textContent = /fin - debut|check/i.test(err.message) ? 'Période trop longue (62 jours maximum).' : 'Impossible de bloquer : ' + err.message; }
+  finally { b.disabled = false; }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-debloquer]'); if (!b) return;
+  if (!confirm('Débloquer cette période ? Les créneaux seront de nouveau proposés sur le site.')) return;
+  b.disabled = true;
+  try { await api(`indisponibilites?id=eq.${b.dataset.debloquer}`, {method:'DELETE', headers:{Prefer:'return=minimal'}}); B = B.filter(x => x.id !== b.dataset.debloquer); dessinerBlocs(); toast('Période débloquée.'); }
+  catch (err) { alert('Impossible : ' + err.message); b.disabled = false; }
+});
+
+/* ---------- Export Excel (CSV ; séparateur point-virgule, accents conservés) ---------- */
+function exporter(table) {
+  const now = Date.now();
+  const lignes = {
+    demandes: () => D.filter(x => trouve(x, CH_DEM) && (fDem === 'tous' || (fDem === 'relance' ? relanceDue(x) : x.statut === fDem))),
+    rendez_vous: () => { const Q = R.filter(x => trouve(x, CH_RDV));
+      return fRdv === 'annule' ? Q.filter(x => x.statut === 'annule') : Q.filter(x => x.statut !== 'annule' && (fRdv === 'avenir' ? new Date(x.debut) >= now - 30 * 60e3 : new Date(x.debut) < now - 30 * 60e3)); },
+    messages: () => M.filter(x => trouve(x, CH_MSG) && (fMsg === 'tous' || x.statut === fMsg)),
+    clients: () => C.filter(x => trouve(x, CH_CLI))}[table]();
+  const cols = {
+    demandes: [['Reçue le', x => quand(x.created_at)], ['Statut', x => libelle(ST_DEM, x.statut)], ['Origine', x => SOURCES[x.source] || x.source], ['Entreprise', 'entreprise'], ['Nom', 'nom'], ['Fonction', 'fonction'], ['Téléphone', 'telephone'], ['E-mail', 'email'], ['Secteur', 'secteur'], ['Taille', 'taille'], ['Ville', 'ville'], ['À automatiser', x => (x.processus || []).join(', ')], ['Outils', x => (x.outils || []).join(', ')], ['Besoin', 'besoin'], ['Budget', 'budget'], ['Démarrage', 'delai'], ['Montant devis (FCFA)', 'montant_devis'], ['Relance le', 'relance_le'], ['Notes', 'notes']],
+    rendez_vous: [['Date', x => fmt(x.debut, {day:'2-digit', month:'2-digit', year:'numeric'})], ['Heure', x => fmt(x.debut, {hour:'2-digit', minute:'2-digit'})], ['Statut', x => libelle(ST_RDV, x.statut)], ['Nom', 'nom'], ['Entreprise', 'entreprise'], ['Téléphone', 'telephone'], ['E-mail', 'email'], ['Mode', 'canal'], ['Sujet', 'sujet'], ['Réservé le', x => quand(x.created_at)]],
+    messages: [['Reçu le', x => quand(x.created_at)], ['Statut', x => libelle(ST_MSG, x.statut)], ['Nom', 'nom'], ['Entreprise', 'entreprise'], ['E-mail', 'email'], ['Message', 'message']],
+    clients: [['Entreprise', 'entreprise'], ['Contact', 'contact'], ['Téléphone', 'telephone'], ['E-mail', 'email'], ['Offre', x => (OFFRES_ADM[x.offre] || {}).nom || x.offre], ['Statut', x => libelle(ST_CLI, x.statut)], ['Client depuis', 'debut'], ['Installation (FCFA)', 'installation'], ['Abonnement (FCFA)', 'abonnement'], ['Hébergement (FCFA)', 'hebergement'], ['Total mensuel (FCFA)', x => mensuelCli(x)], ['Jour de facturation', 'jour_facturation'], ['Ce mois-ci', x => etatMois(x).t], ['Notes', 'notes']]}[table];
+  const cell = v => { v = v == null ? '' : String(v); if (/^(=|@|[+\-](?![\d\s]))/.test(v)) v = "'" + v; return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const csv = '﻿' + [cols.map(c => c[0]), ...lignes.map(x => cols.map(([, k]) => typeof k === 'function' ? k(x) : x[k]))].map(r => r.map(cell).join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = `terangaflow-${table.replace('_', '-')}-${aujourdhui()}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast(lignes.length + ' ligne' + (lignes.length > 1 ? 's' : '') + ' exportée' + (lignes.length > 1 ? 's' : '') + '.');
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-export]'); if (b) exporter(b.dataset.export); });
+
+/* ---------- Actualisation automatique et alertes ---------- */
+function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 4000); }
+function signalerNouveautes(d, r, m, silencieux) {
+  const ids = new Set([...d, ...r, ...m].map(x => x.id));
+  if (connus) {
+    const nd = d.filter(x => !connus.has(x.id)).length, nr = r.filter(x => !connus.has(x.id)).length, nm = m.filter(x => !connus.has(x.id)).length;
+    const parts = [nd && `${nd} nouvelle${nd > 1 ? 's' : ''} demande${nd > 1 ? 's' : ''}`, nr && `${nr} nouveau${nr > 1 ? 'x' : ''} rendez-vous`, nm && `${nm} nouveau${nm > 1 ? 'x' : ''} message${nm > 1 ? 's' : ''}`].filter(Boolean);
+    if (parts.length) {
+      const txt = parts.join(', ');
+      toast(txt.charAt(0).toUpperCase() + txt.slice(1) + '.');
+      if (silencieux && 'Notification' in window && Notification.permission === 'granted' && document.hidden) {
+        try { new Notification('TerangaFlow', {body:txt.charAt(0).toUpperCase() + txt.slice(1), icon:'terangaflow-icone-180.png', tag:'tf-admin'}); } catch (e) {}
+      }
+    }
+  }
+  connus = ids;
+  const a = d.filter(x => x.statut === 'nouvelle').length + m.filter(x => x.statut === 'nouveau').length + r.filter(x => x.statut === 'demande' && new Date(x.debut) >= Date.now()).length;
+  document.title = (a ? `(${a}) ` : '') + 'Tableau de bord — TerangaFlow';
+}
+function majNotifBtn() {
+  const b = $('notifBtn');
+  b.hidden = !('Notification' in window) || Notification.permission !== 'default';
+}
+$('notifBtn').addEventListener('click', async () => { try { await Notification.requestPermission(); } catch (e) {} majNotifBtn(); });
+// Toutes les 60 s (onglet ouvert, même en arrière-plan), sauf pendant une saisie pour ne rien effacer.
+setInterval(() => {
+  if ($('dash').hidden || document.querySelector('dialog[open]')) return;
+  const a = document.activeElement;
+  if (a && a.closest('#dash') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.id !== 'q') return;
+  charger(true);
+}, 60000);
+
+/* ---------- Visites ---------- */
+async function stats() {
+  $('fPer').innerHTML = [[7,'7 jours'],[30,'30 jours'],[90,'90 jours']].map(([v, l]) => `<button class="chip" data-p="${v}" aria-pressed="${per === v}">${l}</button>`).join('');
+  const s = await api('rpc/stats_visites', {method:'POST', body:JSON.stringify({jours:per})});
+  $('sSes').textContent = nb(s.sessions); $('sVues').textContent = nb(s.vues);
+  $('sPpv').textContent = s.sessions ? (s.vues / s.sessions).toLocaleString('fr-FR', {maximumFractionDigits:1}) : '–';
+  const dSite = D.filter(x => (x.source || 'site') === 'site' && new Date(x.created_at) >= Date.now() - per * 864e5).length;
+  $('sConv').textContent = s.sessions ? (dSite / s.sessions * 100).toLocaleString('fr-FR', {maximumFractionDigits:1}) + ' %' : '–';
+  const max = Math.max(1, ...s.par_jour.map(j => j.sessions)), pas = max <= 4 ? 1 : Math.ceil(max / 4);
+  const top = Math.ceil(max / pas) * pas;
+  let grid = ''; for (let v = pas; v <= top; v += pas) grid += `<div class="grid" style="bottom:${v / top * 100}%"><span>${v}</span></div>`;
+  $('chart').innerHTML = grid + s.par_jour.map(j => `<div class="col" data-tip="${fmt(j.jour + 'T12:00:00Z', {weekday:'short', day:'numeric', month:'short'})} : ${j.sessions} visite${j.sessions > 1 ? 's' : ''}, ${j.vues} page${j.vues > 1 ? 's' : ''} vue${j.vues > 1 ? 's' : ''}"><i style="height:${j.sessions / top * 100}%"></i></div>`).join('');
+  const d0 = s.par_jour[0], d1 = s.par_jour[s.par_jour.length - 1], f = j => fmt(j.jour + 'T12:00:00Z', {day:'numeric', month:'short'});
+  $('axe').innerHTML = `<span>${f(d0)}</span><span>${f(d1)}</span>`;
+  const rang = (el, rows, lab) => { const m = Math.max(1, ...rows.map(r => r.n));
+    $(el).innerHTML = rows.length ? rows.map(r => `<div><span title="${esc(r.nom)}">${esc(lab ? lab(r.nom) : r.nom)}</span><b>${nb(r.n)}</b><em><i style="width:${r.n / m * 100}%"></i></em></div>`).join('') : '<p class="sub">Pas encore de données.</p>'; };
+  rang('rPages', s.pages, n => ({'index.html':'Accueil', 'tarifs.html':'Tarification', 'tarifs':'Tarification', 'pricing':'Tarification', 'confidentialite.html':'Confidentialité', 'mentions-legales.html':'Mentions légales'}[n] || n));
+  rang('rSources', s.sources);
+  rang('rApp', s.appareils, n => ({mobile:'Téléphone', tablette:'Tablette', ordinateur:'Ordinateur'}[n] || n));
+}
+const tip = $('tip');
+$('chart').addEventListener('mousemove', e => { const c = e.target.closest('.col'); if (!c) { tip.hidden = true; return; }
+  tip.textContent = c.dataset.tip; tip.hidden = false; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; });
+$('chart').addEventListener('mouseleave', () => tip.hidden = true);
+
+/* ---------- Événements ---------- */
+const VUES = ['accueil','demandes','rdv','clients','messages','visites'];
+function choisirVue(v) {
+  vue = v; document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x.dataset.v === v)));
+  VUES.forEach(n => $('v-' + n).hidden = n !== v);
+  if (v === 'visites') stats().catch(err => alert(err.message));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) choisirVue(t.dataset.v); });
+$('fDem').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { fDem = b.dataset.f; dessinerDem(); } });
+$('fRdv').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { fRdv = b.dataset.f; dessinerRdv(); } });
+$('fMess').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { fMsg = b.dataset.f; dessinerMsg(); } });
+$('fPer').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { per = +b.dataset.p; stats().catch(err => alert(err.message)); } });
+document.addEventListener('change', e => { const s = e.target.closest('select[data-t]'); if (s) maj(s.dataset.t, s.dataset.id, s.value, s); });
+document.querySelectorAll('[data-reload]').forEach(b => b.addEventListener('click', () => charger()));
+
+/* =====================================================================
+   V3 : clients et paiements, devis imprimables, messages WhatsApp prêts,
+   colonnes du parcours commercial, agenda de la semaine, indice de chaleur,
+   doublons, objectif du mois, flux d'activité, palette de commandes (Ctrl + K)
+   ===================================================================== */
+function lireLS(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+function ecrireLS(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+let modeDem = lireLS('tf-mode-dem', 'liste'), modeRdv = lireLS('tf-mode-rdv', 'liste'), triDem = 'recent', fCli = 'actif', semaine = 0;
+
+// Prix V22 (provisoires). À modifier aussi dans tarifs.html, l'aperçu de index.html et l'assistant.
+const OFFRES_ADM = {
+  starter:   {nom:'Starter',    inst:200000,  abo:30000,  heb:10000, tel:false, info:'1 workflow'},
+  business:  {nom:'Business',   inst:600000,  abo:75000,  heb:20000, tel:true,  info:"Jusqu'à 4 workflows"},
+  entreprise:{nom:'Enterprise', inst:1500000, abo:200000, heb:40000, tel:true,  info:'Sur devis'},
+  sur_mesure:{nom:'Sur mesure', inst:0,       abo:0,      heb:0,     tel:true,  info:'Montants libres'}};
+const TEL_OPT = {inst:250000, abo:25000}, SERVEUR_NEUF = 25000;
+const MODES_PAY = {wave:'Wave', orange_money:'Orange Money', virement:'Virement', especes:'Espèces', cheque:'Chèque', autre:'Autre'};
+const NATURES = {abonnement:'Abonnement', installation:'Installation', autre:'Autre'};
+const ST_CLI = [['actif','Actif'],['pause','En pause'],['resilie','Résilié']];
+const CH_CLI = ['entreprise','contact','telephone','email','notes'];
+const moisCle = (d = aujourdhui()) => String(d).slice(0, 7) + '-01';
+const moisFr = m => fmt(m.slice(0, 7) + '-15T12:00:00Z', {month:'long', year:'numeric'});
+const moisCourt = m => fmt(m.slice(0, 7) + '-15T12:00:00Z', {month:'short'}).replace('.', '');
+const mensuelCli = c => (c.abonnement || 0) + (c.hebergement || 0);
+const prenom = n => String(n || '').trim().split(/\s+/)[0] || '';
+const telNorm = t => String(t || '').replace(/\D/g, '').slice(-9);
+const waTel = t => { const d = String(t || '').replace(/\D/g, ''); return d.length === 9 ? '221' + d : d; };
+const court = n => n >= 1e6 ? (n / 1e6).toLocaleString('fr-FR', {maximumFractionDigits:2}) + ' M F' : n >= 1e4 ? Math.round(n / 1e3) + ' k F' : nb(n) + ' F';
+const plusJours = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const num = id => +String($(id).value).replace(/\D/g, '') || 0;
+const nomClient = id => (C.find(c => c.id === id) || {}).entreprise || 'Client';
+
+/* ---------- Indice de chaleur (calculé, pas une donnée saisie par le prospect) ---------- */
+function chaleur(x) {
+  if (['gagnee','perdue'].includes(x.statut)) return 0;
+  let s = {'Plus de 750 000 F':3, '250 000 à 750 000 F':2, 'Moins de 250 000 F':1}[x.budget] || 0;
+  s += {'Dès que possible':3, 'Ce mois-ci':3, 'Ce trimestre':1}[x.delai] || 0;
+  s += {'Plus de 100':2, '21 à 100':2, '6 à 20':1}[x.taille] || 0;
+  s += {devis:2, contactee:1}[x.statut] || 0;
+  if (Date.now() - new Date(x.created_at) < 3 * 864e5) s += 1;
+  const t = telNorm(x.telephone);
+  if (t.length === 9 && R.some(r => r.statut !== 'annule' && telNorm(r.telephone) === t)) s += 2;
+  return s >= 7 ? 3 : s >= 4 ? 2 : 1;
+}
+const CHALEUR = ['', 'Froid', 'Tiède', 'Chaud'];
+const badgeChaleur = x => { const c = chaleur(x); return c ? `<span class="badge chaleur c${c}" title="Indice calculé à partir du budget, du délai, de la taille, de l'avancement et d'un rendez-vous éventuel"><i></i><i></i><i></i>${CHALEUR[c]}</span>` : ''; };
+
+/* ---------- Doublons : même téléphone (9 derniers chiffres) ou même e-mail ---------- */
+const clesDe = x => [telNorm(x.telephone).length === 9 ? 't' + telNorm(x.telephone) : null, x.email ? 'm' + String(x.email).toLowerCase().trim() : null].filter(Boolean);
+function testeurDoublons() {
+  const m = new Map();
+  D.forEach(x => clesDe(x).forEach(k => m.set(k, (m.get(k) || 0) + 1)));
+  return x => clesDe(x).some(k => m.get(k) > 1);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-doublon]'); if (!b) return;
+  $('q').value = b.dataset.doublon; q = norm(b.dataset.doublon.trim()); fDem = 'tous'; modeDem = 'liste'; tout();
+  toast('Fiches qui partagent ce contact.');
+});
+
+/* ---------- Boutons d'action sous une demande ---------- */
+function actionsDem(x) {
+  const dv = DV.filter(d => d.demande_id === x.id);
+  const client = C.find(c => c.demande_id === x.id);
+  return `<div class="f-actions">
+    <button class="btn-s" type="button" data-wa="demande:${x.id}"><svg class="ic"><use href="#i-wa"/></svg>Message WhatsApp</button>
+    <button class="btn-s" type="button" data-devis="${x.id}"><svg class="ic"><use href="#i-doc"/></svg>Créer un devis</button>
+    ${client ? `<button class="btn-s" type="button" data-go="clients" data-id="${client.id}"><svg class="ic"><use href="#i-users"/></svg>Fiche client</button>`
+      : ['devis','gagnee'].includes(x.statut) ? `<button class="btn-s plein" type="button" data-convertir="${x.id}"><svg class="ic"><use href="#i-users"/></svg>Convertir en client</button>` : ''}
+    ${dv.map(d => `<button class="btn-s mono" type="button" data-revoir="${d.id}" title="Rouvrir et imprimer ce devis">${esc(d.numero)} · ${nb(d.total_installation)} F</button>`).join('')}
+  </div>`;
+}
+
+/* ---------- Colonnes du parcours commercial ---------- */
+function dessinerKanban(Q) {
+  $('kDem').innerHTML = `<div class="kanban">${ST_DEM.map(([v, l], i) => {
+    const L = Q.filter(x => x.statut === v);
+    const tot = L.reduce((s, x) => s + (x.montant_devis || 0), 0);
+    return `<div class="kcol" data-col="${v}"><header><span><i class="st-${v}"></i>${l}</span><b>${L.length}</b></header>${tot ? `<small class="ktot">${fcfa(tot)}</small>` : ''}
+      ${L.map(x => `<article class="kcarte" draggable="true" data-k="${x.id}">
+        <b>${esc(x.entreprise)}</b><small>${esc(x.nom)}${x.secteur ? ' · ' + esc(x.secteur) : ''}</small>
+        <div class="ktags">${badgeChaleur(x)}${x.montant_devis ? `<span class="badge vert">${nb(x.montant_devis)} F</span>` : ''}${relanceDue(x) ? '<span class="badge rouge">Relance</span>' : ''}</div>
+        <div class="kbas"><button class="kfl" type="button" data-kmove="${x.id}:${i - 1}" ${i === 0 ? 'disabled' : ''} aria-label="Passer à ${i ? esc(ST_DEM[i - 1][1]) : ''}">‹</button>
+          <button class="lien" type="button" data-go="demandes" data-id="${x.id}">Ouvrir</button>
+          <button class="kfl" type="button" data-kmove="${x.id}:${i + 1}" ${i === ST_DEM.length - 1 ? 'disabled' : ''} aria-label="Passer à ${ST_DEM[i + 1] ? esc(ST_DEM[i + 1][1]) : ''}">›</button></div>
+      </article>`).join('') || '<p class="kvide">Glissez une fiche ici</p>'}</div>`; }).join('')}</div>`;
+}
+let kDrag = null;
+document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.kcarte'); if (!c) return; kDrag = c.dataset.k; c.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', kDrag); });
+document.addEventListener('dragend', () => { document.querySelectorAll('.kcarte.drag,.kcol.sur').forEach(el => el.classList.remove('drag', 'sur')); kDrag = null; });
+document.addEventListener('dragover', e => { const col = e.target.closest && e.target.closest('.kcol'); if (!col || !kDrag) return; e.preventDefault(); document.querySelectorAll('.kcol.sur').forEach(el => el !== col && el.classList.remove('sur')); col.classList.add('sur'); });
+document.addEventListener('drop', e => { const col = e.target.closest && e.target.closest('.kcol'); if (!col || !kDrag) return; e.preventDefault(); const id = kDrag; kDrag = null; col.classList.remove('sur'); deplacer(id, col.dataset.col); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-kmove]'); if (!b) return; const [id, i] = b.dataset.kmove.split(':'); if (ST_DEM[+i]) deplacer(id, ST_DEM[+i][0]); });
+async function deplacer(id, statut) {
+  const x = D.find(d => d.id === id); if (!x || x.statut === statut) return;
+  const avant = x.statut; x.statut = statut; tout();
+  try {
+    await patch('demandes', id, {statut}); tout();
+    toast(`${x.entreprise} : ${libelle(ST_DEM, statut)}.` + (statut === 'gagnee' && !C.some(c => c.demande_id === id) ? ' Pensez à la convertir en client.' : ''));
+  } catch (err) { x.statut = avant; tout(); alert('Mise à jour impossible : ' + err.message); }
+}
+
+/* ---------- Bascules de vue ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mode]'); if (!b) return;
+  const [quoi, m] = b.dataset.mode.split(':');
+  if (quoi === 'dem') { modeDem = m; ecrireLS('tf-mode-dem', m); dessinerDem(); }
+  if (quoi === 'rdv') { modeRdv = m; ecrireLS('tf-mode-rdv', m); dessinerRdv(); }
+});
+const bascule = (quoi, actuel, opts) => opts.map(([v, l, ic]) => `<button type="button" data-mode="${quoi}:${v}" aria-pressed="${actuel === v}"><svg class="ic"><use href="#${ic}"/></svg>${l}</button>`).join('');
+
+/* ---------- Agenda de la semaine (lun.–ven., 8 h 30 – 18 h, heure de Dakar = UTC) ---------- */
+function lundi(decalage) { const d = new Date(aujourdhui() + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7 + decalage * 7); return d; }
+function dessinerSemaine() {
+  const l = lundi(semaine), jours = [0, 1, 2, 3, 4].map(i => new Date(l.getTime() + i * 864e5)), fin = l.getTime() + 5 * 864e5;
+  const RV = R.filter(x => x.statut !== 'annule' && new Date(x.debut) >= l && new Date(x.debut) < fin && trouve(x, CH_RDV));
+  const now = Date.now(), auj = aujourdhui();
+  let h = '<div class="agenda"><div class="jt"></div>' + jours.map(d => { const iso = d.toISOString().slice(0, 10);
+    return `<div class="jt ${iso === auj ? 'auj' : ''}">${fmt(iso + 'T12:00:00Z', {weekday:'long'})}<small>${fmt(iso + 'T12:00:00Z', {day:'numeric', month:'short'})}</small></div>`; }).join('');
+  for (let m = 510; m < 1080; m += 30) {
+    h += `<div class="h">${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}</div>`;
+    jours.forEach(d => {
+      const t = d.getTime() + m * 60e3;
+      const bloque = B.some(b => new Date(b.debut).getTime() < t + 30 * 60e3 && new Date(b.fin).getTime() > t);
+      const ev = RV.find(x => { const v = new Date(x.debut).getTime(); return v >= t && v < t + 30 * 60e3; });
+      h += `<div class="c ${bloque ? 'bloque' : ''} ${now >= t && now < t + 30 * 60e3 ? 'now' : ''} ${t + 30 * 60e3 < now ? 'passe' : ''}">${ev
+        ? `<button type="button" class="ev ${ev.statut}" data-go="rdv" data-id="${ev.id}" title="${esc(ev.nom + (ev.entreprise ? ' · ' + ev.entreprise : '') + ' · ' + libelle(ST_RDV, ev.statut))}">${fmt(ev.debut, {hour:'2-digit', minute:'2-digit'})} ${esc(ev.nom)}</button>` : ''}</div>`;
+    });
+  }
+  const n = RV.length;
+  $('wRdv').innerHTML = `<div class="semaine-nav"><b>Semaine du ${fmt(l.toISOString(), {day:'numeric', month:'long'})} · ${n} rendez-vous</b>
+      <button class="btn-s" type="button" data-sem="-1" aria-label="Semaine précédente">‹</button><button class="btn-s" type="button" data-sem="0">Cette semaine</button><button class="btn-s" type="button" data-sem="1" aria-label="Semaine suivante">›</button></div>
+    <div class="agenda-wrap">${h}</div>
+    <div class="legende"><span><i></i>Confirmé</span><span><i class="or"></i>À confirmer</span><span><i class="bl"></i>Créneau bloqué</span></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-sem]'); if (!b) return; const v = +b.dataset.sem; semaine = v ? semaine + v : 0; dessinerSemaine(); });
+
+/* Ajout à un agenda : Google Agenda (navigateur) ou fichier .ics (Outlook, téléphone) */
+const gDate = iso => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const finRdv = x => new Date(new Date(x.debut).getTime() + 30 * 60e3).toISOString();
+const titreRdv = x => 'TerangaFlow · ' + x.nom + (x.entreprise ? ' (' + x.entreprise + ')' : '');
+const detailRdv = x => [x.canal && 'Mode : ' + x.canal, x.telephone && 'Téléphone : ' + x.telephone, x.email && 'E-mail : ' + x.email, x.sujet].filter(Boolean).join('\n');
+const gcal = x => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titreRdv(x))}&dates=${gDate(x.debut)}/${gDate(finRdv(x))}&details=${encodeURIComponent(detailRdv(x))}&ctz=Africa/Dakar`;
+function telecharger(nom, contenu, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([contenu], {type})); a.download = nom;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ics]'); if (!b) return;
+  const x = R.find(r => r.id === b.dataset.ics); if (!x) return;
+  const t = s => String(s).replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
+  telecharger(`rendez-vous-${x.debut.slice(0, 10)}.ics`, ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TerangaFlow//Admin//FR', 'BEGIN:VEVENT', `UID:${x.id}@terangaflow`, `DTSTAMP:${gDate(new Date().toISOString())}`,
+    `DTSTART:${gDate(x.debut)}`, `DTEND:${gDate(finRdv(x))}`, `SUMMARY:${t(titreRdv(x))}`, `DESCRIPTION:${t(detailRdv(x))}`, 'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:Rendez-vous TerangaFlow', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'), 'text/calendar');
+});
+const actionsRdv = x => `<div class="f-actions">
+    <button class="btn-s" type="button" data-wa="rdv:${x.id}"><svg class="ic"><use href="#i-wa"/></svg>Message WhatsApp</button>
+    <a class="btn-s" href="${gcal(x)}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Google Agenda</a>
+    <button class="btn-s" type="button" data-ics="${x.id}"><svg class="ic"><use href="#i-down"/></svg>Fichier agenda (.ics)</button></div>`;
+
+/* ---------- Messages WhatsApp prêts à envoyer ---------- */
+const MODELES = {
+  contact: x => `Bonjour ${prenom(x.nom || x.contact)}, c'est Christian de TerangaFlow. Merci pour votre demande${x.entreprise ? ' concernant ' + x.entreprise : ''}. Quand seriez-vous disponible pour un échange de 20 minutes cette semaine ?`,
+  rdv: x => `Bonjour ${prenom(x.nom || x.contact)}, c'est Christian de TerangaFlow. Vous pouvez choisir directement un créneau pour notre échange ici : https://terangaflow-alpha.vercel.app/#rendez-vous`,
+  confirmer: x => `Bonjour ${prenom(x.nom)}, c'est Christian de TerangaFlow. Je vous confirme notre rendez-vous du ${fmt(x.debut, {weekday:'long', day:'numeric', month:'long'})} à ${fmt(x.debut, {hour:'2-digit', minute:'2-digit'})}${x.canal ? ' (' + x.canal + ')' : ''}. À bientôt !`,
+  devis: x => { const d = DV.find(v => v.demande_id === x.id);
+    return `Bonjour ${prenom(x.nom)}, comme convenu, voici notre proposition${d ? ' (devis ' + d.numero + ')' : ''} pour ${x.entreprise} : ${d ? fcfa(d.total_installation) + " d'installation, puis " + fcfa(d.total_mensuel) + ' par mois' : '[montant]'}. Je reste disponible pour en parler.`; },
+  relance: x => `Bonjour ${prenom(x.nom || x.contact)}, je reviens vers vous au sujet de notre échange${x.entreprise ? ' concernant ' + x.entreprise : ''}. Avez-vous pu en discuter en interne ? Je peux ajuster la proposition si besoin.`,
+  bienvenue: x => `Bonjour ${prenom(x.contact)}, bienvenue chez TerangaFlow ! Nous lançons l'installation. Je vous envoie aujourd'hui le planning et la liste des accès nécessaires.`,
+  paiement: x => `Bonjour ${prenom(x.contact)}, petit rappel : l'abonnement TerangaFlow de ${moisFr(moisCle())} (${fcfa(mensuelCli(x))}) est à régler. Paiement possible par Wave, Orange Money ou virement. Merci !`};
+const MOD_LIB = {contact:'Premier contact', rdv:'Proposer un rendez-vous', confirmer:'Confirmer le rendez-vous', devis:'Envoi du devis', relance:'Relance', bienvenue:'Bienvenue client', paiement:'Rappel de paiement'};
+const MOD_PAR = {demande:['contact','rdv','devis','relance'], rdv:['confirmer','relance','rdv'], client:['paiement','bienvenue','relance']};
+let WA = null;
+function ouvrirWa(cle) {
+  const [kind, id] = cle.split(':');
+  const x = ({demande:D, rdv:R, client:C})[kind].find(v => v.id === id); if (!x) return;
+  if (!telNorm(x.telephone)) return toast("Pas de numéro de téléphone sur cette fiche.");
+  WA = {kind, x};
+  $('waTitre').textContent = 'Message à ' + (x.nom || x.contact || x.entreprise);
+  $('waNum').textContent = '+' + waTel(x.telephone);
+  $('waMods').innerHTML = MOD_PAR[kind].map((m, i) => `<button class="chip" type="button" data-mod="${m}" aria-pressed="${i === 0}">${MOD_LIB[m]}</button>`).join('');
+  $('waWolof').checked = false; choisirModele(MOD_PAR[kind][0]);
+  $('waDlg').showModal();
+}
+function choisirModele(m) {
+  $('waMods').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.mod === m)));
+  let t = MODELES[m](WA.x);
+  if ($('waWolof').checked) t = t.replace(/^Bonjour /, 'Nanga def ');
+  $('waTxt').value = t; majWa();
+}
+function majWa() { $('waGo').href = `https://wa.me/${waTel(WA.x.telephone)}?text=${encodeURIComponent($('waTxt').value)}`; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-wa]'); if (b) ouvrirWa(b.dataset.wa); });
+$('waMods').addEventListener('click', e => { const b = e.target.closest('[data-mod]'); if (b) choisirModele(b.dataset.mod); });
+$('waWolof').addEventListener('change', () => { const t = $('waTxt').value; $('waTxt').value = $('waWolof').checked ? t.replace(/^Bonjour /, 'Nanga def ') : t.replace(/^Nanga def /, 'Bonjour '); majWa(); });
+$('waTxt').addEventListener('input', majWa);
+$('waGo').addEventListener('click', () => setTimeout(() => $('waDlg').close(), 300));
+$('waCopie').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('waTxt').value); toast('Message copié.'); } catch (e) { $('waTxt').select(); } });
+
+/* ---------- Devis ---------- */
+let DEV = null; // {demande, offre}
+function ouvrirDevis(id) {
+  const x = D.find(d => d.id === id); if (!x) return;
+  DEV = {demande:x, offre:x.budget === 'Plus de 750 000 F' ? 'entreprise' : x.budget === 'Moins de 250 000 F' ? 'starter' : 'business'};
+  $('dvSub').textContent = `${x.entreprise} · ${x.nom}${x.telephone ? ' · ' + x.telephone : ''}`;
+  $('dvOffres').innerHTML = '<legend class="mini-t" style="margin-top:0">Offre</legend>' + Object.entries(OFFRES_ADM).map(([k, o]) =>
+    `<label><input type="radio" name="dvOffre" value="${k}" ${k === DEV.offre ? 'checked' : ''}><b>${o.nom}</b>${o.inst ? court(o.inst) + ' + ' + court(o.abo) + '/mois' : o.info}</label>`).join('');
+  $('dvLignes').innerHTML = ''; $('dvRem').value = 0; $('dvVal').value = 30; $('dvTva').checked = false; $('dvTel').checked = false; $('dvHeb').value = 'tf';
+  $('dvCond').value = "Prix en FCFA, hors taxes. La consommation des services externes (IA, WhatsApp, téléphonie) n'est pas incluse : elle est payée sur vos comptes ou refacturée au coût réel + 10 % de frais de gestion, sous un plafond mensuel convenu ensemble.\nInstallation : 50 % à la commande, 50 % à la mise en service. Abonnement payable chaque mois par Wave, Orange Money ou virement.";
+  $('dvMsg').textContent = '';
+  appliquerOffre(); $('devisDlg').showModal();
+}
+function appliquerOffre() {
+  const o = OFFRES_ADM[DEV.offre];
+  $('dvInst').value = o.inst ? nb(o.inst) : ''; $('dvAbo').value = o.abo ? nb(o.abo) : ''; $('dvHebM').value = o.heb ? nb(o.heb) : '';
+  $('dvTel').disabled = !o.tel; if (!o.tel) $('dvTel').checked = false;
+  recapDevis();
+}
+function ajouterLigne(l = {}) {
+  const d = document.createElement('div'); d.className = 'ligne';
+  d.innerHTML = `<input aria-label="Libellé" placeholder="Ex. : workflow supplémentaire" maxlength="140" value="${esc(l.lib || '')}"><input aria-label="Montant (F)" inputmode="numeric" data-montant placeholder="Montant" value="${l.m ? nb(l.m) : ''}"><select aria-label="Type"><option value="unique">Unique</option><option value="mensuel" ${l.type === 'mensuel' ? 'selected' : ''}>Par mois</option></select><button type="button" class="kfl" aria-label="Supprimer la ligne">×</button>`;
+  d.querySelector('button').addEventListener('click', () => { d.remove(); recapDevis(); });
+  $('dvLignes').appendChild(d);
+}
+function lignesDevis() {
+  const o = OFFRES_ADM[DEV.offre], L = [];
+  L.push({lib:`Installation : offre ${o.nom} (analyse, construction, tests, formation)`, type:'unique', m:num('dvInst')});
+  L.push({lib:`Abonnement : offre ${o.nom} (maintenance, surveillance, support)`, type:'mensuel', m:num('dvAbo')});
+  const heb = $('dvHeb').value;
+  if (heb === 'tf') L.push({lib:'Hébergement chez TerangaFlow', type:'mensuel', m:num('dvHebM'), heb:true});
+  if (heb === 'neuf') L.push({lib:"Mise en place d'un serveur neuf chez le client (location payée directement à son hébergeur)", type:'unique', m:SERVEUR_NEUF});
+  if ($('dvTel').checked) { L.push({lib:'Option standard téléphonique IA : installation', type:'unique', m:TEL_OPT.inst}); L.push({lib:'Option standard téléphonique IA : abonnement', type:'mensuel', m:TEL_OPT.abo}); }
+  $('dvLignes').querySelectorAll('.ligne').forEach(r => { const [lib, m] = r.querySelectorAll('input'); const v = +m.value.replace(/\D/g, '') || 0;
+    if (lib.value.trim() && v) L.push({lib:lib.value.trim(), type:r.querySelector('select').value, m:v}); });
+  return L.filter(l => l.m > 0);
+}
+function totaux(L, remPct, tva) {
+  const u = L.filter(l => l.type === 'unique').reduce((s, l) => s + l.m, 0), m = L.filter(l => l.type === 'mensuel').reduce((s, l) => s + l.m, 0);
+  const remise = Math.round(u * remPct / 100), htU = u - remise;
+  const tvaU = tva ? Math.round(htU * .18) : 0, tvaM = tva ? Math.round(m * .18) : 0;
+  return {u, remise, htU, tvaU, ttcU:htU + tvaU, m, tvaM, ttcM:m + tvaM, an:htU + tvaU + 12 * (m + tvaM)};
+}
+function recapDevis() {
+  if (!DEV) return;
+  $('dvHebMW').hidden = $('dvHeb').value !== 'tf';
+  const L = lignesDevis(), T = totaux(L, Math.min(50, Math.max(0, +$('dvRem').value || 0)), $('dvTva').checked);
+  $('dvRecap').innerHTML = `<h3>Récapitulatif</h3>${L.map(l => `<div class="l"><span>${esc(l.lib)}</span><b>${nb(l.m)} F<em>${l.type === 'mensuel' ? '/MOIS' : 'UNIQUE'}</em></b></div>`).join('')}
+    ${T.remise ? `<div class="l"><span>Remise sur l'installation</span><b>− ${nb(T.remise)} F</b></div>` : ''}
+    <div class="tot"><div><small>Installation${$('dvTva').checked ? ' TTC' : ' HT'}</small><span class="gros">${fcfa(T.ttcU)}</span></div>
+    <div><small>Chaque mois${$('dvTva').checked ? ' TTC' : ' HT'}</small><span class="gros">${fcfa(T.ttcM)}</span></div></div>
+    <p class="an">Première année (installation + 12 mois) : <b style="color:var(--ink)">${fcfa(T.an)}</b>, hors consommation des services externes.</p>`;
+}
+function contenuDevis(numero) {
+  const x = DEV.demande, L = lignesDevis(), rem = Math.min(50, Math.max(0, +$('dvRem').value || 0)), tva = $('dvTva').checked;
+  return {numero, date:aujourdhui(), validite:Math.max(7, +$('dvVal').value || 30), offre:DEV.offre,
+    client:{entreprise:x.entreprise, nom:x.nom, fonction:x.fonction || null, telephone:x.telephone || null, email:x.email || null, ville:x.ville || null},
+    lignes:L, remisePct:rem, tva, conditions:$('dvCond').value.trim(), totaux:totaux(L, rem, tva)};
+}
+function prochainNumero(decalage = 0) {
+  const an = aujourdhui().slice(0, 4);
+  const max = DV.map(d => (d.numero.match(new RegExp('^TF-' + an + '-(\\d+)$')) || [])[1]).filter(Boolean).reduce((m, n) => Math.max(m, +n), 0);
+  return `TF-${an}-${String(max + 1 + decalage).padStart(3, '0')}`;
+}
+function htmlDevis(c) {
+  const T = c.totaux, ttc = c.tva ? ' TTC' : ' HT', e = esc;
+  const fin = new Date(new Date(c.date + 'T12:00:00Z').getTime() + c.validite * 864e5).toISOString();
+  const lig = c.lignes.map(l => `<tr><td>${e(l.lib)}</td><td>${l.type === 'mensuel' ? 'Par mois' : 'Unique'}</td><td class="r">${nb(l.m)} F</td></tr>`).join('');
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Devis ${e(c.numero)} · ${e(c.client.entreprise)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:14mm}*{box-sizing:border-box;margin:0;padding:0}body{font:400 13px/1.55 Inter,sans-serif;color:#24352C;background:#E9EFEB}
+.page{max-width:210mm;margin:20px auto;background:#fff;padding:16mm 15mm;box-shadow:0 10px 40px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.page::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#00B86B,#19D183 60%,#D99023)}
+h1,h2,b.o{font-family:Outfit,sans-serif;color:#05231A}
+.tete{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.logo{display:flex;gap:10px;align-items:center;font:700 22px Outfit,sans-serif;color:#05231A}.logo b{color:#00965A}.logo svg{width:40px;height:40px}
+.coord{font-size:11.5px;color:#55695F;margin-top:8px}
+.num{text-align:right}.num h1{font-size:28px;letter-spacing:-.02em}.num p{font-size:12px;color:#55695F}.num strong{color:#05231A}
+.blocs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 20px}
+.bloc{border:1px solid #E2E9E4;border-radius:10px;padding:12px 14px}.bloc small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#55695F;margin-bottom:4px}
+table{width:100%;border-collapse:collapse}th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#55695F;text-align:left;padding:8px 10px;border-bottom:2px solid #05231A}
+td{padding:9px 10px;border-bottom:1px solid #E2E9E4;vertical-align:top}.r{text-align:right;white-space:nowrap}
+.tot{margin:16px 0 0 auto;width:62%;display:grid;gap:6px}.tot div{display:flex;justify-content:space-between;gap:10px}
+.tot .g{background:#05231A;color:#fff;border-radius:10px;padding:10px 14px;font:700 15px Outfit,sans-serif}.tot .g span:last-child{color:#19D183}
+.cond{margin-top:22px;font-size:11.5px;color:#4C6155;white-space:pre-wrap;border-left:3px solid #D99023;padding:6px 0 6px 12px}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}.sig div{border:1px dashed #B9C8BF;border-radius:10px;padding:12px 14px;height:110px;font-size:11.5px;color:#55695F}
+.pied{margin-top:22px;font-size:10.5px;color:#7A8E84;text-align:center}
+.barre{position:sticky;top:0;background:#05231A;color:#fff;display:flex;justify-content:center;gap:12px;padding:10px}.barre button{font:600 13px Inter,sans-serif;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;background:#19D183;color:#03140D}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;padding:0}.barre{display:none}}
+</style></head><body>
+<div class="barre"><button onclick="print()">Imprimer ou enregistrer en PDF</button></div>
+<div class="page">
+<div class="tete"><div><div class="logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#05231A"/><g transform="translate(2.67,3) scale(0.548)" fill="none" stroke-width="12.5"><path d="M9 15 H51" stroke="#FFFFFF"/><path d="M30 8.75 V33" stroke="#FFFFFF"/><path d="M30 33 V35 a12 12 0 0 0 12 12" stroke="#00B86B"/><path d="M41 47 H48" stroke="#D99023" stroke-linecap="round"/></g></svg><span>Teranga<b>Flow</b></span></div>
+<p class="coord">Automatisations et agents IA<br>Ouest Foire, Dakar, Sénégal<br>terangaflow@gmail.com · WhatsApp +221 70 638 04 90</p></div>
+<div class="num"><h1>Devis</h1><p>N° <strong>${e(c.numero)}</strong><br>Date : ${fmt(c.date + 'T12:00:00Z', {day:'numeric', month:'long', year:'numeric'})}<br>Valable jusqu'au ${fmt(fin, {day:'numeric', month:'long', year:'numeric'})}</p></div></div>
+<div class="blocs"><div class="bloc"><small>Client</small><b class="o">${e(c.client.entreprise)}</b><br>${e(c.client.nom)}${c.client.fonction ? ', ' + e(c.client.fonction) : ''}<br>${[c.client.telephone, c.client.email, c.client.ville].filter(Boolean).map(e).join(' · ')}</div>
+<div class="bloc"><small>Offre proposée</small><b class="o">${e(OFFRES_ADM[c.offre].nom)}</b><br>Mise en place, puis abonnement mensuel sans engagement de durée imposé.</div></div>
+<table><thead><tr><th>Désignation</th><th>Type</th><th class="r">Montant HT</th></tr></thead><tbody>${lig}</tbody></table>
+<div class="tot">
+${T.remise ? `<div><span>Total installation avant remise</span><span>${nb(T.u)} F</span></div><div><span>Remise (${c.remisePct} %)</span><span>− ${nb(T.remise)} F</span></div>` : ''}
+${c.tva ? `<div><span>Installation HT</span><span>${nb(T.htU)} F</span></div><div><span>TVA 18 % sur l'installation</span><span>${nb(T.tvaU)} F</span></div>` : ''}
+<div class="g"><span>Installation${ttc}</span><span>${nb(T.ttcU)} FCFA</span></div>
+${c.tva ? `<div><span>Mensuel HT</span><span>${nb(T.m)} F</span></div><div><span>TVA 18 % mensuelle</span><span>${nb(T.tvaM)} F</span></div>` : ''}
+<div class="g"><span>Chaque mois${ttc}</span><span>${nb(T.ttcM)} FCFA</span></div>
+<div><span>Première année (installation + 12 mois)</span><span><b>${nb(T.an)} F</b></span></div></div>
+${c.conditions ? `<p class="cond">${e(c.conditions)}</p>` : ''}
+<div class="sig"><div>Pour TerangaFlow<br><b style="color:#05231A">Christian Carvalho d'Alvarenga</b></div><div>Bon pour accord du client<br>Date, signature et cachet</div></div>
+<p class="pied">TerangaFlow · Ouest Foire, Dakar, Sénégal · terangaflow@gmail.com</p>
+</div><script>addEventListener('load',()=>setTimeout(()=>print(),500))<\/script></body></html>`;
+}
+function afficherDevis(c, w) {
+  const html = htmlDevis(c);
+  if (w && !w.closed) { w.document.open(); w.document.write(html); w.document.close(); return; }
+  const url = URL.createObjectURL(new Blob([html], {type:'text/html'}));
+  if (!window.open(url, '_blank')) telecharger(`devis-${c.numero}.html`, html, 'text/html');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-devis]'); if (b) return ouvrirDevis(b.dataset.devis);
+  const r = e.target.closest('[data-revoir]'); if (r) { const d = DV.find(v => v.id === r.dataset.revoir); if (d) afficherDevis(d.contenu, window.open('', '_blank')); }
+});
+$('dvOffres').addEventListener('change', e => { if (e.target.name === 'dvOffre') { DEV.offre = e.target.value; appliquerOffre(); } });
+$('devisForm').addEventListener('input', recapDevis);
+$('devisForm').addEventListener('change', recapDevis);
+$('dvAjLigne').addEventListener('click', () => { ajouterLigne(); $('dvLignes').lastElementChild.querySelector('input').focus(); });
+$('dvApercu').addEventListener('click', () => { if (!lignesDevis().length) return $('dvMsg').textContent = 'Le devis est vide.'; afficherDevis(contenuDevis('APERÇU'), window.open('', '_blank')); });
+$('devisForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const x = DEV.demande, b = $('dvOk'), m = $('dvMsg'); m.textContent = '';
+  if (!lignesDevis().length) { m.textContent = 'Le devis est vide : indiquez au moins un montant.'; return; }
+  const w = window.open('', '_blank'); // ouvert tout de suite, sinon le navigateur bloque la fenêtre
+  if (w) w.document.write('<p style="font:16px Inter,sans-serif;padding:40px">Préparation du devis…</p>');
+  b.disabled = true;
+  try {
+    let row = null, err = null;
+    for (let i = 0; i < 4 && !row; i++) {
+      const c = contenuDevis(prochainNumero(i));
+      try { [row] = await api('devis?select=*', {method:'POST', headers:{Prefer:'return=representation'}, body:JSON.stringify({demande_id:x.id, numero:c.numero, contenu:c, total_installation:c.totaux.htU, total_mensuel:c.totaux.m})}); }
+      catch (er) { err = er; if (!/duplicate|unique|23505/i.test(er.message)) throw er; }
+    }
+    if (!row) throw err;
+    DV.unshift(row);
+    const champs = {montant_devis:row.total_installation, relance_le:x.relance_le && x.relance_le > aujourdhui() ? x.relance_le : plusJours(3)};
+    if (['nouvelle','contactee'].includes(x.statut)) champs.statut = 'devis';
+    await patch('demandes', x.id, champs).catch(() => {});
+    $('devisDlg').close(); tout(); afficherDevis(row.contenu, w);
+    toast(`Devis ${row.numero} enregistré. Relance prévue le ${jourFr(champs.relance_le)}.`);
+  } catch (er) { if (w) w.close(); m.textContent = 'Enregistrement impossible : ' + er.message; }
+  finally { b.disabled = false; }
+});
+document.addEventListener('input', e => { if (e.target.matches('[data-montant]')) { const d = e.target.value.replace(/\D/g, ''); e.target.value = d ? nb(+d) : ''; } });
+
+/* ---------- Clients ---------- */
+function etatMois(c, mois = moisCle()) {
+  const p = P.find(x => x.client_id === c.id && x.mois === mois && x.nature === 'abonnement');
+  if (p) return {k:'paye', t:`Payé le ${jourFr(p.paye_le)} · ${MODES_PAY[p.mode] || p.mode}`, p};
+  if (c.statut !== 'actif' || moisCle(c.debut) > mois) return {k:'na', t:c.statut === 'actif' ? 'Pas encore facturé' : libelle(ST_CLI, c.statut)};
+  const ech = mois.slice(0, 8) + String(c.jour_facturation).padStart(2, '0');
+  if (mois < moisCle()) return {k:'retard', t:'Non payé'};
+  return aujourdhui() > ech ? {k:'retard', t:`En retard depuis le ${jourFr(ech)}`} : {k:'attente', t:`À encaisser le ${jourFr(ech)}`};
+}
+function derniersMois(n) { const r = []; const d = new Date(aujourdhui().slice(0, 7) + '-01T12:00:00Z'); for (let i = n - 1; i >= 0; i--) { const x = new Date(d); x.setUTCMonth(d.getUTCMonth() - i); r.push(x.toISOString().slice(0, 7) + '-01'); } return r; }
+function dessinerClients() {
+  const actifs = C.filter(c => c.statut === 'actif'), Q = C.filter(x => trouve(x, CH_CLI));
+  const mrr = actifs.reduce((s, c) => s + mensuelCli(c), 0);
+  const dus = actifs.filter(c => ['attente','retard'].includes(etatMois(c).k)), retard = dus.filter(c => etatMois(c).k === 'retard');
+  const encMois = P.filter(p => (p.paye_le || '').slice(0, 7) === aujourdhui().slice(0, 7)).reduce((s, p) => s + p.montant, 0);
+  $('nCli').textContent = actifs.length; $('nCli').classList.toggle('hot', retard.length > 0);
+  const tile = (t, v, s, al) => `<div class="tile ${al ? 'alerte' : ''}"><small>${t}</small><b>${v}</b><em>${s}</em></div>`;
+  $('cTiles').innerHTML = tile('Clients actifs', actifs.length, C.length - actifs.length ? (C.length - actifs.length) + ' en pause ou résilié(s)' : 'tous actifs')
+    + tile('Revenu mensuel récurrent', mrr ? court(mrr) : '0 F', mrr ? fcfa(mrr) + ' / mois' : 'aucun abonnement')
+    + tile('Encaissé ce mois', encMois ? court(encMois) : '0 F', P.filter(p => (p.paye_le || '').slice(0, 7) === aujourdhui().slice(0, 7)).length + ' paiement(s)')
+    + tile('Reste à encaisser', court(dus.reduce((s, c) => s + mensuelCli(c), 0)), retard.length ? retard.length + ' en retard' : dus.length + ' échéance(s) à venir', retard.length > 0);
+  const F = [['actif','Actifs', Q.filter(c => c.statut === 'actif')], ['adu','À encaisser', Q.filter(c => c.statut === 'actif' && ['attente','retard'].includes(etatMois(c).k))], ['pause','En pause', Q.filter(c => c.statut === 'pause')], ['resilie','Résiliés', Q.filter(c => c.statut === 'resilie')], ['tous','Tous', Q]];
+  $('fCli').innerHTML = F.map(([v, l, a]) => `<button class="chip" data-f="${v}" aria-pressed="${fCli === v}">${l} <i>${a.length}</i></button>`).join('');
+  const L = (F.find(f => f[0] === fCli) || F[4])[2];
+  const mois = derniersMois(6);
+  $('lCli').innerHTML = L.length ? L.map(c => { const e = etatMois(c), o = OFFRES_ADM[c.offre] || {nom:c.offre};
+    return `<article class="fiche-d ${e.k === 'retard' ? 'nouv' : ''}" data-id="${c.id}">
+      <h3>${esc(c.entreprise)}<span class="badge">${esc(o.nom)}</span><span class="badge ${e.k === 'paye' ? 'vert' : e.k === 'retard' ? 'rouge' : e.k === 'attente' ? 'or' : ''}">${esc(e.t)}</span></h3>
+      <div class="cote"><span class="date">client depuis le ${jourFr(c.debut)}</span>${select('clients', c, ST_CLI)}</div>
+      <div class="meta">${c.contact ? `<strong style="color:var(--ink)">${esc(c.contact)}</strong> · ` : ''}<span class="montant-m">${fcfa(mensuelCli(c))} <small>/ mois</small></span> · abonnement ${nb(c.abonnement)} F${c.hebergement ? ' + hébergement ' + nb(c.hebergement) + ' F' : ''} · facturé le ${c.jour_facturation} du mois${c.installation ? ' · installation ' + nb(c.installation) + ' F' : ''}</div>
+      <div class="mois-l" aria-label="Paiements des 6 derniers mois">${mois.map(m => { const k = moisCle(c.debut) > m ? 'na' : etatMois(c, m).k; return `<span class="${k}" title="${moisFr(m)} : ${k === 'paye' ? 'payé' : k === 'na' ? 'hors contrat' : k === 'attente' ? 'à venir' : 'non payé'}">${moisCourt(m)}</span>`; }).join('')}</div>
+      ${c.notes ? `<p class="corps">${esc(c.notes)}</p>` : ''}
+      ${contacts(c, MODELES.relance(c))}
+      <div class="f-actions">
+        ${c.statut === 'actif' && e.k !== 'paye' && e.k !== 'na' ? `<button class="btn-s plein" type="button" data-payer="${c.id}"><svg class="ic"><use href="#i-cash"/></svg>Encaisser ${moisFr(moisCle())}</button>` : ''}
+        <button class="btn-s" type="button" data-payer="${c.id}:libre"><svg class="ic"><use href="#i-cash"/></svg>Autre paiement</button>
+        <button class="btn-s" type="button" data-wa="client:${c.id}"><svg class="ic"><use href="#i-wa"/></svg>Message WhatsApp</button>
+        <button class="btn-s" type="button" data-cli="${c.id}"><svg class="ic"><use href="#i-edit"/></svg>Modifier</button>
+      </div>
+    </article>`; }).join('') : `<div class="vide">${q ? 'Aucun client ne correspond à la recherche.' : C.length ? 'Aucun client dans cette liste.' : 'Aucun client pour le moment. Quand un prospect signe, ouvrez sa demande puis « Convertir en client », ou ajoutez-le avec « + Nouveau client ».'}</div>`;
+}
+$('fCli').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { fCli = b.dataset.f; dessinerClients(); } });
+
+let CLI = null; // {id?, demande_id?}
+function ouvrirClient(id, depuisDemande) {
+  const c = id ? C.find(x => x.id === id) : null, x = depuisDemande ? D.find(d => d.id === depuisDemande) : null;
+  CLI = {id:c ? c.id : null, demande_id:c ? c.demande_id : x ? x.id : null};
+  const dv = x && DV.find(d => d.demande_id === x.id), ct = dv && dv.contenu;
+  const heb = ct ? ct.lignes.filter(l => l.heb).reduce((s, l) => s + l.m, 0) : 0;
+  const o = c ? c.offre : ct ? ct.offre : 'business';
+  const v = {
+    cEnt: c ? c.entreprise : x ? x.entreprise : '', cCon: c ? c.contact : x ? x.nom : '', cTel: c ? c.telephone : x ? x.telephone : '', cMail: c ? c.email : x ? x.email : '',
+    cOffre: o, cInst: c ? c.installation : ct ? ct.totaux.htU : OFFRES_ADM[o].inst, cAbo: c ? c.abonnement : ct ? ct.totaux.m - heb : OFFRES_ADM[o].abo,
+    cHeb: c ? c.hebergement : ct ? heb : OFFRES_ADM[o].heb, cDebut: c ? c.debut : aujourdhui(), cJour: c ? c.jour_facturation : 5, cSt: c ? c.statut : 'actif', cNotes: c ? c.notes : ''};
+  Object.entries(v).forEach(([k, val]) => { const el = $(k); el.value = val == null ? '' : el.matches('[data-montant]') ? (val ? nb(val) : '') : val; });
+  $('cliTitre').textContent = c ? 'Modifier le client' : 'Nouveau client';
+  $('cliSub').textContent = x ? `Depuis la demande de ${x.entreprise}${dv ? ', devis ' + dv.numero : ''}.` : c ? 'Les paiements déjà enregistrés sont conservés.' : 'Client signé hors du site ou sans devis enregistré.';
+  $('cliSuppr').hidden = !c; $('cliMsg').textContent = ''; $('cliDlg').showModal(); $('cEnt').focus();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cli]'); if (b) return ouvrirClient(b.dataset.cli);
+  const c = e.target.closest('[data-convertir]'); if (c) return ouvrirClient(null, c.dataset.convertir);
+});
+$('cliNouv').addEventListener('click', () => ouvrirClient());
+$('cOffre').addEventListener('change', e => { if (CLI.id) return; const o = OFFRES_ADM[e.target.value]; $('cInst').value = o.inst ? nb(o.inst) : ''; $('cAbo').value = o.abo ? nb(o.abo) : ''; $('cHeb').value = o.heb ? nb(o.heb) : ''; });
+$('cliForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('cliMsg'), b = $('cliOk'), t = id => $(id).value.trim() || null;
+  if (!t('cEnt')) { m.textContent = "Le nom de l'entreprise est obligatoire."; return $('cEnt').focus(); }
+  const jour = Math.min(28, Math.max(1, +$('cJour').value || 5));
+  const champs = {entreprise:t('cEnt'), contact:t('cCon'), telephone:t('cTel'), email:t('cMail'), offre:$('cOffre').value, installation:num('cInst'), abonnement:num('cAbo'), hebergement:num('cHeb'),
+    debut:$('cDebut').value || aujourdhui(), jour_facturation:jour, statut:$('cSt').value, notes:t('cNotes')};
+  b.disabled = true; m.textContent = '';
+  try {
+    if (CLI.id) { await patch('clients', CLI.id, champs); }
+    else {
+      const [row] = await api('clients?select=*', {method:'POST', headers:{Prefer:'return=representation'}, body:JSON.stringify({...champs, demande_id:CLI.demande_id})});
+      C.unshift(row); CLI.id = row.id;
+      const x = CLI.demande_id && D.find(d => d.id === CLI.demande_id);
+      if (x && x.statut !== 'gagnee') await patch('demandes', x.id, {statut:'gagnee', relance_le:null}).catch(() => {});
+    }
+    $('cliDlg').close(); fCli = champs.statut === 'actif' ? 'actif' : 'tous'; aller('clients', CLI.id); toast('Fiche client enregistrée.');
+  } catch (er) { m.textContent = 'Enregistrement impossible : ' + er.message; }
+  finally { b.disabled = false; }
+});
+$('cliSuppr').addEventListener('click', async () => {
+  const c = C.find(x => x.id === CLI.id); if (!c) return;
+  if (!confirm(`Supprimer définitivement ${c.entreprise} et tous ses paiements enregistrés ? Pour arrêter un contrat, préférez le statut « Résilié ».`)) return;
+  try { await api(`clients?id=eq.${c.id}`, {method:'DELETE', headers:{Prefer:'return=minimal'}}); C = C.filter(x => x.id !== c.id); P = P.filter(p => p.client_id !== c.id); $('cliDlg').close(); tout(); toast('Client supprimé.'); }
+  catch (er) { $('cliMsg').textContent = 'Suppression impossible : ' + er.message; }
+});
+
+let PAY = null;
+function ouvrirPaiement(cle) {
+  const [id, libre] = cle.split(':'), c = C.find(x => x.id === id); if (!c) return;
+  PAY = c;
+  $('payTitre').textContent = 'Encaisser : ' + c.entreprise;
+  $('pNat').value = libre ? (P.some(p => p.client_id === c.id && p.nature === 'installation') ? 'autre' : 'installation') : 'abonnement';
+  $('pMois').value = aujourdhui().slice(0, 7); $('pLe').value = aujourdhui(); $('pMode').value = 'wave'; $('pNote').value = '';
+  majMontantPay(); $('payMsg').textContent = ''; $('payDlg').showModal(); $('pMontant').focus();
+}
+function majMontantPay() { const n = $('pNat').value; $('pMontant').value = nb(n === 'installation' ? PAY.installation : n === 'abonnement' ? mensuelCli(PAY) : 0) || ''; }
+$('pNat').addEventListener('change', majMontantPay);
+document.addEventListener('click', e => { const b = e.target.closest('[data-payer]'); if (b) ouvrirPaiement(b.dataset.payer); });
+$('payForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('payMsg'), b = $('payOk'), montant = num('pMontant');
+  if (!montant) { m.textContent = 'Indiquez le montant reçu.'; return $('pMontant').focus(); }
+  if (!$('pMois').value) { m.textContent = 'Indiquez le mois concerné.'; return; }
+  b.disabled = true; m.textContent = '';
+  try {
+    const [row] = await api('paiements?select=*', {method:'POST', headers:{Prefer:'return=representation'}, body:JSON.stringify({client_id:PAY.id, mois:$('pMois').value + '-01', montant, mode:$('pMode').value, paye_le:$('pLe').value || aujourdhui(), nature:$('pNat').value, note:$('pNote').value.trim() || null})});
+    P.unshift(row); $('payDlg').close(); tout(); toast(`${fcfa(montant)} encaissés (${MODES_PAY[row.mode]}).`);
+  } catch (er) { m.textContent = /duplicate|unique|23505/i.test(er.message) ? `L'abonnement de ${moisFr($('pMois').value + '-01')} est déjà encaissé pour ce client.` : 'Enregistrement impossible : ' + er.message; }
+  finally { b.disabled = false; }
+});
+
+/* ---------- Accueil : objectif du mois, flux d'activité, analyses ---------- */
+let compteurs = {};
+function animerCompteurs(root) {
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('b[data-n]').forEach(el => {
+    const cle = el.closest('.tile').querySelector('small').textContent, fin = +el.dataset.n, debut = compteurs[cle] ?? 0;
+    compteurs[cle] = fin; if (reduit || debut === fin) return;
+    const t0 = performance.now(), d = 900;
+    const pas = t => { const k = Math.min(1, (t - t0) / d), v = Math.round(debut + (fin - debut) * (1 - Math.pow(1 - k, 3))); el.textContent = v; if (k < 1) requestAnimationFrame(pas); };
+    el.textContent = debut; requestAnimationFrame(pas);
+  });
+}
+function dessinerAccueilV3() {
+  const moisAct = aujourdhui().slice(0, 7);
+  const enc = P.filter(p => (p.paye_le || '').slice(0, 7) === moisAct).reduce((s, p) => s + p.montant, 0);
+  const obj = +lireLS('tf-objectif', '500000') || 500000, pct = Math.min(1, enc / obj), R0 = 64, L0 = 2 * Math.PI * R0;
+  const actifs = C.filter(c => c.statut === 'actif');
+  const reste = actifs.filter(c => ['attente','retard'].includes(etatMois(c).k)).reduce((s, c) => s + mensuelCli(c), 0);
+  const jRestants = new Date(Date.UTC(+moisAct.slice(0, 4), +moisAct.slice(5, 7), 0)).getUTCDate() - +aujourdhui().slice(8, 10);
+  $('aObj').innerHTML = `<div class="anneau"><div class="rond"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="gAnneau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BE496"/><stop offset="1" stop-color="#D99023"/></linearGradient></defs>
+      <circle class="piste" cx="75" cy="75" r="${R0}"/><circle class="prog" cx="75" cy="75" r="${R0}" stroke-dasharray="${L0}" stroke-dashoffset="${L0}" data-off="${L0 * (1 - pct)}"/></svg>
+      <div class="centre"><b>${Math.round(pct * 100)} %</b><small>de l'objectif</small></div></div>
+    <dl><div><dt>Encaissé en ${moisFr(moisAct + '-01').split(' ')[0]}</dt><dd>${fcfa(enc)}</dd></div><div><dt>Objectif</dt><dd>${fcfa(obj)}</dd></div>
+      <div><dt>Reste à encaisser (abonnements)</dt><dd>${fcfa(reste)}</dd></div><div><dt>Jours restants</dt><dd>${jRestants}</dd></div>
+      <button class="lien" type="button" id="objModif" style="justify-self:start">Modifier l'objectif</button></dl></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const p = $('aObj').querySelector('.prog'); if (p) p.style.strokeDashoffset = p.dataset.off; }));
+
+  const ev = [
+    ...D.map(x => ({t:x.created_at, c:'or', h:`<b>${esc(x.entreprise)}</b> : nouvelle demande${x.source && x.source !== 'site' ? ' (' + (SOURCES[x.source] || x.source) + ')' : ''}`, go:'demandes', id:x.id})),
+    ...R.map(x => ({t:x.created_at, c:'', h:`<b>${esc(x.nom)}</b> a réservé un rendez-vous pour le ${fmt(x.debut, {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})}`, go:'rdv', id:x.id})),
+    ...M.map(x => ({t:x.created_at, c:'bleu', h:`<b>${esc(x.nom)}</b> a envoyé un message`, go:'messages', id:x.id})),
+    ...DV.map(d => ({t:d.created_at, c:'violet', h:`Devis <b>${esc(d.numero)}</b> émis : ${fcfa(d.total_installation)}`, go:'demandes', id:d.demande_id})),
+    ...P.map(p => ({t:p.created_at, c:'', h:`Paiement de <b>${esc(nomClient(p.client_id))}</b> : ${fcfa(p.montant)} (${MODES_PAY[p.mode] || p.mode})`, go:'clients', id:p.client_id}))
+  ].filter(x => x.t).sort((a, b) => b.t.localeCompare(a.t)).slice(0, 8);
+  $('aFlux').innerHTML = ev.length ? ev.map(x => `<li><i class="${x.c}"></i><button type="button" data-go="${x.go}" ${x.id ? `data-id="${x.id}"` : ''}>${x.h}</button><time>${depuis(x.t)}</time></li>`).join('') : '<li><i></i><span>Aucune activité pour l\'instant.</span><time></time></li>';
+
+  // Demandes par semaine (8 semaines, la semaine commence le lundi)
+  const l0 = lundi(-7), S = [...Array(8)].map((_, i) => ({d:new Date(l0.getTime() + i * 7 * 864e5), n:0, site:0}));
+  D.forEach(x => { const i = Math.floor((new Date(x.created_at) - l0) / (7 * 864e5)); if (i >= 0 && i < 8) { S[i].n++; if ((x.source || 'site') === 'site') S[i].site++; } });
+  const max = Math.max(1, ...S.map(s => s.n)), pasG = max <= 4 ? 1 : Math.ceil(max / 4), top = Math.ceil(max / pasG) * pasG;
+  let g = ''; for (let v = pasG; v <= top; v += pasG) g += `<div class="grid" style="bottom:${v / top * 100}%"><span>${v}</span></div>`;
+  $('aSem').innerHTML = g + S.map(s => `<div class="col" data-tip="Semaine du ${fmt(s.d.toISOString(), {day:'numeric', month:'short'})} : ${s.n} demande${s.n > 1 ? 's' : ''} (${s.site} par le site)"><i style="height:${s.n / top * 100}%"></i></div>`).join('');
+  $('aSemAxe').innerHTML = `<span>${fmt(S[0].d.toISOString(), {day:'numeric', month:'short'})}</span><span>Cette semaine</span>`;
+
+  const rang = (el, paires) => { const m = Math.max(1, ...paires.map(p => p[1]));
+    $(el).innerHTML = paires.length ? paires.map(([n, v]) => `<div><span title="${esc(n)}">${esc(n)}</span><b>${v}</b><em><i style="width:${v / m * 100}%"></i></em></div>`).join('') : '<p class="sub">Pas encore de données.</p>'; };
+  const compte = f => Object.entries(D.reduce((o, x) => { const k = f(x); if (k) o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
+  rang('aOrig', compte(x => SOURCES[x.source || 'site'] || x.source));
+  rang('aSect', compte(x => x.secteur || 'Non précisé').slice(0, 6));
+  const gagn = D.filter(x => x.statut === 'gagnee').length;
+  $('aPanier').textContent = DV.length ? `Devis moyen : ${fcfa(Math.round(DV.reduce((s, d) => s + d.total_installation, 0) / DV.length))} sur ${DV.length} devis · ${gagn} affaire${gagn > 1 ? 's' : ''} gagnée${gagn > 1 ? 's' : ''}` : 'Aucun devis émis pour le moment.';
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#objModif')) return;
+  const v = prompt("Objectif d'encaissement du mois (FCFA) :", lireLS('tf-objectif', '500000'));
+  const n = +String(v || '').replace(/\D/g, ''); if (n) { ecrireLS('tf-objectif', String(n)); dessinerAccueilV3(); }
+});
+['aSem'].forEach(id => {
+  $(id).addEventListener('mousemove', e => { const c = e.target.closest('.col'); if (!c) { tip.hidden = true; return; } tip.textContent = c.dataset.tip; tip.hidden = false; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; });
+  $(id).addEventListener('mouseleave', () => tip.hidden = true);
+});
+
+/* ---------- Palette de commandes : Ctrl + K (ou Cmd + K) ---------- */
+const CMD_ACT = [
+  ['Ajouter un prospect', 'i-plus', () => $('addBtn').click()],
+  ['Nouveau client', 'i-users', () => { choisirVue('clients'); ouvrirClient(); }],
+  ['Accueil', 'i-home', () => aller('accueil')],
+  ['Demandes', 'i-inbox', () => aller('demandes')],
+  ['Colonnes du parcours commercial', 'i-cols', () => { modeDem = 'colonnes'; ecrireLS('tf-mode-dem', 'colonnes'); aller('demandes'); }],
+  ['Rendez-vous', 'i-cal', () => aller('rdv')],
+  ['Agenda de la semaine', 'i-cal', () => { modeRdv = 'semaine'; ecrireLS('tf-mode-rdv', 'semaine'); aller('rdv'); }],
+  ['Clients et paiements', 'i-cash', () => aller('clients')],
+  ['Messages', 'i-mail', () => aller('messages')],
+  ['Visites du site', 'i-chart', () => aller('visites')],
+  ['Exporter les demandes (Excel)', 'i-down', () => exporter('demandes')],
+  ['Exporter les clients (Excel)', 'i-down', () => exporter('clients')],
+  ['Actualiser les données', 'i-bolt', () => charger()]];
+let cmdSel = 0, cmdRes = [];
+function cmdChercher() {
+  const t = norm($('cmdQ').value.trim()), R1 = [];
+  CMD_ACT.filter(a => !t || norm(a[0]).includes(t)).forEach(a => R1.push({g:'Actions', l:a[0], ic:a[1], f:a[2]}));
+  if (t.length > 1) {
+    const ok = (x, ch) => ch.some(c => norm(x[c]).includes(t)) || (t.replace(/\D/g, '').length > 2 && String(x.telephone || '').replace(/\D/g, '').includes(t.replace(/\D/g, '')));
+    D.filter(x => ok(x, ['entreprise','nom','email'])).slice(0, 6).forEach(x => R1.push({g:'Demandes', l:`${x.entreprise} · ${x.nom}`, s:libelle(ST_DEM, x.statut), ic:'i-inbox', f:() => aller('demandes', x.id)}));
+    C.filter(x => ok(x, ['entreprise','contact','email'])).slice(0, 4).forEach(x => R1.push({g:'Clients', l:x.entreprise, s:fcfa(mensuelCli(x)) + '/mois', ic:'i-users', f:() => { fCli = 'tous'; aller('clients', x.id); }}));
+    R.filter(x => ok(x, ['nom','entreprise','email'])).slice(0, 4).forEach(x => R1.push({g:'Rendez-vous', l:x.nom + (x.entreprise ? ' · ' + x.entreprise : ''), s:quand(x.debut), ic:'i-cal', f:() => aller('rdv', x.id)}));
+    M.filter(x => ok(x, ['nom','entreprise','email','message'])).slice(0, 3).forEach(x => R1.push({g:'Messages', l:x.nom, s:depuis(x.created_at), ic:'i-mail', f:() => aller('messages', x.id)}));
+  }
+  cmdRes = R1.slice(0, 16); cmdSel = 0; cmdDessiner();
+}
+function cmdDessiner() {
+  let g = '';
+  $('cmdL').innerHTML = cmdRes.length ? cmdRes.map((r, i) => (r.g !== g ? `<div class="cmd-g">${g = r.g}</div>` : '') +
+    `<button type="button" class="cmd-i" role="option" id="cmd-${i}" data-i="${i}" aria-selected="${i === cmdSel}"><svg class="ic"><use href="#${r.ic}"/></svg><span>${esc(r.l)}</span>${r.s ? `<small>${esc(r.s)}</small>` : ''}</button>`).join('')
+    : '<p class="cmd-g" style="padding:20px 12px">Aucun résultat.</p>';
+  $('cmdQ').setAttribute('aria-activedescendant', cmdRes.length ? 'cmd-' + cmdSel : '');
+  const el = $('cmd-' + cmdSel); if (el) el.scrollIntoView({block:'nearest'});
+}
+function cmdLancer(i) { const r = cmdRes[i]; if (!r) return; $('cmdDlg').close(); r.f(); }
+function ouvrirCmd() { if ($('dash').hidden || document.querySelector('dialog[open]')) return; $('cmdQ').value = ''; cmdChercher(); $('cmdDlg').showModal(); $('cmdQ').focus(); }
+$('cmdQ').addEventListener('input', cmdChercher);
+$('cmdQ').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!cmdRes.length) return; cmdSel = (cmdSel + (e.key === 'ArrowDown' ? 1 : -1) + cmdRes.length) % cmdRes.length; cmdDessiner(); }
+  if (e.key === 'Enter') { e.preventDefault(); cmdLancer(cmdSel); }
+});
+$('cmdL').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) cmdLancer(+b.dataset.i); });
+$('cmdBtn').addEventListener('click', ouvrirCmd);
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ouvrirCmd(); return; }
+  const a = document.activeElement, saisie = a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable);
+  if (e.key === '/' && !saisie && !$('dash').hidden && !document.querySelector('dialog[open]')) { e.preventDefault(); $('q').focus(); }
+});
+
+/* Fermeture des fenêtres (croix, boutons Annuler) */
+document.addEventListener('click', e => { const b = e.target.closest('[data-fermer]'); if (b) b.closest('dialog').close(); });
+
+/* Horloge de Dakar dans l'en-tête */
+setInterval(() => { if (!$('who').hidden) $('horloge').textContent = 'DAKAR ' + fmt(new Date().toISOString(), {hour:'2-digit', minute:'2-digit', second:'2-digit'}); }, 1000);
+
+$('triDem').addEventListener('change', e => { triDem = e.target.value; dessinerDem(); });
+$('devisForm').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
+
+addEventListener('hashchange', lireRetourSupabase);
+if (lireRetourSupabase()) { /* parcours de réinitialisation */ }
+else if (S && S.access) ouvrir(); else ecran('login');
+</script>
+</body>
+</html>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarification — TerangaFlow</title>
+<meta name="description" content="Tarifs de TerangaFlow en FCFA : offres Starter, Business et Enterprise, détail des coûts d'installation, d'abonnement, d'hébergement et de consommation (IA, WhatsApp, téléphonie), simulateur de coût.">
+<link rel="canonical" href="https://terangaflow-alpha.vercel.app/tarifs">
+<meta name="theme-color" content="#05231A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TerangaFlow">
+<meta property="og:locale" content="fr_SN">
+<meta property="og:url" content="https://terangaflow-alpha.vercel.app/tarifs">
+<meta property="og:title" content="Tarification — TerangaFlow">
+<meta property="og:description" content="Des tarifs transparents en FCFA pour vos automatisations n8n et agents IA, avec un simulateur de coût.">
+<meta property="og:image" content="https://terangaflow-alpha.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="terangaflow-icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Page Tarification (V22, 17/11/2026). Identité TerangaFlow ; composants repris de index.html. ===== */
+:root{
+  --brand-900:#05231A;--brand-800:#073024;--brand-700:#0A3225;--brand-600:#0E4733;
+  --green-700:#07734A;--green-500:#00B86B;--green-400:#19D183;--green-050:#E8F8F0;
+  --gold-500:#D99023;--gold-050:#FDF3E3;
+  --ink:#0A1711;--body:#4C6155;--muted:#55695F;--line:#E2E9E4;--line-dark:#1B4435;
+  --surface:#FFFFFF;--surface-2:#F5F8F6;--surface-3:#EDF3EF;
+  --r-sm:10px;--r-md:16px;--r-lg:24px;
+  --sh-1:0 1px 2px rgba(10,23,17,.05);--sh-2:0 8px 24px -12px rgba(10,23,17,.14);--sh-3:0 28px 60px -30px rgba(10,23,17,.26);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:130px}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--body);background:var(--surface);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;color:var(--ink);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:.95rem;font-family:'Instrument Sans',sans-serif;border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;white-space:nowrap}
+.btn .ic{width:17px;height:17px;stroke-width:2;transition:transform .2s}
+.btn:hover .ic{transform:translateX(3px)}
+.btn-green{background:var(--green-500);color:#04281B}
+.btn-green:hover{background:var(--green-400);transform:translateY(-1px);box-shadow:0 12px 28px -14px var(--green-500)}
+.btn-outline{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-outline:hover{border-color:var(--ink)}
+.btn-on-dark{border-color:rgba(255,255,255,.26);color:#fff;background:transparent}
+.btn-on-dark:hover{background:rgba(255,255,255,.08)}
+.btn:focus-visible,.lnk:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--green-700);outline-offset:3px}
+.lnk{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--green-700);font-size:.93rem}
+.lnk .ic{width:16px;height:16px;transition:transform .2s}
+.lnk:hover .ic{transform:translateX(3px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--green-700);margin-bottom:16px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.eyebrow.on-dark{color:var(--green-400)}
+section{padding:88px 0}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.9rem,3.8vw,2.8rem);margin-bottom:14px}
+.sec-head p{font-size:1.08rem}
+.note{text-align:center;color:var(--muted);font-size:.86rem;margin-top:22px}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+.js .stagger>*{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.js .stagger.in>*{opacity:1;transform:none}
+.stagger>*:nth-child(2){transition-delay:.09s}.stagger>*:nth-child(3){transition-delay:.18s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ===== En-tête ===== */
+.nav{position:sticky;top:0;z-index:50;background:rgba(5,35,26,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.25rem 'Bricolage Grotesque',sans-serif;color:#fff;letter-spacing:-.03em}
+.logo svg{width:36px;height:36px}
+.logo b{color:var(--green-400)}
+.navlinks{display:flex;gap:26px;font-size:.94rem;font-weight:500;color:#C9DAD1}
+.navlinks a{position:relative;padding:4px 0}
+.navlinks a:hover{color:#fff}
+.navlinks a[aria-current="page"]{color:#fff}
+.navlinks a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--green-400);border-radius:2px}
+.nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+.cta-c{display:none}
+@media(max-width:560px){.nav-cta .cta-l{display:none}.nav-cta .cta-c{display:inline}}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px;color:#fff;cursor:pointer}
+@media(max-width:980px){
+  .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:var(--brand-900);flex-direction:column;gap:0;padding:8px 28px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .navlinks a[aria-current="page"]::after{display:none}
+  .burger{display:block}
+}
+
+/* ===== Hero ===== */
+.t-hero{position:relative;overflow:hidden;background:var(--brand-900);color:#A9C4B6;padding:84px 0 0}
+.t-hero::before{content:"";position:absolute;width:620px;height:620px;right:-140px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(0,184,107,.24),transparent 65%);pointer-events:none}
+.t-hero::after{content:"";position:absolute;width:420px;height:420px;left:-160px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(217,144,35,.14),transparent 65%);pointer-events:none}
+.t-hero .wrap{position:relative;z-index:1}
+.t-hero h1{color:#fff;font-size:clamp(2.4rem,4.8vw,3.8rem);font-weight:650;max-width:860px;margin-bottom:20px}
+.t-hero h1 span{color:var(--green-400)}
+.t-hero .lead{font-size:1.14rem;max-width:680px;margin-bottom:30px}
+.t-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:46px}
+.t-trois{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden}
+.t-trois div{background:rgba(5,35,26,.92);padding:24px 26px}
+.t-trois .n{font:700 .74rem 'Instrument Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green-400);display:block;margin-bottom:8px}
+.t-trois b{display:block;font:700 1.15rem 'Bricolage Grotesque',sans-serif;color:#fff;margin-bottom:6px}
+.t-trois p{font-size:.9rem}
+/* Sous-navigation de la page */
+.t-sous{position:sticky;top:72px;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.t-sous .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.t-sous .wrap::-webkit-scrollbar{display:none}
+.t-sous a{flex:none;font-size:.88rem;font-weight:600;color:var(--body);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.t-sous a:hover{background:var(--surface-2);color:var(--ink)}
+.t-sous a.actif{background:var(--ink);color:#fff}
+
+/* ===== Composition de la facture ===== */
+.compo{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.compo .c{border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;background:var(--surface)}
+.compo .c .tx-t{margin-bottom:14px}
+.compo .c h3{font-size:1.25rem;margin-bottom:10px}
+.compo .c p{font-size:.95rem}
+.compo .c ul{margin-top:14px;display:grid;gap:6px}
+.compo .c li{display:flex;gap:10px;font-size:.9rem;color:var(--ink)}
+.compo .c li .ic{width:16px;height:16px;color:var(--green-500);stroke-width:2.4;margin-top:4px}
+.fond-2{background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tx-bloc{margin-top:0}
+
+/* Tableau de référence des coûts de consommation */
+.conso{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+.conso th,.conso td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.conso thead th{background:var(--surface-2);font-family:'Bricolage Grotesque',sans-serif;color:var(--ink)}
+.conso tbody th{color:var(--ink);font-weight:600;width:28%}
+.conso tbody tr:last-child th,.conso tbody tr:last-child td{border-bottom:0}
+.conso td b{color:var(--ink)}
+.conso small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+
+/* FAQ */
+.t-faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:1.06rem;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary .ic{color:var(--green-500);transition:transform .22s}
+details[open] summary .ic{transform:rotate(45deg)}
+details .ans{padding:0 0 22px;font-size:.97rem;max-width:640px}
+
+/* Appel final */
+.t-fin{background:var(--brand-900);color:#A9C4B6;padding:80px 0}
+.t-fin .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.t-fin h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:14px}
+.t-fin .actions{display:grid;gap:10px}
+.t-fin .actions .btn{justify-content:center}
+.t-fin .wa{display:flex;align-items:center;gap:10px;font-size:.92rem;margin-top:16px}
+.t-fin .wa a{color:#fff;font-weight:600}
+
+/* Pied de page */
+.pied{background:#041C15;color:#7FA797;font-size:.88rem}
+.pied .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:26px;padding-bottom:26px}
+.pied a{color:#A9C4B6}
+.pied a:hover{color:#fff}
+.pied nav{display:flex;gap:18px;flex-wrap:wrap}
+
+/* ===== Offres (repris de index.html) ===== */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.plan{border:1px solid var(--line);border-radius:var(--r-lg);padding:34px;background:var(--surface);display:flex;flex-direction:column;height:100%}
+.plan.feat .flag{position:absolute;top:-13px;left:34px;background:var(--ink);color:#fff;font-size:.74rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.plan h3{font-size:1.28rem;margin-bottom:6px}
+.plan .ps{font-size:.9rem;color:var(--muted);min-height:44px}
+.plan .pr{font-family:'Bricolage Grotesque';font-weight:800;font-size:2.15rem;color:var(--ink);letter-spacing:-.04em;margin:16px 0 4px}
+.plan .pr sup{font-size:.95rem;font-weight:600;color:var(--muted);vertical-align:super;letter-spacing:0}
+.plan .pm{font-size:.85rem;color:var(--muted);margin-bottom:26px}
+.plan ul{flex:1;margin-bottom:28px}
+.plan li{display:flex;gap:11px;padding:9px 0;font-size:.93rem;color:var(--ink);align-items:flex-start}
+.plan li .ic{width:17px;height:17px;color:var(--green-500);stroke-width:2.4;margin-top:3px}
+.plan .btn{width:100%;justify-content:center}
+.plan.feat{border-color:transparent;isolation:isolate}
+.plan.feat .flag{z-index:2;overflow:hidden;background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,#1F5241 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;animation:tfReflet 3.6s ease-in-out infinite}
+.plan .pr{font-variant-numeric:tabular-nums}
+.plan .btn .ic{transition:transform .2s}
+.plan .pm{margin-bottom:14px}
+.plan ul{margin-bottom:16px}
+/* ============ V20 : OFFRES ANIMÉES (section Tarifs) ============
+   À l'arrivée dans l'écran : les cartes montent l'une après l'autre, les prix défilent jusqu'à leur
+   montant, les avantages se cochent un par un. La carte « Recommandé » a une bordure lumineuse qui tourne.
+   Sans JavaScript ou avec « mouvement réduit », tout est affiché directement. */
+@property --tf-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.plan{position:relative}
+.plan.feat{border-color:transparent;isolation:isolate}
+.plan.feat::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;z-index:-1;pointer-events:none;
+  background:conic-gradient(from var(--tf-angle),#0A1711 0deg,#0A1711 200deg,#00B86B 260deg,#D99023 300deg,#0A1711 340deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:tfTourne 5s linear infinite}
+.plan.feat::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;pointer-events:none;background:radial-gradient(120% 60% at 50% 0%,rgba(0,184,107,.08),transparent 60%),var(--surface)}
+@keyframes tfTourne{to{--tf-angle:360deg}}
+.plan.feat .flag{z-index:2;overflow:hidden;background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,#1F5241 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;animation:tfReflet 3.6s ease-in-out infinite}
+@keyframes tfReflet{0%{background-position:100% 0}55%,100%{background-position:-50% 0}}
+.plan .pr{font-variant-numeric:tabular-nums}
+.plan .btn .ic{transition:transform .2s}
+.plan:hover .btn .ic{transform:translateX(4px)}
+.plan:hover{border-color:#C7D8CE}
+.plan.feat:hover{box-shadow:0 30px 60px -28px rgba(0,184,107,.45),var(--sh-3)}
+/* Avantages cochés un par un, une fois la carte visible */
+.js .pricing.tf-anim li{opacity:0;transform:translateX(-8px)}
+.js .pricing.tf-anim li .ic{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.js .pricing.tf-anim .plan.tf-joue li{opacity:1;transform:none;transition:opacity .4s ease,transform .4s ease;transition-delay:calc(var(--d,0) * 1ms)}
+.js .pricing.tf-anim .plan.tf-joue li .ic{transform:scale(1);transition-delay:calc(var(--d,0) * 1ms + 120ms)}
+@media(prefers-reduced-motion:reduce){
+  .plan.feat::before,.plan.feat .flag{animation:none}
+  .js .pricing.tf-anim li,.js .pricing.tf-anim li .ic{opacity:1;transform:none;transition:none}
+}
+
+/* ============ V22 : TARIFS TRANSPARENTS + SIMULATEUR (17/11/2026) ============ */
+.tx-legende{display:flex;flex-wrap:wrap;gap:10px 22px;margin:-26px 0 30px;font-size:.88rem;color:var(--ink)}
+.tx-legende span{display:inline-flex;align-items:center;gap:8px}
+.tx-p{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
+.tx-p.tf{background:var(--brand-900)}.tx-p.fo{background:var(--gold-500)}.tx-p.in{background:var(--green-500)}
+.tx-t{display:inline-block;font-size:.74rem;font-weight:600;line-height:1.3;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.tx-t.tf{background:#E3ECE7;color:var(--brand-900)}
+.tx-t.fo{background:var(--gold-050);color:#7A4A06}
+.tx-t.in{background:var(--green-050);color:#07543A}
+.plan .pm{margin-bottom:14px}
+.tx-mens{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:18px;font-size:.92rem;color:var(--body)}
+.tx-mens b{color:var(--ink);font-size:1.05rem;font-family:'Bricolage Grotesque',sans-serif}
+.tx-mens small{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
+.plan ul{margin-bottom:16px}
+.tx-vol{font-size:.82rem;color:var(--muted);line-height:1.5;margin-bottom:20px;padding:10px 12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.tx-btns{display:grid;gap:10px;justify-items:center}
+.tx-btns .lnk{font-size:.88rem;min-height:32px}
+.tx-bloc{margin-top:64px}
+.tx-titre{font-size:clamp(1.4rem,2.6vw,1.8rem);margin-bottom:8px}
+.tx-sous{color:var(--body);margin-bottom:22px;max-width:720px}
+.tx-table-w{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);-webkit-overflow-scrolling:touch}
+.tx-table-w:focus-visible{outline:2px solid var(--green-700);outline-offset:3px}
+.tx-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:820px}
+.tx-table th,.tx-table td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tx-table thead th{font-family:'Bricolage Grotesque',sans-serif;font-size:.95rem;color:var(--ink);background:var(--surface-2);position:sticky;top:0}
+.tx-table tbody th{font-weight:600;color:var(--ink);width:24%}
+.tx-table tbody tr:last-child th,.tx-table tbody tr:last-child td{border-bottom:0}
+.tx-table td{color:var(--ink)}
+.tx-table .tx-reco{background:rgba(0,184,107,.05)}
+.tx-table thead .tx-reco{background:var(--green-050)}
+.tx-table .tx-var{color:var(--body);font-style:italic}
+.tx-note{font-size:.84rem;color:var(--muted);margin-top:14px;max-width:880px;line-height:1.55}
+.tx-heb{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tx-hcarte{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+.tx-hlab{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green-700)}
+.tx-hcarte h4{font-size:1.2rem;margin:6px 0 14px}
+.tx-hcarte li{display:flex;gap:10px;padding:6px 0;font-size:.92rem;color:var(--ink)}
+.tx-hcarte li .ic{width:17px;height:17px;color:var(--green-500);stroke-width:2.4;margin-top:3px}
+.tx-hcarte p{font-size:.88rem;color:var(--muted);margin-top:10px}
+/* Simulateur */
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.sim-form{padding:30px;display:grid;gap:20px;align-content:start}
+.sim-f{border:0;min-width:0}
+.sim-f>label,.sim-f legend{display:block;font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:8px}
+.sim-f select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);font:500 .95rem 'Instrument Sans',sans-serif;color:var(--ink);background:var(--surface);cursor:pointer}
+.sim-f select:focus-visible{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px var(--green-050)}
+.sim-seg{display:flex;gap:6px;flex-wrap:wrap}
+.sim-seg label{flex:1;min-width:0;position:relative}
+.sim-seg input{position:absolute;opacity:0;pointer-events:none}
+.sim-seg span{display:block;text-align:center;padding:10px 8px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer;transition:background .18s,border-color .18s,color .18s;white-space:nowrap}
+.sim-seg span:hover{border-color:#B9CCC1}
+.sim-seg input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.sim-seg input:focus-visible+span{outline:2px solid var(--green-700);outline-offset:2px}
+.sim-seg input:disabled+span{opacity:.4;cursor:not-allowed}
+.sim-f input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--pc:10%}
+.sim-f input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--green-500) var(--pc),var(--surface-3) var(--pc))}
+.sim-f input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--surface-3)}
+.sim-f input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--green-500)}
+.sim-f input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--green-500);box-shadow:0 2px 6px rgba(10,23,17,.2)}
+.sim-f input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--green-500)}
+.sim-f input[type=range]:focus-visible{outline:2px solid var(--green-700);outline-offset:4px;border-radius:4px}
+.sim-f small{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.sim-alerte{font-size:.85rem;color:#7A4A06;background:var(--gold-050);border:1px solid #F1D7A8;border-radius:var(--r-sm);padding:10px 12px}
+.sim-res{background:var(--brand-900);color:#CFE2D8;padding:30px;display:flex;flex-direction:column;gap:2px}
+.sim-l,.sim-tot{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sim-l>span{font-size:.92rem}
+.sim-l small,.sim-tot small{display:block;margin-top:4px;font-size:.78rem;color:#8FB3A3}
+.sim-res .tx-t.tf{background:rgba(255,255,255,.1);color:#fff}
+.sim-res .tx-t.fo{background:rgba(217,144,35,.18);color:#F4C77A}
+.sim-l b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;color:#fff;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sim-tot{border-bottom:0;padding-top:16px}
+.sim-tot>span{font-weight:600;color:#fff}
+.sim-tot b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;color:var(--green-400);text-align:right;font-variant-numeric:tabular-nums}
+.sim-tot.an{border-top:1px solid rgba(255,255,255,.12)}
+.sim-tot.an b{color:#fff}
+.sim-detail{font-size:.82rem;color:#A9C4B6;margin:10px 0 16px;line-height:1.5;min-height:1.5em}
+.sim-res .btn{justify-content:center}
+.sim-mention{font-size:.76rem;color:#7FA797;margin-top:14px;line-height:1.5}
+.sim-res b.maj{animation:simMaj .45s ease}
+@keyframes simMaj{0%{opacity:.35;transform:translateY(-3px)}100%{opacity:1;transform:none}}
+@media(max-width:900px){.tx-heb,.sim-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .tx-legende{margin-top:-20px}
+  .sim-form,.sim-res{padding:22px 18px}
+  .tx-hcarte{padding:22px 18px}
+  .sim-tot b{font-size:1.15rem}
+  .sim-l b{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.sim-res b.maj{animation:none}}
+
+.tx-legende{margin:0 0 30px}
+
+/* ===== Responsive ===== */
+@media(max-width:980px){
+  .pricing,.compo,.t-trois,.t-faq,.t-fin .wrap{grid-template-columns:1fr}
+  .t-faq{gap:10px}
+}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .t-hero{padding-top:56px}
+  .t-cta .btn{flex:1 1 100%;justify-content:center}
+  .nav-cta .btn{padding:10px 14px;font-size:.88rem}
+  .nav .wrap{gap:12px}
+  .plan{padding:28px 22px}
+  .compo .c{padding:22px 18px}
+  .t-sous{top:72px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .stagger>*{opacity:1;transform:none;transition:none}}
+
+/* ============ V23 : même identité que l'accueil (24/11/2026) ============ */
+:root{--ink:#0F2A21;--muted:#55695F;--line:#DCE5E0;--r-sm:8px;--r-md:12px;--r-lg:16px;--disp:'Bricolage Grotesque',system-ui,sans-serif}
+body{font-size:17px}
+h1,h2,h3,h4{font-family:var(--disp);letter-spacing:-.018em;font-weight:650}
+.logo{font-family:Outfit,sans-serif}
+.btn{border-radius:10px}
+.btn-green:hover{transform:none;box-shadow:none}
+.eyebrow,.t-trois .n,.plan.feat .flag,.tx-hlab{text-transform:none!important;letter-spacing:0!important}
+.eyebrow::before{display:none}
+.plan.feat .flag{border-radius:6px}
+:focus-visible{outline:2px solid var(--green-700,#07734A);outline-offset:3px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M14.5 20.5A11 11 0 0 1 3.5 9.5V7.6A1.6 1.6 0 0 1 5.1 6h1.8a.9.9 0 0 1 .88.7l.6 2.7a.9.9 0 0 1-.44.98l-1.1.6a8.8 8.8 0 0 0 4.2 4.2l.6-1.1a.9.9 0 0 1 .98-.44l2.7.6a.9.9 0 0 1 .7.88v1.8a1.6 1.6 0 0 1-1.6 1.6z"/><path d="M15.5 4.2a5.6 5.6 0 0 1 4.3 4.3M15 7.6a2.4 2.4 0 0 1 1.8 1.8"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M20 12.5a7.5 7.5 0 0 1-10.9 6.7L4.5 20.5l1.4-4.4A7.5 7.5 0 1 1 20 12.5z"/><path d="M9 11.5h6M9 14.5h3.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h2.5M8.5 17.5h7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16S18 14 18 9z"/><path d="M10.3 19a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M13.5 3v5.5H19"/><path d="M9 14.5l2 2 3.5-3.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20.5h16"/><rect x="5.5" y="11" width="3.5" height="7" rx="1"/><rect x="11" y="6.5" width="3.5" height="11.5" rx="1"/><rect x="16.5" y="13.5" width="3.5" height="4.5" rx="1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21s7-3.2 7-9V5.8L12 3 5 5.8V12c0 5.8 7 9 7 9z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6"/><path d="M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1"/><path d="M16 5.3a3.2 3.2 0 0 1 0 5.4M18.5 20v-1a5.5 5.5 0 0 0-2.2-4.4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 14.5h3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.3 2.3 4.7-4.7"/></symbol>
+  <symbol id="i-check2" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5L12 4l8.5 5.5"/><path d="M5.5 9.5v9M9.5 9.5v9M14.5 9.5v9M18.5 9.5v9"/><path d="M3 20.5h18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20z"/><path d="M9.5 21.5v-6h5v6"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M12 8.5v8M8 12.5h8"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.5 7.5h15l-1.2 12a2 2 0 0 1-2 1.8H7.7a2 2 0 0 1-2-1.8z"/><path d="M8.8 7.5V6a3.2 3.2 0 0 1 6.4 0v1.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5L4.5 13.8h5.6l-1.6 7.7 9-11.3h-5.6z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6 7-11.5a7 7 0 1 0-14 0c0 5.5 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5a13 13 0 0 1 0 17 13 13 0 0 1 0-17z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="7" height="5.5" rx="1.5"/><rect x="14.5" y="15" width="7" height="5.5" rx="1.5"/><rect x="2.5" y="15" width="7" height="5.5" rx="1.5"/><path d="M6 9v6M9.5 17.8h5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="TerangaFlow, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0A3225"/><g transform="translate(2.67,3) scale(0.548)" fill="none" stroke-width="12.5"><path d="M9 15 H51" stroke="#FFFFFF"/><path d="M30 8.75 V33" stroke="#FFFFFF"/><path d="M30 33 V35 a12 12 0 0 0 12 12" stroke="#00B86B"/><path d="M41 47 H48" stroke="#D99023" stroke-linecap="round"/></g></svg>
+      <span>Teranga<b>Flow</b></span>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#workflows">Solutions</a>
+      <a href="index.html#secteurs">Secteurs</a>
+      <a href="tarifs.html" aria-current="page">Tarification</a>
+      <a href="index.html#apropos">À propos</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="index.html#devis" class="btn btn-green"><span class="cta-l">Demander un devis gratuit</span><span class="cta-c">Devis</span> <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navlinks"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===== En-tête de page ===== -->
+<section class="t-hero" aria-labelledby="titre">
+  <div class="wrap">
+    <span class="eyebrow on-dark">Tarification</span>
+    <h1 id="titre">Une tarification claire, sans coût caché.</h1>
+    <p class="lead">Chaque automatisation TerangaFlow se paie en trois parts, toujours affichées séparément : l'installation, une seule fois ; l'abonnement mensuel, fixe ; et la consommation des services externes, au réel. Vous savez à l'avance ce que vous payez, à qui, et pourquoi.</p>
+    <div class="t-cta">
+      <a href="#simulateur" class="btn btn-green">Simuler mon coût <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="index.html#devis" class="btn btn-on-dark">Demander un devis</a>
+      <a href="index.html#rendez-vous" class="btn btn-on-dark"><svg class="ic"><use href="#i-cal"/></svg> Réserver un appel</a>
+    </div>
+    <div class="t-trois">
+      <div><span class="n">1 · Une seule fois</span><b>Installation</b><p>Conception, configuration, connexion de vos outils, tests et mise en production.</p></div>
+      <div><span class="n">2 · Chaque mois</span><b>Abonnement</b><p>Surveillance, maintenance, support et volume d'exécutions inclus. Résiliable chaque mois.</p></div>
+      <div><span class="n">3 · Au réel</span><b>Consommation</b><p>IA, WhatsApp, téléphonie : selon votre usage, jamais cachée dans un forfait.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="t-sous" aria-label="Sections de la page">
+  <div class="wrap">
+    <a href="#offres">Offres</a>
+    <a href="#composition">Votre facture</a>
+    <a href="#details">Détail des coûts</a>
+    <a href="#consommation">Consommation</a>
+    <a href="#hebergement">Hébergement</a>
+    <a href="#simulateur">Simulateur</a>
+    <a href="#questions">Questions</a>
+  </div>
+</nav>
+
+<!-- ===== Offres ===== -->
+<section id="offres" class="fond-2">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Offres</span>
+      <h2>Trois offres, selon l'ampleur de votre projet</h2>
+      <p>Prix en FCFA, hors taxes, provisoires. Le devis final, remis après l'audit gratuit, détaille chaque ligne.</p>
+    </div>
+    <div class="tx-legende rv" aria-label="Légende des types de coût">
+      <span><i class="tx-p tf"></i>Payé à TerangaFlow</span>
+      <span><i class="tx-p fo"></i>Payé aux fournisseurs, selon la consommation</span>
+      <span><i class="tx-p in"></i>Inclus, sans supplément</span>
+    </div>
+
+    <div class="pricing rv stagger">
+      <div class="plan" id="offre-starter">
+        <h3>Starter</h3>
+        <p class="ps">Pour automatiser une première tâche : relances, prise de rendez-vous, saisie, réponses WhatsApp.</p>
+        <div class="pr">200 000 <sup>FCFA</sup></div>
+        <div class="pm">Installation, paiement unique</div>
+        <div class="tx-mens"><b>30 000 FCFA</b> / mois d'abonnement<small>+ 10 000 FCFA / mois si TerangaFlow héberge</small></div>
+        <ul>
+          <li><svg class="ic"><use href="#i-check2"/></svg> 1 workflow n8n installé et configuré</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Connexion à 2 services (WhatsApp, Gmail, Sheets…)</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Personnalisation de base, tests, mise en production</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Formation de l'équipe (1 h)</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Surveillance, corrections, 1 h d'ajustements / mois</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Support par e-mail et WhatsApp, réponse sous 48 h ouvrées</li>
+        </ul>
+        <p class="tx-vol">Volume inclus : 5 000 exécutions / mois. Au-delà : 10 000 FCFA par tranche de 5 000.</p>
+        <div class="tx-btns">
+          <a href="index.html?offre=starter#devis" class="btn btn-outline">Demander un devis</a>
+          <a href="#simulateur" class="lnk" data-sim-offre="starter">Simuler mon coût <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="plan feat" id="offre-business">
+        <span class="flag">Recommandé</span>
+        <h3>Business</h3>
+        <p class="ps">Pour automatiser plusieurs processus reliés : prospect, client, paiement, reporting.</p>
+        <div class="pr">600 000 <sup>FCFA</sup></div>
+        <div class="pm">Installation, paiement unique</div>
+        <div class="tx-mens"><b>75 000 FCFA</b> / mois d'abonnement<small>+ 20 000 FCFA / mois si TerangaFlow héberge</small></div>
+        <ul>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Tout le contenu de Starter</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Jusqu'à 4 workflows interconnectés</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Agent IA WhatsApp ou agent conversationnel</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Intégration de plusieurs outils, personnalisation approfondie</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Optimisation mensuelle, 3 h d'évolutions / mois</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Support prioritaire WhatsApp, réponse sous 4 h ouvrées</li>
+        </ul>
+        <p class="tx-vol">Volume inclus : 25 000 exécutions / mois. Au-delà : 10 000 FCFA par tranche de 10 000. Option standard téléphonique IA : +250 000 FCFA d'installation et +25 000 FCFA / mois.</p>
+        <div class="tx-btns">
+          <a href="index.html?offre=business#devis" class="btn btn-green">Demander un devis <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a href="#simulateur" class="lnk" data-sim-offre="business">Simuler mon coût <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="plan" id="offre-entreprise">
+        <h3>Enterprise</h3>
+        <p class="ps">Banques, groupes de santé, structures multi-sites : besoins complexes et exigences de sécurité.</p>
+        <div class="pr">Sur devis</div>
+        <div class="pm">Indicatif : à partir de 1 500 000 FCFA d'installation</div>
+        <div class="tx-mens"><b>À partir de 200 000 FCFA</b> / mois<small>Infrastructure dédiée chiffrée après analyse</small></div>
+        <ul>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Architecture d'automatisation sur mesure</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Workflows interconnectés et agents IA avancés</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Intégrations API personnalisées (logiciel métier, core banking)</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Infrastructure dédiée ou sur vos serveurs</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Sécurité, gestion des accès, journal d'audit</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Interlocuteur dédié, intervention sur site à Dakar</li>
+        </ul>
+        <p class="tx-vol">Volumes, niveaux de service et délais d'intervention fixés au contrat, après audit approfondi.</p>
+        <div class="tx-btns">
+          <a href="index.html?offre=entreprise#devis" class="btn btn-outline">Demander une analyse</a>
+          <a href="#simulateur" class="lnk" data-sim-offre="entreprise">Simuler mon coût <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ===== Composition de la facture ===== -->
+<section id="composition">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Votre facture</span>
+      <h2>Ce que vous payez, et à qui</h2>
+      <p>Nous distinguons toujours ce qui revient à TerangaFlow, ce qui revient aux fournisseurs externes, et ce qui est inclus sans supplément.</p>
+    </div>
+    <div class="compo rv stagger">
+      <div class="c">
+        <span class="tx-t tf">Payé à TerangaFlow</span>
+        <h3>Nos honoraires</h3>
+        <p>L'installation, une seule fois, puis l'abonnement mensuel fixe. Le cas échéant, le forfait d'hébergement et les dépassements de volume.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Montants connus à l'avance</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Paiement par Wave, Orange Money ou virement</li>
+        </ul>
+      </div>
+      <div class="c">
+        <span class="tx-t fo">Payé aux fournisseurs</span>
+        <h3>La consommation</h3>
+        <p>Les services utilisés par vos automatisations (IA, WhatsApp, téléphonie, votre propre serveur) coûtent selon votre usage réel.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Sur vos propres comptes fournisseurs</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Ou refacturés au coût réel + 10 % de frais de gestion</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Avec un plafond mensuel fixé ensemble</li>
+        </ul>
+      </div>
+      <div class="c">
+        <span class="tx-t in">Inclus</span>
+        <h3>Sans supplément</h3>
+        <p>Ce qui fait partie de votre abonnement : surveillance des exécutions, corrections, support, heures d'ajustement et volume d'exécutions de votre offre.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Vos workflows et vos données vous appartiennent</li>
+          <li><svg class="ic"><use href="#i-check2"/></svg> Aucun abonnement « illimité » trompeur</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Détail des coûts ===== -->
+<section id="details" class="fond-2">
+  <div class="wrap">
+    <!-- Tableau détaillé : ce que vous payez, à qui, et quand -->
+    <div class="tx-bloc rv">
+      <h2 class="tx-titre">Le détail des coûts, offre par offre</h2>
+      <p class="tx-sous">Ce que vous payez à TerangaFlow, ce que vous payez éventuellement aux fournisseurs externes, et ce qui est inclus.</p>
+      <div class="tx-table-w" role="region" aria-label="Tableau détaillé des coûts" tabindex="0">
+        <table class="tx-table">
+          <thead>
+            <tr><th scope="col">Élément</th><th scope="col">Type de paiement</th><th scope="col">Starter</th><th scope="col" class="tx-reco">Business</th><th scope="col">Enterprise</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Installation et configuration</th><td><span class="tx-t tf">Unique · TerangaFlow</span></td><td>200 000 F</td><td class="tx-reco">600 000 F</td><td>Dès 1 500 000 F</td></tr>
+            <tr><th scope="row">Personnalisation</th><td><span class="tx-t in">Inclus</span></td><td>De base</td><td class="tx-reco">Approfondie</td><td>Sur mesure</td></tr>
+            <tr><th scope="row">Abonnement : maintenance et suivi</th><td><span class="tx-t tf">Mensuel · TerangaFlow</span></td><td>30 000 F</td><td class="tx-reco">75 000 F</td><td>Dès 200 000 F</td></tr>
+            <tr><th scope="row">Exécutions incluses</th><td><span class="tx-t in">Inclus</span></td><td>5 000 / mois</td><td class="tx-reco">25 000 / mois</td><td>Au contrat</td></tr>
+            <tr><th scope="row">Dépassement de volume</th><td><span class="tx-t tf">Mensuel · TerangaFlow</span></td><td>10 000 F / 5 000 exéc.</td><td class="tx-reco">10 000 F / 10 000 exéc.</td><td>Au contrat</td></tr>
+            <tr><th scope="row">Hébergement géré par TerangaFlow</th><td><span class="tx-t tf">Mensuel · TerangaFlow</span></td><td>10 000 F</td><td class="tx-reco">20 000 F</td><td>Sur devis (dédié)</td></tr>
+            <tr><th scope="row">Ou votre propre serveur (VPS / cloud)</th><td><span class="tx-t fo">Mensuel · votre hébergeur</span></td><td>Env. 4 000 à 10 000 F</td><td class="tx-reco">Env. 6 000 à 15 000 F</td><td>Selon votre infrastructure</td></tr>
+            <tr><th scope="row">API IA (OpenAI ou autre)</th><td><span class="tx-t fo">Selon consommation</span></td><td colspan="3" class="tx-var">Env. 3 à 15 F par conversation traitée par l'IA</td></tr>
+            <tr><th scope="row">API WhatsApp (Meta)</th><td><span class="tx-t fo">Selon consommation</span></td><td colspan="3" class="tx-var">Réponses à un client qui vous écrit : gratuites. Messages que vous initiez : env. 3 à 30 F l'unité selon leur catégorie</td></tr>
+            <tr><th scope="row">Téléphonie (standard IA)</th><td><span class="tx-t fo">Selon consommation</span></td><td>Non disponible</td><td class="tx-reco" colspan="2">Env. 300 à 550 F par minute d'appel vers un mobile au Sénégal</td></tr>
+            <tr><th scope="row">Support</th><td><span class="tx-t in">Inclus</span></td><td>48 h ouvrées</td><td class="tx-reco">Prioritaire, 4 h ouvrées</td><td>Dédié, délai au contrat</td></tr>
+            <tr><th scope="row">Évolutions et nouvelles demandes</th><td><span class="tx-t in">Inclus</span> puis <span class="tx-t tf">sur devis</span></td><td>1 h / mois incluse</td><td class="tx-reco">3 h / mois incluses</td><td>Au contrat</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tx-note">Les montants « Env. » sont des estimations provisoires calculées à partir des prix publics des fournisseurs relevés en novembre 2026 (1 USD ≈ 600 FCFA). Ils changent avec ces fournisseurs et avec votre consommation réelle : ce ne sont ni des forfaits ni des prix garantis.</p>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ===== Coûts de consommation ===== -->
+<section id="consommation">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Consommation</span>
+      <h2>Les coûts variables, estimés honnêtement</h2>
+      <p>Ces services sont facturés par leurs fournisseurs selon votre usage. Voici les ordres de grandeur, à titre indicatif : ils évoluent avec les tarifs des fournisseurs et ne constituent pas un prix garanti.</p>
+    </div>
+    <div class="tx-table-w rv" role="region" aria-label="Coûts de consommation estimés" tabindex="0">
+      <table class="conso">
+        <thead><tr><th scope="col">Service</th><th scope="col">Estimation provisoire</th><th scope="col">Ce qui fait varier le coût</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">IA (OpenAI ou équivalent)</th><td><b>Env. 3 à 15 F</b> par conversation<small>Agent Data Analyst : env. 10 à 50 F par rapport</small></td><td>Longueur des échanges, taille de la base de connaissances, modèle choisi.</td></tr>
+          <tr><th scope="row">WhatsApp Business (Meta)</th><td><b>Gratuit</b> pour répondre à un client qui vous écrit<small>Messages que vous initiez : env. 3 à 30 F l'unité</small></td><td>Catégorie du message (service, utilitaire, marketing) et volume mensuel.</td></tr>
+          <tr><th scope="row">Téléphonie (standard IA)</th><td><b>Env. 300 à 550 F</b> par minute<small>Appels vers les mobiles au Sénégal, voix et IA comprises</small></td><td>Durée des appels, opérateur, appels entrants ou sortants. Poste à plafonner.</td></tr>
+          <tr><th scope="row">Serveur personnel (VPS)</th><td><b>Env. 4 000 à 15 000 F</b> par mois<small>Payé directement à votre hébergeur</small></td><td>Puissance du serveur, durée d'engagement chez l'hébergeur.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tx-note rv">Estimations calculées à partir des prix publics des fournisseurs relevés en novembre 2026 (OpenAI, Meta, Twilio, plateformes vocales, hébergeurs VPS), avec 1 USD ≈ 600 FCFA. Elles seront vérifiées et précisées dans votre devis.</p>
+  </div>
+</section>
+
+<!-- ===== Hébergement ===== -->
+<section id="hebergement" class="fond-2">
+  <div class="wrap">
+    <!-- Deux modes d'hébergement -->
+    <div class="tx-bloc rv">
+      <h2 class="tx-titre">Deux façons d'héberger vos automatisations</h3>
+      <div class="tx-heb">
+        <div class="tx-hcarte">
+          <span class="tx-hlab">Option A</span>
+          <h4>Hébergement TerangaFlow</h4>
+          <ul>
+            <li><svg class="ic"><use href="#i-check2"/></svg> Nous louons, configurons et surveillons le serveur.</li>
+            <li><svg class="ic"><use href="#i-check2"/></svg> Mises à jour, sauvegardes et sécurité du serveur incluses.</li>
+            <li><svg class="ic"><use href="#i-check2"/></svg> Un forfait fixe ajouté à l'abonnement : 10 000 F (Starter) ou 20 000 F (Business) par mois.</li>
+          </ul>
+          <p>Le plus simple : une seule facture TerangaFlow pour la partie technique.</p>
+        </div>
+        <div class="tx-hcarte">
+          <span class="tx-hlab">Option B</span>
+          <h4>Votre propre serveur</h4>
+          <ul>
+            <li><svg class="ic"><use href="#i-check2"/></svg> Vous possédez ou louez votre VPS ou serveur, et payez directement votre hébergeur.</li>
+            <li><svg class="ic"><use href="#i-check2"/></svg> Nous installons n8n et vos workflows chez vous. Mise en place d'un serveur neuf : 25 000 F, une fois.</li>
+            <li><svg class="ic"><use href="#i-check2"/></svg> Vous gardez le contrôle total de l'infrastructure et des données.</li>
+          </ul>
+          <p>Recommandé pour les secteurs sensibles (banque, santé). La maintenance TerangaFlow reste disponible.</p>
+        </div>
+      </div>
+      <p class="tx-note">Consommation des services externes (IA, WhatsApp, téléphonie) : vous payez directement sur vos propres comptes fournisseurs, ou nous la refacturons au coût réel avec 10 % de frais de gestion, avec un plafond mensuel fixé ensemble et une alerte avant de l'atteindre. Aucun abonnement « illimité » : la consommation n'est jamais cachée dans un forfait.</p>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ===== Simulateur ===== -->
+<section id="simulateur-s">
+  <div class="wrap">
+    <!-- Simulateur -->
+    <div class="tx-bloc sim rv" id="simulateur">
+      <h2 class="tx-titre">Simulateur de coût</h2>
+      <p class="tx-sous">Une estimation en quelques secondes. Le devis final dépend de vos outils et de vos processus.</p>
+      <div class="sim-grid">
+        <form class="sim-form" id="simForm" onsubmit="return false">
+          <div class="sim-f"><label for="simType">Type d'automatisation</label>
+            <select id="simType">
+              <option value="whatsapp">Automatisation WhatsApp</option>
+              <option value="agent">Agent IA conversationnel</option>
+              <option value="telephone">Standard téléphonique IA</option>
+              <option value="clients">Gestion des clients</option>
+              <option value="admin">Automatisation administrative</option>
+              <option value="commercial">Tâches commerciales (relances, suivi)</option>
+              <option value="data">Agent IA Data Analyst</option>
+              <option value="perso">Automatisation personnalisée</option>
+            </select>
+          </div>
+          <fieldset class="sim-f"><legend>Offre</legend>
+            <div class="sim-seg" role="radiogroup">
+              <label><input type="radio" name="simOffre" value="starter"><span>Starter</span></label>
+              <label><input type="radio" name="simOffre" value="business" checked><span>Business</span></label>
+              <label><input type="radio" name="simOffre" value="entreprise"><span>Enterprise</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="sim-f"><legend>Hébergement</legend>
+            <div class="sim-seg" role="radiogroup">
+              <label><input type="radio" name="simHeb" value="tf" checked><span>TerangaFlow</span></label>
+              <label><input type="radio" name="simHeb" value="perso"><span>Mon serveur</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="sim-f" id="simServeurF"><legend>Avez-vous déjà un serveur (VPS ou cloud) ?</legend>
+            <div class="sim-seg" role="radiogroup">
+              <label><input type="radio" name="simServeur" value="non" checked><span>Non</span></label>
+              <label><input type="radio" name="simServeur" value="oui"><span>Oui</span></label>
+            </div>
+          </fieldset>
+          <div class="sim-f"><label for="simVol">Volume mensuel estimé : <b id="simVolTxt">1 000 conversations</b></label>
+            <input type="range" id="simVol" min="0" max="10000" step="100" value="1000">
+            <small id="simVolAide">Une conversation = un échange complet avec un client (plusieurs messages).</small>
+          </div>
+          <p class="sim-alerte" id="simAlerte" role="status" hidden></p>
+        </form>
+
+        <div class="sim-res" aria-live="polite">
+          <div class="sim-l"><span>Installation<small><span class="tx-t tf">Unique · TerangaFlow</span></small></span><b id="rInst">–</b></div>
+          <div class="sim-l"><span>Abonnement mensuel<small><span class="tx-t tf">Mensuel · TerangaFlow</span></small></span><b id="rAbo">–</b></div>
+          <div class="sim-l"><span>Hébergement<small id="rHebLab"><span class="tx-t tf">Mensuel · TerangaFlow</span></small></span><b id="rHeb">–</b></div>
+          <div class="sim-l"><span>Coûts API estimés<small><span class="tx-t fo">Selon consommation · fournisseurs</span></small></span><b id="rApi">–</b></div>
+          <div class="sim-tot"><span>Coût mensuel total estimé</span><b id="rMois">–</b></div>
+          <div class="sim-tot an"><span>Coût total de la première année<small>installation + 12 mois</small></span><b id="rAn">–</b></div>
+          <p class="sim-detail" id="rDetail"></p>
+          <a class="btn btn-green" id="simDevis" href="index.html?offre=business#devis">Recevoir un devis précis <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <p class="sim-mention">Estimation indicative, hors taxes, à partir de nos tarifs et des prix publics des fournisseurs (novembre 2026, 1 USD ≈ 600 FCFA). Ce n'est pas une facture : les coûts de consommation dépendent de votre usage réel.</p>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ===== Questions ===== -->
+<section id="questions" class="fond-2">
+  <div class="wrap t-faq">
+    <div class="sec-head rv" style="margin-bottom:0">
+      <span class="eyebrow">Questions</span>
+      <h2>Questions sur nos tarifs</h2>
+      <p>Une autre question ? <a class="lnk" href="index.html#ecrire">Écrivez-nous <svg class="ic"><use href="#i-arrow"/></svg></a></p>
+    </div>
+    <div class="rv">
+      <details><summary>Pourquoi les coûts d'IA et de WhatsApp ne sont-ils pas inclus ?<svg class="ic"><use href="#i-plus"/></svg></summary><div class="ans">Parce qu'ils dépendent de votre usage réel. Un forfait « illimité » vous ferait payer pour les autres ou cacherait des coûts. Vous les payez sur vos propres comptes fournisseurs, ou nous les refacturons au coût réel avec 10 % de frais de gestion, sous un plafond mensuel fixé avec vous et avec une alerte avant de l'atteindre.</div></details>
+      <details><summary>Que se passe-t-il si je dépasse le volume inclus ?<svg class="ic"><use href="#i-plus"/></svg></summary><div class="ans">Rien ne s'arrête. Le dépassement est facturé par tranche (10 000 F par tranche de 5 000 exécutions en Starter, de 10 000 en Business) et vous êtes prévenu. Si le dépassement devient régulier, nous vous conseillons l'offre supérieure lorsqu'elle revient moins cher.</div></details>
+      <details><summary>Puis-je changer d'offre en cours de route ?<svg class="ic"><use href="#i-plus"/></svg></summary><div class="ans">Oui. Passer de Starter à Business se fait sur devis complémentaire : seule la différence de travail d'installation est facturée, et le nouvel abonnement s'applique le mois suivant.</div></details>
+      <details><summary>L'abonnement est-il obligatoire, et avec quel engagement ?<svg class="ic"><use href="#i-plus"/></svg></summary><div class="ans">Il couvre la surveillance, la maintenance et le support de vos automatisations. Il est mensuel et sans engagement de durée. Sans abonnement, vos workflows continuent de fonctionner, mais sans surveillance ni corrections.</div></details>
+      <details><summary>Comment se passe le paiement ?<svg class="ic"><use href="#i-plus"/></svg></summary><div class="ans">Par Wave, Orange Money ou virement bancaire. L'échéancier de l'installation est précisé dans le devis ; l'abonnement se règle chaque mois. Les prix affichés sont hors taxes.</div></details>
+      <details><summary>Où sont hébergées mes données ?<svg class="ic"><use href="#i-plus"/></svg></summary><div class="ans">Sur le serveur géré par TerangaFlow, ou sur votre propre serveur si vous le souhaitez, ce que nous recommandons pour les banques et la santé. Vous restez propriétaire de vos workflows et de vos données dans les deux cas.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Appel final ===== -->
+<section class="t-fin" aria-labelledby="finTitre">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow on-dark">Passer à l'action</span>
+      <h2 id="finTitre">Obtenez un devis précis pour votre projet</h2>
+      <p>L'audit de 30 minutes est gratuit et sans engagement. Nous revenons vers vous sous 24 heures ouvrées avec une proposition chiffrée, ligne par ligne.</p>
+      <p class="wa"><svg class="ic"><use href="#i-msg"/></svg> WhatsApp : <a href="https://wa.me/221706380490" target="_blank" rel="noopener">+221 70 638 04 90</a></p>
+    </div>
+    <div class="actions rv">
+      <a href="index.html#devis" class="btn btn-green">Demander un devis gratuit <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="index.html#rendez-vous" class="btn btn-on-dark"><svg class="ic"><use href="#i-cal"/></svg> Réserver un appel de 30 minutes</a>
+      <a href="index.html#ecrire" class="btn btn-on-dark"><svg class="ic"><use href="#i-mail"/></svg> Écrire à Christian</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <span>© 2026 TerangaFlow · Dakar, Sénégal</span>
+    <nav aria-label="Liens de pied de page"><a href="index.html">Accueil</a><a href="tarifs.html">Tarification</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav>
+  </div>
+</footer>
+
+<script>
+/* Menu sur téléphone */
+(function(){
+  const b=document.getElementById('burger'), n=document.getElementById('navlinks');
+  b.addEventListener('click',()=>{ const o=n.classList.toggle('open'); b.setAttribute('aria-expanded',String(o)); });
+  n.addEventListener('click',e=>{ if(e.target.closest('a')){ n.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
+})();
+/* Apparition au défilement (le contenu reste visible sans JavaScript) */
+(function(){
+  const els=document.querySelectorAll('.rv,.stagger');
+  if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+  const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{threshold:.08});
+  els.forEach(e=>io.observe(e));
+})();
+/* Sous-navigation : surligne la section visible */
+(function(){
+  const liens=[...document.querySelectorAll('.t-sous a')];
+  const cibles=liens.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ liens.forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-45% 0px -50% 0px'});
+  cibles.forEach(c=>io.observe(c));
+})();
+/* ===== V20 : offres animées — chaque carte, à son arrivée dans l'écran : prix qui défile, avantages cochés ===== */
+(function(){
+  const box=document.querySelector('.pricing'); if(!box) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  const fmt=n=>new Intl.NumberFormat('fr-FR').format(n).replace(/ /g,' ');
+  const plans=[...box.querySelectorAll('.plan')];
+  plans.forEach(pl=>{
+    pl.querySelectorAll('li').forEach((li,i)=>li.style.setProperty('--d',String(350+i*90)));
+    const pr=pl.querySelector('.pr');
+    if(pr&&/^\s*\d/.test(pr.firstChild.nodeValue||'')){ pr.dataset.val=pr.firstChild.nodeValue.replace(/\D/g,''); pr.firstChild.nodeValue='0 '; }
+  });
+  box.classList.add('tf-anim');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; io.unobserve(e.target);
+    const pl=e.target; pl.classList.add('tf-joue');
+    const pr=pl.querySelector('.pr[data-val]'); if(!pr) return;
+    const fin=+pr.dataset.val, t0=performance.now()+250, duree=1100;
+    const pas=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/duree)), q=1-Math.pow(1-k,3);
+      pr.firstChild.nodeValue=fmt(Math.round(fin*q/1000)*1000)+' ';
+      if(k<1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  }),{threshold:.35});
+  plans.forEach(pl=>io.observe(pl));
+})();
+
+
+/* ===== V22 : simulateur de coût (section Tarifs) =====
+   Tarifs TerangaFlow (fixes) + estimations de consommation (fourchettes, jamais présentées comme garanties).
+   Coûts fournisseurs : prix publics relevés en novembre 2026, 1 USD ≈ 600 FCFA (voir CLAUDE.md, V22). */
+(function(){
+  const f=document.getElementById('simForm'); if(!f) return;
+  const OFFRES={
+    starter:   {nom:'Starter',   inst:200000,  abo:30000,  heb:[10000,10000], vps:[4000,10000],  exec:5000,  pas:5000,  prixPas:10000},
+    business:  {nom:'Business',  inst:600000,  abo:75000,  heb:[20000,20000], vps:[6000,15000],  exec:25000, pas:10000, prixPas:10000},
+    entreprise:{nom:'Enterprise',inst:1500000, abo:200000, heb:[40000,80000], vps:[15000,60000], exec:null}  // « à partir de », infra dédiée estimée
+  };
+  // cout = fourchette de consommation externe par unité (FCFA) ; exec = exécutions n8n par unité
+  const TYPES={
+    whatsapp:  {u:['conversation','conversations'], aide:'Une conversation = un échange complet avec un client (plusieurs messages).', max:10000, pas:100, def:1000, exec:4, cout:[4,20], txt:'IA (env. 3 à 15 F) + messages WhatsApp que vous initiez (env. 1 à 5 F en moyenne par conversation).'},
+    agent:     {u:['conversation','conversations'], aide:'Une conversation = un échange complet avec l’agent IA.', max:10000, pas:100, def:1000, exec:4, cout:[5,25], txt:'IA conversationnelle avec base de connaissances : env. 5 à 25 F par conversation.'},
+    telephone: {u:['minute d’appel','minutes d’appel'], aide:'Durée totale des appels traités par l’agent vocal dans le mois.', max:3000, pas:50, def:300, exec:1, cout:[300,550], instPlus:250000, aboPlus:25000, txt:'Téléphonie vers les mobiles sénégalais + voix et IA de l’agent : env. 300 à 550 F par minute. C’est le poste le plus coûteux : à cadrer avec un plafond mensuel.'},
+    clients:   {u:['opération','opérations'], aide:'Fiches créées ou mises à jour, rappels, notifications.', max:10000, pas:100, def:1000, exec:2, cout:[1,5], txt:'IA ponctuelle (tri, résumé) : env. 1 à 5 F par opération.'},
+    admin:     {u:['document ou tâche','documents ou tâches'], aide:'Factures, bons, courriers, saisies traités automatiquement.', max:10000, pas:100, def:800, exec:2, cout:[1,8], txt:'IA de lecture et de rédaction de documents : env. 1 à 8 F par document.'},
+    commercial:{u:['message envoyé','messages envoyés'], aide:'Relances, suivis et messages commerciaux envoyés aux clients.', max:10000, pas:100, def:1000, exec:1, cout:[4,30], txt:'Messages WhatsApp initiés par vous (env. 3 à 30 F selon la catégorie) + IA de personnalisation.'},
+    data:      {u:['question ou rapport','questions ou rapports'], aide:'Questions posées à l’agent et rapports générés dans le mois.', max:3000, pas:50, def:300, exec:3, cout:[10,50], txt:'Analyse de données par IA (contextes longs) : env. 10 à 50 F par question ou rapport.'},
+    perso:     {u:['opération','opérations'], aide:'Nombre d’opérations automatisées dans le mois.', max:10000, pas:100, def:1000, exec:2, cout:[2,30], txt:'Selon les services utilisés : env. 2 à 30 F par opération. Précisé au devis.'}
+  };
+  const MISE_EN_PLACE_SERVEUR=25000;
+  const nf=n=>new Intl.NumberFormat('fr-FR').format(Math.round(n)).replace(/[  ]/g,' ');
+  const arr=n=>Math.round(n/500)*500;               // arrondi à 500 F pour les estimations
+  const plage=(a,b,suf)=>(a===b?nf(a):nf(a)+' – '+nf(b))+' FCFA'+(suf||'');
+  const $=id=>document.getElementById(id);
+  const val=n=>(f.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  let typePrec=null;
+
+  function calcule(){
+    const tk=$('simType').value, t=TYPES[tk];
+    // Le standard téléphonique IA n'existe pas en Starter
+    const st=f.querySelector('input[name="simOffre"][value="starter"]');
+    st.disabled=(tk==='telephone');
+    let ok=val('simOffre'), alerte='';
+    if(tk==='telephone'&&ok==='starter'){ f.querySelector('input[name="simOffre"][value="business"]').checked=true; ok='business'; }
+    if(tk==='telephone') alerte='Le standard téléphonique IA est proposé à partir de l’offre Business (option : +250 000 F d’installation, +25 000 F / mois).';
+    const o=OFFRES[ok], heb=val('simHeb'), serveur=val('simServeur');
+    $('simServeurF').hidden=(heb!=='perso');
+
+    // Curseur de volume adapté au type d'automatisation
+    const r=$('simVol');
+    if(typePrec!==tk){ r.max=t.max; r.step=t.pas; r.value=t.def; $('simVolAide').textContent=t.aide; typePrec=tk; }
+    const vol=+r.value;
+    r.style.setProperty('--pc',(r.max>0?vol/r.max*100:0)+'%');
+    $('simVolTxt').textContent=nf(vol)+' '+(vol>1?t.u[1]:t.u[0]);
+
+    // 1. Installation (TerangaFlow, paiement unique)
+    const inst=o.inst+(t.instPlus||0)+(heb==='perso'&&serveur==='non'?MISE_EN_PLACE_SERVEUR:0);
+    // 2. Abonnement (TerangaFlow, mensuel) + dépassement de volume au-delà des exécutions incluses
+    const execs=vol*t.exec;
+    let depasse=0;
+    if(o.exec!==null&&execs>o.exec){ depasse=Math.ceil((execs-o.exec)/o.pas)*o.prixPas; }
+    const abo=o.abo+(t.aboPlus||0)+depasse;
+    // 3. Hébergement : forfait TerangaFlow, ou serveur du client (payé à son hébergeur, estimé)
+    let hb=[0,0], hebLab, hebTxt;
+    if(heb==='tf'){ hb=o.heb; hebLab='<span class="tx-t tf">Mensuel · TerangaFlow</span>'; hebTxt=ok==='entreprise'?' (estimation, infrastructure dédiée)':''; }
+    else if(serveur==='oui'){ hb=[0,0]; hebLab='<span class="tx-t fo">Votre serveur actuel</span>'; hebTxt=''; }
+    else { hb=o.vps; hebLab='<span class="tx-t fo">Mensuel · votre hébergeur (estimé)</span>'; hebTxt=''; }
+    // 4. Consommation des services externes (fourchette)
+    const api=[arr(vol*t.cout[0]),arr(vol*t.cout[1])];
+    // Totaux
+    const mois=[abo+hb[0]+api[0], abo+hb[1]+api[1]];
+    const an=[inst+12*mois[0], inst+12*mois[1]];
+    const ent=ok==='entreprise', apartir=ent?'Dès ':'';
+
+    const ecrire=(id,txt)=>{ const el=$(id); if(el.textContent!==txt){ el.textContent=txt; el.classList.remove('maj'); void el.offsetWidth; el.classList.add('maj'); } };
+    ecrire('rInst',apartir+nf(inst)+' FCFA');
+    ecrire('rAbo',apartir+nf(abo)+' FCFA');
+    ecrire('rHeb',heb==='perso'&&serveur==='oui'?'Déjà à votre charge':plage(hb[0],hb[1])+hebTxt);
+    $('rHebLab').innerHTML=hebLab;
+    ecrire('rApi',plage(api[0],api[1]));
+    ecrire('rMois',ent?'Dès '+nf(mois[0])+' FCFA':plage(mois[0],mois[1]));
+    ecrire('rAn',ent?'Dès '+nf(an[0])+' FCFA':plage(an[0],an[1]));
+
+    const lignes=[t.txt];
+    if(depasse) lignes.push(`Volume estimé : ${nf(execs)} exécutions, au-delà des ${nf(o.exec)} incluses en ${o.nom} : +${nf(depasse)} F / mois de dépassement compris dans l’abonnement.`+(ok==='starter'?' L’offre Business serait probablement plus avantageuse.':''));
+    if(heb==='perso'&&serveur==='non') lignes.push('Mise en place de votre serveur (25 000 F) comprise dans l’installation ; la location du serveur est payée directement à votre hébergeur.');
+    if(heb==='perso'&&serveur==='oui') lignes.push('Votre serveur existant n’est pas compté : vous le payez déjà à votre hébergeur.');
+    if(ok==='entreprise') lignes.push('Enterprise : montants « à partir de », chiffrés précisément après analyse de vos besoins.');
+    $('rDetail').textContent=lignes.join(' ');
+    $('simAlerte').hidden=!alerte; $('simAlerte').textContent=alerte;
+    // Le bouton de devis pré-coche la tranche de budget du formulaire
+    $('simDevis').href='index.html?offre='+(inst<250000?'starter':inst<=750000?'business':'entreprise')+'#devis';
+  }
+  f.addEventListener('input',calcule);
+  f.addEventListener('change',calcule);
+  // « Simuler mon coût » sur une offre : présélectionne l'offre puis descend au simulateur
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('[data-sim-offre]'); if(!a) return;
+    e.preventDefault();
+    const tk=$('simType').value, o=a.dataset.simOffre==='starter'&&tk==='telephone'?'business':a.dataset.simOffre;
+    const r=f.querySelector(`input[name="simOffre"][value="${o}"]`); if(r) r.checked=true;
+    calcule();
+    $('simulateur').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  });
+  window.tfSimulateur={OFFRES,TYPES,calcule}; // exposé pour vérification
+  calcule();
+})();
+
+
+</script>
+<script src="suivi.js" defer></script>
+</body>
+</html>

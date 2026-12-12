@@ -1,0 +1,12 @@
+# Fichiers internes : jamais publiés
+CLAUDE.md
+.claude
+supabase
+marque
+.vercelignore
+.vercel
+.env*
+.gitignore
+publier.ps1
+video
+skills-lock.json

@@ -1,0 +1,6 @@
+﻿.env*
+.vercel/
+.claude/
+video/
+node_modules/
+skills-lock.json
